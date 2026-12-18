@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Local environment files — .env.example stays tracked
+.env
+.env.*
+!.env.example
+
+# Resumable agent state and Omega working data
+.state/
+.omega/
+
+# OS files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+
+# NOTE: runs/ is deliberately NOT ignored — the overnight run logs must be committed.
