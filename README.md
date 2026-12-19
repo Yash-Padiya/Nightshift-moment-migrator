@@ -1,7 +1,8 @@
 # Night Shift Moment Migrator
 
 A team of Omega agents runs overnight and migrates the Ghost blogging platform's server code
-(`ghost/core/server` in my fork [`Yash-Padiya/Ghost`](https://github.com/Yash-Padiya/Ghost)) from
+(`ghost/core/server` in my fork [`Yash-Padiya/TryGhost`](https://github.com/Yash-Padiya/TryGhost-Ghost
+)) from
 `moment`/`moment-timezone` to [Luxon](https://moment.github.io/luxon/), one file at a time.
 Tirion makes each code change, SonarQube Cloud checks it, and nothing is merged unless that
 file's unit tests and the SonarQube quality gate pass. Every step is logged with a timestamp in
@@ -58,7 +59,7 @@ Clone this repository and your Ghost fork **side by side**:
 
 ```bash
 git clone https://github.com/Yash-Padiya/Nightshift-moment-migrator.git
-git clone https://github.com/Yash-Padiya/Ghost.git
+git clone https://github.com/Yash-Padiya/TryGhost-Ghost.git
 ```
 
 ```
@@ -118,7 +119,7 @@ in `runs/` shows the interruption and the resume.
 
 ## Safety rules
 
-- PRs go **only** to `Yash-Padiya/Ghost`. Never to `TryGhost/Ghost`, never to any other upstream.
+- PRs go **only** to `Yash-Padiya/TryGhost-Ghost`, never to any other upstream.
 - Nothing is merged on red tests or a failing SonarQube quality gate.
 - After `MAX_ATTEMPTS` failed attempts, a file is marked `needs-human` and skipped; the run moves
   on to the next file instead of retrying forever.
