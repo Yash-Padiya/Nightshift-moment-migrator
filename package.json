@@ -1,0 +1,22 @@
+{
+  "name": "nightshift-moment-migrator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Two Omega agents that migrate Ghost server code from moment to Luxon overnight.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/index.js run",
+    "tick": "node src/index.js tick",
+    "report": "node src/index.js report",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-memory": "1.5.0",
+    "@future-agi/omega-sdk": "1.5.0"
+  }
+}

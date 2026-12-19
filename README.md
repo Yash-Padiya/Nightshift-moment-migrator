@@ -1,12 +1,11 @@
 # Night Shift Moment Migrator
 
-A team of Omega agents runs overnight and migrates the Ghost blogging platform's server code
-(`ghost/core/server` in my fork [`Yash-Padiya/TryGhost`](https://github.com/Yash-Padiya/TryGhost-Ghost
-)) from
+Two Omega agents run overnight and migrate Ghost's server code (`ghost/core/server` in my fork
+[`Yash-Padiya/TryGhost-Ghost`](https://github.com/Yash-Padiya/TryGhost-Ghost)) from
 `moment`/`moment-timezone` to [Luxon](https://moment.github.io/luxon/), one file at a time.
-Tirion makes each code change, SonarQube Cloud checks it, and nothing is merged unless that
-file's unit tests and the SonarQube quality gate pass. Every step is logged with a timestamp in
-`runs/`, and progress is saved to disk so a killed process resumes from its last completed step.
+Tirion makes each code change, the file's unit tests and the SonarQube Cloud quality gate check it,
+and a person decides what to merge. Every step is logged with a timestamp in `runs/`, and progress
+is saved to disk so a killed process resumes from its last saved step.
 
 ## Why
 
@@ -19,17 +18,33 @@ doing it by hand file by file.
 
 ## How it works
 
-1. **Scout** lists the files under `MIGRATION_SCOPE` that still import `moment` or
-   `moment-timezone`, and picks the next one that is not already done or marked `needs-human`.
-2. **Fixer** runs Tirion headless on **one** file: rewrite that file's date handling to Luxon,
-   touch nothing else, open a PR against `GHOST_BASE_BRANCH` in `GHOST_FORK_REPO`.
-3. **Checker** runs that file's unit tests and reads the SonarQube Cloud quality gate on the PR.
-   Both must pass; otherwise the attempt is recorded as failed and the file goes back to Fixer
-   until `MAX_ATTEMPTS` is reached.
-4. **Reporter** writes the morning report from the run log: what was migrated, what failed, what
-   needs a human.
+```
+scout ──► for each file, up to MAX_ATTEMPTS times:
+            input ──► Fixer (fix_file) ──► Checker (check_file) ──► final
+          ──► morning report
+```
 
-TODO: architecture diagram.
+- **Scout** (plain code) lists the files under `MIGRATION_SCOPE` that import `moment` or
+  `moment-timezone` on `GHOST_BASE_BRANCH`.
+- **Fixer** (agent) runs Tirion headless on one file in a git worktree under `.state/`, so your
+  checkout is never touched. It rejects a change to any other file and commits the result on
+  `nightshift/luxon/<file>`.
+- **Checker** (agent) confirms the `moment` import is gone and runs the file's unit tests. If they
+  pass, it pushes the branch, opens a PR on the fork and waits for the quality gate on that commit.
+  A failure is saved with `omega-memory` and given to the Fixer on the next attempt.
+
+A file ends as `done`, or `needs-human` after `MAX_ATTEMPTS` failures or when no unit test covers it.
+If something outside the file is broken (no `pnpm`, `gh` signed out, Sonar unreachable), the night
+stops with exit code 2 and no attempt is used up.
+
+The two agents run in one Omega workflow. Their Omega "model" is a fixed rule (call my one tool,
+report its result), built with `functionModel` from `@future-agi/omega-core/testing`. The only
+language model in the loop is the one Tirion uses.
+
+The design follows Omega's cookbooks
+[39 · crash-safe workflow](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow)
+and
+[41 · nightly scheduled agent](https://github.com/future-agi/omega/tree/main/examples/cookbook/41-nightly-scheduled-agent).
 
 ## Tools
 
@@ -37,21 +52,23 @@ TODO: architecture diagram.
 | ---- | ---- |
 | [Tirion](https://github.com/Yash-Padiya/Nightshift-moment-migrator) | Main AI coding tool — makes every code change, headless, one file per invocation. |
 | [SonarQube Cloud](https://sonarcloud.io) | Static analysis and the quality gate that each migration PR must pass. |
-| Omega (`@future-agi` packages only) | Agent orchestration, tracing, and observability for the overnight run. |
+| Omega (`@future-agi` packages only) | `omega-core` workflow, `omega-sdk` agents and tools, `omega-memory` lessons. |
 
 ## Other AI tools used
 
 Required by the hackathon rules — every AI tool used on this project:
 
-- Tirion — all repository code changes, including this scaffold.
+- Tirion — all repository code changes.
+- Claude (`claude-sonnet-5-5`) — the model Tirion used to build the agents.
 - TODO: list any other AI tool used (model, assistant, or service) before submission.
 
 ## Prerequisites
 
-- **Node 24.24+** (see `.nvmrc`)
-- **pnpm** via corepack — `corepack enable && corepack prepare pnpm@latest --activate`
-- **Tirion**, installed and able to run headless
-- **GitHub CLI (`gh`)**, authenticated against the account that owns the Ghost fork
+- **Node 24.24+** (see `.nvmrc`). The agents run on 22.18+, but Ghost's tests need more.
+- **pnpm 12.29.0**, the version Ghost pins: `npm install -g pnpm@12.29.0`
+- **Tirion**, signed in to a model provider and able to run `tirion --prompt`
+- **GitHub CLI (`gh`)**, and `git push` access to your Ghost fork
+- **SonarQube Cloud** analysing pull requests on the fork
 
 ## Setup
 
@@ -60,71 +77,87 @@ Clone this repository and your Ghost fork **side by side**:
 ```bash
 git clone https://github.com/Yash-Padiya/Nightshift-moment-migrator.git
 git clone https://github.com/Yash-Padiya/TryGhost-Ghost.git
-```
-
-```
-parent-directory/
-├── Nightshift-moment-migrator/   # this repo — the agents
-└── Ghost/                        # the fork whose server code gets migrated
-```
-
-Then copy the example environment file and fill it in:
-
-```bash
 cd Nightshift-moment-migrator
-cp .env.example .env
+npm ci
+cp .env.example .env   # first time only: this overwrites an existing .env
+npm test
 ```
 
-`.env` is git-ignored and must never be committed.
+Fill in `GH_TOKEN` and `SONAR_TOKEN` in `.env`. It is git-ignored and must never be committed.
+The agents branch from the clone's local `main`, so update it before a run.
 
 ## Configuration
 
-Every variable in `.env.example`:
-
-| Variable | Default in `.env.example` | What it does |
-| -------- | ------------------------- | ------------ |
-| `LLM_KEY` | *(empty — secret)* | API key for the LLM that powers Tirion's headless code changes. |
-| `GH_TOKEN` | *(empty — secret)* | GitHub token used to push branches and open PRs on the Ghost fork. |
-| `GHOST_FORK_REPO` | `Yash-Padiya/Ghost` | The only repository migration PRs may target. |
-| `GHOST_BASE_BRANCH` | `main` | Branch in the fork that migration PRs are opened against. |
-| `GHOST_REPO_PATH` | *(empty)* | Path to the local clone of the Ghost fork, e.g. `../Ghost`. |
-| `MIGRATION_SCOPE` | `ghost/core/server` | Subtree of the Ghost repo that is in scope for the migration. |
-| `SONAR_TOKEN` | *(empty — secret)* | SonarQube Cloud token used to read analyses and quality gates. |
-| `SONAR_REGION` | `eu` | SonarQube Cloud region the organization lives in. |
-| `SONAR_HOST_URL` | `https://sonarcloud.io` | SonarQube Cloud API base URL. |
-| `SONAR_ORGANIZATION` | *(empty)* | SonarQube Cloud organization key. |
-| `SONAR_GHOST_PROJECT_KEY` | *(empty)* | SonarQube project key for the Ghost fork — the code being migrated. |
-| `SONAR_AGENTS_PROJECT_KEY` | *(empty)* | SonarQube project key for this agents repository. |
-| `MAX_ATTEMPTS` | `3` | How many times one file may be retried before it is marked `needs-human` and skipped. |
-| `TIRION_TIMEOUT_SECONDS` | `900` | Seconds to wait for one headless Tirion run on one file. |
-| `SONAR_GATE_TIMEOUT_SECONDS` | `900` | Seconds to wait for the quality gate to report on a PR. |
-| `DRY_RUN` | `true` | When true, agents plan and log but never push, open PRs, or merge. |
-| `RUNS_DIR` | `runs` | Directory the per-run JSONL logs are written to. |
-| `STATE_DIR` | `.state` | Directory the resumable progress state is written to. |
-| `OMEGA_TRACE_FILE` | *(empty)* | Optional path for the Omega trace file; empty disables file tracing. |
+| Variable | Default | What it does |
+| -------- | ------- | ------------ |
+| `GH_TOKEN` | *(empty — secret)* | Used by `gh` to open PRs. Empty uses your `gh` login. |
+| `GHOST_FORK_REPO` | `Yash-Padiya/TryGhost-Ghost` | The only repository PRs may target. `TryGhost/Ghost` is refused. |
+| `GHOST_BASE_BRANCH` | `main` | Branch to read and to open PRs against. |
+| `GHOST_REPO_PATH` | `../TryGhost-Ghost` | Local clone of the fork. |
+| `GHOST_PACKAGE_DIR` | `ghost` | Folder in that clone with Ghost's `package.json` and `test/`. |
+| `MIGRATION_SCOPE` | `ghost/core/server` | Subtree to migrate. |
+| `GHOST_INSTALL_COMMAND` | `pnpm install --frozen-lockfile` | Run once in the worktree; empty skips it. |
+| `GHOST_TEST_COMMAND` | `pnpm vitest run` | Test command; test files are appended. |
+| `TIRION_BIN` | `tirion` | Tirion executable. |
+| `SONAR_TOKEN` | *(empty — secret)* | Reads quality gates. |
+| `SONAR_HOST_URL` | `https://sonarcloud.io` | SonarQube Cloud base URL. |
+| `SONAR_GHOST_PROJECT_KEY` | `Yash-Padiya_TryGhost-Ghost` | Project that analyses the fork. |
+| `MAX_ATTEMPTS` | `3` | Attempts per file before `needs-human`. |
+| `MAX_FILES_PER_RUN` | `5` | Most files handled in one run. |
+| `TIRION_TIMEOUT_SECONDS` | `900` | Limit for one Tirion run. |
+| `TEST_TIMEOUT_SECONDS` | `900` | Limit for the install and for one test run. |
+| `SONAR_GATE_TIMEOUT_SECONDS` | `900` | Wait for the quality gate. |
+| `DRY_RUN` | `true` | Plan and log only: no Tirion run, worktree, push or PR. |
+| `RUNS_DIR` | `runs` | Logs and reports. |
+| `STATE_DIR` | `.state` | Progress, checkpoints, lessons and the worktree. |
 
 ## Running it
 
-TODO — the agent team is not built yet.
+```bash
+npm start        # run now
+npm run tick     # run only if tonight's run (due 02:00 UTC) has not happened
+npm run report   # print the status of every file seen so far
+```
 
-## Morning report
+Start with `DRY_RUN=true`, check the files it lists, then set `DRY_RUN=false`. For the first real
+run, `MAX_FILES_PER_RUN=1` keeps it small.
 
-TODO — what the Reporter produces and where it is written.
+To run nightly, call `tick` from cron. Cron has a short `PATH`, so set one that contains `node`,
+`pnpm`, `tirion` and `gh`:
+
+```cron
+PATH=/usr/local/bin:/usr/bin
+*/15 * * * * cd /path/to/Nightshift-moment-migrator && npm run --silent tick
+```
+
+## Logs and morning report
+
+Each run writes `runs/<time>-<pid>.jsonl`, one JSON line per step with a `time` field, and
+`runs/report-<time>-<pid>.md`, listing each file's status, attempts, PR link and failure reason.
+Commit these; `.state/` stays local. To retry a `needs-human` file, delete its entry from
+`.state/progress.json`.
 
 ## Pull-the-plug test
 
-TODO — kill the process mid-run, restart it, and document the expected behaviour: the run resumes
-from the last completed step recorded in `STATE_DIR`, no file is migrated twice, and the run log
-in `runs/` shows the interruption and the resume.
+1. Start `npm start` with `DRY_RUN=false`.
+2. When the log shows `check.started`, run `kill -9` on the `node src/index.js run` process.
+3. Run `npm start` again.
+
+The new log shows `run.resumed` with `next: ["check"]`, and the Fixer does not run again. A step
+that was in progress at the kill runs again, which is safe: a committed attempt is not rewritten and
+an open PR is reused. If a Tirion or test process outlived the kill, it is stopped first
+(`orphan.killed`). `npm test` covers this case with a fake Tirion.
 
 ## Safety rules
 
-- PRs go **only** to `Yash-Padiya/TryGhost-Ghost`, never to any other upstream.
-- Nothing is merged on red tests or a failing SonarQube quality gate.
-- After `MAX_ATTEMPTS` failed attempts, a file is marked `needs-human` and skipped; the run moves
-  on to the next file instead of retrying forever.
-- Secrets are never written to logs — `LLM_KEY`, `GH_TOKEN`, and `SONAR_TOKEN` are redacted
-  before any line reaches `runs/`.
+- PRs go **only** to `GHOST_FORK_REPO`, and the push is refused unless the clone's `origin` is that
+  repository.
+- Nothing is merged automatically. No PR is opened on failing unit tests; merge only PRs whose
+  quality gate passed.
+- Headless Tirion runs with `--access workspace`, no shell tool, and fails rather than approving
+  anything that would need a person.
+- `GH_TOKEN` and `SONAR_TOKEN` are removed from the environment of Tirion and the test runs, and
+  redacted from logs and reports.
 - One file per PR, so every change stays reviewable and revertible on its own.
 
 ## Links
