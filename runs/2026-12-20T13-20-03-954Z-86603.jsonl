@@ -221,3 +221,4 @@
 {"time":"2026-12-20T13:25:05.081Z","step":"shift.waiting","waitMs":298994,"reason":"3 files in a row failed with errors"}
 {"time":"2026-12-20T13:30:04.266Z","step":"shift.report","report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/shift-2026-12-20T13-20-03-955Z.md"}
 {"time":"2026-12-20T13:30:04.807Z","step":"reporter.finished","sent":true}
+{"time":"2026-12-20T13:30:04.863Z","step":"scribe.failed","reason":"git pull failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
