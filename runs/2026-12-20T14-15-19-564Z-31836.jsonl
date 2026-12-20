@@ -61,3 +61,38 @@
 {"time":"2026-12-20T14:15:29.928Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":3}
 {"time":"2026-12-20T14:15:29.928Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":4}
 {"time":"2026-12-20T14:15:29.928Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T14:15:33.256Z","step":"scribe.finished","file":"ghost/core/server/models/invite.js","attempt":1,"pushed":true}
+{"time":"2026-12-20T14:15:33.259Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T14:15:33.259Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":4}
+{"time":"2026-12-20T14:15:33.260Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T14:15:33.260Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T14:15:33.261Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T14:15:33.261Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T14:15:33.262Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T14:15:33.263Z","step":"workflow.finished","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-20T14:15:33.263Z","step":"file.deferred","file":"ghost/core/server/models/invite.js","attempt":1,"status":"deferred","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:33.265Z","step":"workflow.started","file":"ghost/core/server/models/post.js","attempt":1}
+{"time":"2026-12-20T14:15:33.265Z","step":"workflow.superstep.started","file":"ghost/core/server/models/post.js","attempt":1,"superstep":0}
+{"time":"2026-12-20T14:15:33.265Z","step":"workflow.step.started","file":"ghost/core/server/models/post.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T14:15:33.265Z","step":"workflow.step.finished","file":"ghost/core/server/models/post.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T14:15:33.266Z","step":"workflow.checkpointed","file":"ghost/core/server/models/post.js","attempt":1,"superstep":0}
+{"time":"2026-12-20T14:15:33.266Z","step":"workflow.superstep.started","file":"ghost/core/server/models/post.js","attempt":1,"superstep":1}
+{"time":"2026-12-20T14:15:33.266Z","step":"workflow.step.started","file":"ghost/core/server/models/post.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T14:15:33.268Z","step":"fix.started","file":"ghost/core/server/models/post.js","attempt":1}
+{"time":"2026-12-20T14:15:36.327Z","step":"fix.finished","file":"ghost/core/server/models/post.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:36.331Z","step":"workflow.step.finished","file":"ghost/core/server/models/post.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T14:15:36.332Z","step":"workflow.checkpointed","file":"ghost/core/server/models/post.js","attempt":1,"superstep":1}
+{"time":"2026-12-20T14:15:36.332Z","step":"workflow.superstep.started","file":"ghost/core/server/models/post.js","attempt":1,"superstep":2}
+{"time":"2026-12-20T14:15:36.332Z","step":"workflow.step.started","file":"ghost/core/server/models/post.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T14:15:36.333Z","step":"review.started","file":"ghost/core/server/models/post.js","attempt":1}
+{"time":"2026-12-20T14:15:36.333Z","step":"review.finished","file":"ghost/core/server/models/post.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:36.336Z","step":"workflow.step.finished","file":"ghost/core/server/models/post.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T14:15:36.336Z","step":"workflow.checkpointed","file":"ghost/core/server/models/post.js","attempt":1,"superstep":2}
+{"time":"2026-12-20T14:15:36.337Z","step":"workflow.superstep.started","file":"ghost/core/server/models/post.js","attempt":1,"superstep":3}
+{"time":"2026-12-20T14:15:36.337Z","step":"workflow.step.started","file":"ghost/core/server/models/post.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T14:15:36.338Z","step":"merge.started","file":"ghost/core/server/models/post.js","attempt":1}
+{"time":"2026-12-20T14:15:36.338Z","step":"merge.finished","file":"ghost/core/server/models/post.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:36.340Z","step":"workflow.step.finished","file":"ghost/core/server/models/post.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T14:15:36.340Z","step":"workflow.checkpointed","file":"ghost/core/server/models/post.js","attempt":1,"superstep":3}
+{"time":"2026-12-20T14:15:36.340Z","step":"workflow.superstep.started","file":"ghost/core/server/models/post.js","attempt":1,"superstep":4}
+{"time":"2026-12-20T14:15:36.340Z","step":"workflow.step.started","file":"ghost/core/server/models/post.js","attempt":1,"node":"scribe","superstep":4}
