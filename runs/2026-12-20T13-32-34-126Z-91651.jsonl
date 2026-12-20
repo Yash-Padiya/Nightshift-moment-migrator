@@ -206,3 +206,18 @@
 {"time":"2026-12-20T13:38:10.280Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":3}
 {"time":"2026-12-20T13:38:10.280Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":4}
 {"time":"2026-12-20T13:38:10.280Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T13:38:13.545Z","step":"scribe.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"pushed":true}
+{"time":"2026-12-20T13:38:13.550Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T13:38:13.551Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":4}
+{"time":"2026-12-20T13:38:13.552Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:38:13.552Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T13:38:13.553Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T13:38:13.553Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:38:13.554Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:38:13.555Z","step":"workflow.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1}
+{"time":"2026-12-20T13:38:13.555Z","step":"file.deferred","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"status":"deferred","reason":"Tirion exited 1: error: Tirion's record of /home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/.state/ghost-worktree no longer matches the folder there, which is on another volume than the one workspace ecbfa636ab0e7b60ea86b0e7e1886d03 was recorded on: if it is the same folder, run `tirion workspaces relink ecbfa636ab0e7b60ea86b0e7e1886d03 /home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/.state/ghost-worktree --allow-cross-volume`; if it is another one, run `tirion workspaces forget ecbfa636ab0e7b60ea86b0e7e1886d03 --path /home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/.state/ghost-worktree`"}
+{"time":"2026-12-20T13:38:13.556Z","step":"run.blocked","reason":"3 files in a row failed with errors"}
+{"time":"2026-12-20T13:38:13.556Z","step":"night.finished","blocked":true,"report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/report-2026-12-20T13-32-34-126Z-91651.md"}
+{"time":"2026-12-20T13:38:13.556Z","step":"shift.waiting","waitMs":260691,"reason":"3 files in a row failed with errors"}
+{"time":"2026-12-20T13:42:34.430Z","step":"shift.report","report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/shift-2026-12-20T13-32-34-127Z.md"}
+{"time":"2026-12-20T13:42:35.008Z","step":"reporter.finished","sent":true}
