@@ -26,3 +26,17 @@
 {"time":"2026-12-20T14:22:41.193Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":3}
 {"time":"2026-12-20T14:22:41.193Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":4}
 {"time":"2026-12-20T14:22:41.193Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T14:22:44.347Z","step":"scribe.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"pushed":true}
+{"time":"2026-12-20T14:22:44.362Z","step":"workflow.step.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T14:22:44.363Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":4}
+{"time":"2026-12-20T14:22:44.363Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":5}
+{"time":"2026-12-20T14:22:44.363Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T14:22:44.364Z","step":"workflow.step.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T14:22:44.364Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":5}
+{"time":"2026-12-20T14:22:44.365Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":5}
+{"time":"2026-12-20T14:22:44.366Z","step":"workflow.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1}
+{"time":"2026-12-20T14:22:44.367Z","step":"run.blocked","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"status":"deferred","reason":"pnpm was not found on PATH"}
+{"time":"2026-12-20T14:22:44.367Z","step":"night.finished","blocked":true,"report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/report-2026-12-20T14-22-16-542Z-39884.md"}
+{"time":"2026-12-20T14:22:44.367Z","step":"shift.waiting","waitMs":272055,"reason":"pnpm was not found on PATH"}
+{"time":"2026-12-20T14:27:16.598Z","step":"shift.report","report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/shift-2026-12-20T14-22-16-542Z.md"}
+{"time":"2026-12-20T14:27:17.141Z","step":"reporter.finished","sent":true}
