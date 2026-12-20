@@ -26,3 +26,38 @@
 {"time":"2026-12-20T14:15:23.234Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":3}
 {"time":"2026-12-20T14:15:23.234Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":4}
 {"time":"2026-12-20T14:15:23.234Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T14:15:26.679Z","step":"scribe.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"pushed":true}
+{"time":"2026-12-20T14:15:26.685Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T14:15:26.685Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":4}
+{"time":"2026-12-20T14:15:26.685Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T14:15:26.685Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T14:15:26.686Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T14:15:26.686Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T14:15:26.687Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T14:15:26.688Z","step":"workflow.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1}
+{"time":"2026-12-20T14:15:26.688Z","step":"file.deferred","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"status":"deferred","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:26.690Z","step":"workflow.started","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-20T14:15:26.690Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":0}
+{"time":"2026-12-20T14:15:26.690Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T14:15:26.690Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T14:15:26.690Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":0}
+{"time":"2026-12-20T14:15:26.690Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":1}
+{"time":"2026-12-20T14:15:26.690Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T14:15:26.692Z","step":"fix.started","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-20T14:15:29.761Z","step":"fix.finished","file":"ghost/core/server/models/invite.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:29.915Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T14:15:29.915Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":1}
+{"time":"2026-12-20T14:15:29.915Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":2}
+{"time":"2026-12-20T14:15:29.915Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T14:15:29.917Z","step":"review.started","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-20T14:15:29.919Z","step":"review.finished","file":"ghost/core/server/models/invite.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:29.922Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T14:15:29.922Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":2}
+{"time":"2026-12-20T14:15:29.923Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":3}
+{"time":"2026-12-20T14:15:29.923Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T14:15:29.924Z","step":"merge.started","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-20T14:15:29.925Z","step":"merge.finished","file":"ghost/core/server/models/invite.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:29.927Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T14:15:29.928Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":3}
+{"time":"2026-12-20T14:15:29.928Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":4}
+{"time":"2026-12-20T14:15:29.928Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"scribe","superstep":4}
