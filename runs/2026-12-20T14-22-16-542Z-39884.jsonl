@@ -1,0 +1,28 @@
+{"time":"2026-12-20T14:22:16.543Z","step":"shift.started","shift":"2026-12-20T14-22-16-542Z","deadline":"2026-12-20T14:27:16.422Z","dryRun":false}
+{"time":"2026-12-20T14:22:16.544Z","step":"night.started","dryRun":false}
+{"time":"2026-12-20T14:22:16.616Z","step":"scout.finished","files":["ghost/core/server/auth/passwordreset.ts","ghost/core/server/auth/session/index.ts","ghost/core/server/auth/setup.ts","ghost/core/server/data/exporter/export-filename.js","ghost/core/server/data/importer/handlers/markdown.js"]}
+{"time":"2026-12-20T14:22:16.628Z","step":"workflow.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1}
+{"time":"2026-12-20T14:22:16.628Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":0}
+{"time":"2026-12-20T14:22:16.628Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T14:22:16.631Z","step":"workflow.step.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T14:22:16.632Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":0}
+{"time":"2026-12-20T14:22:16.633Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":1}
+{"time":"2026-12-20T14:22:16.633Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T14:22:16.665Z","step":"fix.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1}
+{"time":"2026-12-20T14:22:40.886Z","step":"fix.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"changed":true}
+{"time":"2026-12-20T14:22:41.045Z","step":"workflow.step.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T14:22:41.046Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":1}
+{"time":"2026-12-20T14:22:41.046Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":2}
+{"time":"2026-12-20T14:22:41.046Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T14:22:41.048Z","step":"review.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1}
+{"time":"2026-12-20T14:22:41.182Z","step":"review.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"verdict":"blocked","reason":"pnpm was not found on PATH"}
+{"time":"2026-12-20T14:22:41.186Z","step":"workflow.step.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T14:22:41.187Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":2}
+{"time":"2026-12-20T14:22:41.187Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":3}
+{"time":"2026-12-20T14:22:41.187Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T14:22:41.189Z","step":"merge.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1}
+{"time":"2026-12-20T14:22:41.189Z","step":"merge.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"verdict":"blocked","reason":"pnpm was not found on PATH"}
+{"time":"2026-12-20T14:22:41.192Z","step":"workflow.step.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T14:22:41.193Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":3}
+{"time":"2026-12-20T14:22:41.193Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":4}
+{"time":"2026-12-20T14:22:41.193Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"scribe","superstep":4}
