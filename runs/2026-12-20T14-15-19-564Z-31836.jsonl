@@ -1,0 +1,28 @@
+{"time":"2026-12-20T14:15:19.565Z","step":"shift.started","shift":"2026-12-20T14-15-19-565Z","deadline":"2026-12-20T14:20:19.445Z","dryRun":false}
+{"time":"2026-12-20T14:15:19.566Z","step":"night.started","dryRun":false}
+{"time":"2026-12-20T14:15:19.700Z","step":"scout.finished","files":["ghost/core/server/models/base/plugins/sanitize.js","ghost/core/server/models/invite.js","ghost/core/server/models/post.js","ghost/core/server/overrides.js","ghost/core/server/services/automations/automation-entry-stats.ts"]}
+{"time":"2026-12-20T14:15:19.713Z","step":"workflow.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1}
+{"time":"2026-12-20T14:15:19.713Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":0}
+{"time":"2026-12-20T14:15:19.714Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T14:15:19.717Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T14:15:19.719Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":0}
+{"time":"2026-12-20T14:15:19.719Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":1}
+{"time":"2026-12-20T14:15:19.719Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T14:15:19.750Z","step":"fix.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1}
+{"time":"2026-12-20T14:15:23.084Z","step":"fix.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:23.222Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T14:15:23.222Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":1}
+{"time":"2026-12-20T14:15:23.223Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":2}
+{"time":"2026-12-20T14:15:23.223Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T14:15:23.224Z","step":"review.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1}
+{"time":"2026-12-20T14:15:23.224Z","step":"review.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:23.228Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T14:15:23.228Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":2}
+{"time":"2026-12-20T14:15:23.228Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":3}
+{"time":"2026-12-20T14:15:23.228Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T14:15:23.230Z","step":"merge.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1}
+{"time":"2026-12-20T14:15:23.231Z","step":"merge.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there"}
+{"time":"2026-12-20T14:15:23.234Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T14:15:23.234Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":3}
+{"time":"2026-12-20T14:15:23.234Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":4}
+{"time":"2026-12-20T14:15:23.234Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"scribe","superstep":4}
