@@ -18,6 +18,7 @@ import { FileMemoryStore } from "@future-agi/omega-memory";
 import { agent, tool } from "@future-agi/omega-sdk";
 import { readJson, slugFor, writeJson } from "./files.js";
 import { fixFile, testFile } from "./ghost.js";
+import { stopsNight } from "./retry.js";
 
 const MEMORY_SCOPE = { workspaceId: "nightshift" };
 
@@ -51,11 +52,14 @@ function policy(id, toolName) {
   });
 }
 
-// `job` is {file, attempt}. Both tools return `blocked` rather than throwing, so the runner can stop
-// the night without using up one of the file's attempts.
+// `job` is {file, attempt}. Neither tool throws. A failure comes back as `blocked` (stop the night) or
+// `error` (move to the next file), and neither uses up one of the file's attempts.
 export function createTeam({ config, job, log, publish, onEvent, onCheckpoint }) {
   const store = new FileMemoryStore(join(config.stateDir, "lessons.jsonl"));
   const fixOutcomeFile = join(config.stateDir, "outcomes", `${slugFor(job.file)}-${job.attempt}.json`);
+
+  const onRetry = (details) => log("retry", { ...job, ...details });
+  const failed = (outcome) => outcome?.verdict === "blocked" || outcome?.verdict === "error";
 
   const guarded = (name, work) => async () => {
     log(`${name}.started`, job);
@@ -63,23 +67,28 @@ export function createTeam({ config, job, log, publish, onEvent, onCheckpoint })
     try {
       outcome = await work();
     } catch (error) {
-      outcome = { verdict: "blocked", reason: error.message };
+      outcome = { verdict: stopsNight(error) ? "blocked" : "error", reason: error.message };
     }
     log(`${name}.finished`, { ...job, ...outcome });
     return outcome;
   };
 
+  const fix = guarded("fix", async () => {
+    if (config.dryRun) return { changed: false, planned: true };
+    const lessons = (await lessonsFor(store, job.file)).map((record) => record.content);
+    return fixFile(config, { ...job, onRetry }, lessons);
+  });
+
   const fixTool = tool({
     name: "fix_file",
     description: "Rewrite one file from moment to Luxon with Tirion and commit it.",
     inputSchema: {},
-    execute: guarded("fix", async () => {
-      if (config.dryRun) return { changed: false, planned: true };
-      const lessons = (await lessonsFor(store, job.file)).map((record) => record.content);
-      const outcome = await fixFile(config, job, lessons);
-      writeJson(fixOutcomeFile, outcome);
+    // Failures are saved too, so the Checker passes them on instead of reading an older outcome.
+    execute: async () => {
+      const outcome = await fix();
+      if (!config.dryRun) writeJson(fixOutcomeFile, outcome);
       return outcome;
-    }),
+    },
   });
 
   const checkTool = tool({
@@ -90,8 +99,9 @@ export function createTeam({ config, job, log, publish, onEvent, onCheckpoint })
       if (config.dryRun) return { verdict: "planned" };
       const fix = readJson(fixOutcomeFile);
       if (fix === undefined) return { verdict: "blocked", reason: "The Fixer did not finish" };
+      if (failed(fix)) return fix;
       let result = fix.changed ? await testFile(config, job) : { verdict: "fail", reason: fix.reason };
-      if (result.verdict === "pass") result = await publish(config, job);
+      if (result.verdict === "pass") result = await publish(config, { ...job, sha: result.sha, onRetry });
       if (result.verdict === "fail") await remember(store, job, result.reason);
       return result;
     }),

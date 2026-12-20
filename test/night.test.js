@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { prepareWorktree } from "../src/ghost.js";
 import { runNight } from "../src/night.js";
+import { findExecutable } from "../src/process.js";
 import { createFixture, TARGET } from "./fixture.js";
 
 const pass = async () => ({ verdict: "pass", pr: "https://example.com/pr/1" });
@@ -60,9 +62,121 @@ test("a broken environment stops the night without using an attempt", async () =
     },
   });
 
-  assert.equal(result.blocked, true);
-  assert.equal(result.progress.files[TARGET].status, "in-progress");
+  assert.equal(result.blocked, false, "an unknown error belongs to the file");
+  assert.equal(result.progress.files[TARGET].status, "deferred");
   assert.equal(result.progress.files[TARGET].attempts, 0);
+});
+
+test("a refused sign-in stops the night without counting anything against the file", async () => {
+  const { config } = createFixture({}, ["zeta"]);
+  const result = await runNight(config, {
+    publish: async () => {
+      throw new Error("gh pr list failed: HTTP 401: Bad credentials");
+    },
+  });
+
+  assert.equal(result.blocked, true);
+  assert.deepEqual(Object.keys(result.progress.files), [TARGET]);
+  assert.equal(result.progress.files[TARGET].errors, undefined);
+});
+
+test("a bad file is set aside, the next one is done, and it is given up after MAX_ATTEMPTS", async () => {
+  const { config } = createFixture({}, ["zeta"]);
+  const publish = async (_config, { file }) => {
+    if (file === TARGET) throw new Error("git push failed: ! [rejected] non-fast-forward");
+    return { verdict: "pass" };
+  };
+  const first = await runNight(config, { publish });
+  assert.equal(first.blocked, false);
+  assert.equal(first.progress.files[TARGET].status, "deferred");
+  assert.equal(first.progress.files["ghost/core/server/zeta.js"].status, "done");
+
+  const second = await runNight(config, { publish });
+  assert.equal(second.progress.files[TARGET].status, "needs-human");
+  assert.equal(second.progress.files[TARGET].attempts, 0);
+});
+
+test("a deferred file waits behind files not tried yet", async () => {
+  const { config } = createFixture({ MAX_FILES_PER_RUN: "1" }, ["zeta"]);
+  const publish = async () => {
+    throw new Error("git push failed: rejected");
+  };
+  await runNight(config, { publish });
+  const second = await runNight(config, { publish });
+
+  assert.deepEqual(second.files, ["ghost/core/server/zeta.js"]);
+});
+
+test("three errors in a row stop the night and are not counted", async () => {
+  const { config } = createFixture({}, ["eta", "theta", "zeta"]);
+  const result = await runNight(config, {
+    publish: async () => {
+      throw new Error("something new");
+    },
+  });
+
+  assert.equal(result.blocked, true);
+  const entries = Object.values(result.progress.files);
+  assert.equal(entries.length, 3);
+  assert.ok(entries.every((entry) => entry.status === "deferred" && entry.errors === 0));
+});
+
+test("Tirion exit 75 is retried from a clean worktree without using an attempt", async () => {
+  const { root, config } = createFixture();
+  config.retryDelayMs = 1;
+  writeFileSync(join(root, "bin/lose-connection"), "2");
+  const result = await runNight(config, { publish: pass });
+
+  assert.equal(result.progress.files[TARGET].status, "done");
+  assert.equal(result.progress.files[TARGET].attempts, 1);
+  assert.equal(tirionCalls(root).length, 3);
+  assert.equal(logSteps(result.log).filter((entry) => entry.step === "retry").length, 2);
+});
+
+test("Tirion giving up on reconnects with exit 1 is retried too", async () => {
+  const { root, config } = createFixture();
+  config.retryDelayMs = 1;
+  writeFileSync(join(root, "bin/lose-connection"), "1");
+  writeFileSync(join(root, "bin/as-exit-1"), "");
+  const result = await runNight(config, { publish: pass });
+
+  assert.equal(result.progress.files[TARGET].status, "done");
+  assert.equal(tirionCalls(root).length, 2);
+});
+
+test("dependencies left by an earlier test run are removed before Tirion starts", async () => {
+  const { config } = createFixture();
+  const path = await prepareWorktree(config, TARGET);
+  writeFileSync(join(config.repoPath, ".git/info/exclude"), "node_modules\n");
+  mkdirSync(join(path, "node_modules/dep"), { recursive: true });
+  const result = await runNight(config, { publish: pass });
+
+  assert.equal(result.progress.files[TARGET].status, "done");
+});
+
+test("tests that already fail without the change use no attempt", async () => {
+  const { config, repo } = createFixture();
+  writeFileSync(join(repo, "ghost/test/unit/server/dates.test.js"), "throw new Error('missing asset');\n");
+  execFileSync(findExecutable("git"), ["commit", "--quiet", "-am", "Broke the test"], { cwd: repo });
+  // Inherited from this test run, it makes the fake Ghost's `node --test` exit 0 on failures.
+  delete process.env.NODE_TEST_CONTEXT;
+  const result = await runNight(config, { publish: pass });
+
+  assert.equal(result.progress.files[TARGET].status, "deferred");
+  assert.equal(result.progress.files[TARGET].attempts, 0);
+  assert.match(result.progress.files[TARGET].reason, /already fail without the change/);
+});
+
+test("a provider that stays unreachable stops the night", async () => {
+  const { root, config } = createFixture({ RETRY_LIMIT: "2" });
+  config.retryDelayMs = 1;
+  writeFileSync(join(root, "bin/lose-connection"), "99");
+  const result = await runNight(config, { publish: pass });
+
+  assert.equal(result.blocked, true);
+  assert.equal(tirionCalls(root).length, 3);
+  assert.equal(result.progress.files[TARGET].attempts, 0);
+  assert.equal(result.progress.files[TARGET].errors, undefined);
 });
 
 test("a dry run changes nothing", async () => {

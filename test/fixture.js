@@ -14,6 +14,19 @@ const args = process.argv.slice(2);
 const root = args[args.indexOf("--cd") + 1];
 const file = /^File: (.+)$/m.exec(args.at(-1))[1];
 fs.appendFileSync(__dirname + "/calls.log", file + "\\n");
+if (fs.existsSync(root + "/node_modules")) {
+  process.stderr.write("tool: grep\\nerror: non-interactive prompt requested permission\\n");
+  process.exit(1);
+}
+const lost = __dirname + "/lose-connection";
+const left = fs.existsSync(lost) ? Number(fs.readFileSync(lost, "utf8")) : 0;
+if (left > 0) {
+  fs.writeFileSync(lost, String(left - 1));
+  fs.writeFileSync(root + "/half-done.txt", "partial\\n");
+  if (!fs.existsSync(__dirname + "/as-exit-1")) process.exit(75);
+  process.stderr.write("error: provider stream failed; gave up after 5 reconnect attempts over 21s\\n");
+  process.exit(1);
+}
 fs.writeFileSync(root + "/" + file, "module.exports = () => 2026;\\n");
 if (fs.existsSync(__dirname + "/touch-other")) fs.writeFileSync(root + "/extra.txt", "no\\n");
 `;
@@ -23,16 +36,19 @@ function write(root, path, content) {
   writeFileSync(join(root, path), content);
 }
 
-export function createFixture(overrides = {}) {
+// `others` names more modules that import moment, each with its own test.
+export function createFixture(overrides = {}, others = []) {
   const root = mkdtempSync(join(tmpdir(), "nightshift-"));
   const repo = join(root, "ghost-repo");
-  write(repo, TARGET, "const moment = require('moment');\nmodule.exports = () => moment().year();\n");
-  write(
-    repo,
-    "ghost/test/unit/server/dates.test.js",
-    "const test = require('node:test');\nconst assert = require('node:assert');\n" +
-      "test('year', () => assert.strictEqual(require('../../../core/server/dates')(), 2026));\n",
-  );
+  for (const name of ["dates", ...others]) {
+    write(repo, `ghost/core/server/${name}.js`, "const moment = require('moment');\nmodule.exports = () => moment().year();\n");
+    write(
+      repo,
+      `ghost/test/unit/server/${name}.test.js`,
+      "const test = require('node:test');\nconst assert = require('node:assert');\n" +
+        `test('year', () => assert.strictEqual(require('../../../core/server/${name}')(), 2026));\n`,
+    );
+  }
   const git = (...args) => execFileSync(findExecutable("git"), args, { cwd: repo });
   git("init", "--quiet", "--initial-branch=main");
   git("config", "user.email", "test@example.com");
@@ -47,6 +63,7 @@ export function createFixture(overrides = {}) {
   const env = {
     GHOST_REPO_PATH: repo,
     GHOST_INSTALL_COMMAND: "",
+    GHOST_BUILD_COMMAND: "",
     GHOST_TEST_COMMAND: `${process.execPath} --test`,
     TIRION_BIN: join(root, "bin/tirion"),
     DRY_RUN: "false",

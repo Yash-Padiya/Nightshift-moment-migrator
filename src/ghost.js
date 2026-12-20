@@ -4,6 +4,7 @@ import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { slugFor } from "./files.js";
 import { run, withoutSecrets } from "./process.js";
+import { withRetry } from "./retry.js";
 
 const MOMENT_IMPORT = String.raw`(require\(|from )['"]moment(-timezone)?['"]`;
 const SOURCE_FILE = /\.[cm]?[jt]s$/;
@@ -15,7 +16,8 @@ const childFile = (config) => join(config.stateDir, "child.json");
 
 export async function git(cwd, args, { allowFailure = false } = {}) {
   const result = await run("git", args, { cwd });
-  if (result.code !== 0 && !allowFailure) throw new Error(`git ${args[0]} failed: ${result.stderr.trim()}`);
+  const detail = result.timedOut ? "timed out" : result.stderr.trim();
+  if (result.code !== 0 && !allowFailure) throw new Error(`git ${args[0]} failed: ${detail}`);
   return result;
 }
 
@@ -72,6 +74,7 @@ function fixPrompt(file, lessons) {
     `File: ${file}`,
     "Edit only that file. Keep its behaviour identical, including time zones, DST, format tokens and",
     "what callers receive. Remove every moment import from it. Do not commit or push.",
+    "Read only files inside this repository, never node_modules or anything outside it. You have no shell.",
     history,
   ].join("\n");
 }
@@ -81,9 +84,34 @@ async function changedFiles(path) {
   return stdout.split("\0").filter(Boolean).map((entry) => entry.slice(3));
 }
 
-export async function fixFile(config, { file, attempt }, lessons) {
+const EXIT_CONNECTION_LOST = 75;
+const GAVE_UP_RECONNECTING = /gave up after \d+ reconnect attempts/;
+const PROVIDER_LOST = "Tirion lost the model provider";
+
+// Tirion documents exit 75 for an unreachable provider, but some providers end with exit 1 after
+// their reconnects run out. Both are safe to run again, each time from a clean worktree.
+function runTirion(config, path, args, onRetry) {
+  const once = async () => {
+    await discardChanges(path);
+    const result = await run(config.tirionBin, args, {
+      cwd: path,
+      env: withoutSecrets(),
+      timeoutMs: config.tirionTimeoutMs + 30_000,
+      childFile: childFile(config),
+    });
+    const gaveUp = result.code === 1 && GAVE_UP_RECONNECTING.test(result.stderr);
+    if (result.code === EXIT_CONNECTION_LOST || gaveUp) throw new Error(`${PROVIDER_LOST} (exit ${result.code})`);
+    return result;
+  };
+  return withRetry(config, once, { onRetry, retryable: (error) => error.message.startsWith(PROVIDER_LOST) });
+}
+
+export async function fixFile(config, { file, attempt, onRetry }, lessons) {
   const path = await prepareWorktree(config, file);
   if (await hasAttemptCommit(config, path, attempt)) return { changed: true, note: "commit from before the restart" };
+  // Installed dependencies link to a store outside the worktree, and Tirion reading one there ends the
+  // run under fail-on-ask. The test step installs them again.
+  await git(path, ["clean", "-fdqX"]);
 
   const args = [
     "--cd", path,
@@ -96,14 +124,13 @@ export async function fixFile(config, { file, attempt }, lessons) {
     "--timeout", String(config.tirionTimeoutMs / 1000),
     "--prompt", fixPrompt(file, lessons),
   ];
-  const result = await run(config.tirionBin, args, {
-    cwd: path,
-    env: withoutSecrets(),
-    timeoutMs: config.tirionTimeoutMs + 30_000,
-    childFile: childFile(config),
-  });
+  const result = await runTirion(config, path, args, onRetry);
   if (result.timedOut || result.code === 143) return { changed: false, reason: "Tirion timed out" };
-  if (result.code !== 0) throw new Error(`Tirion exited ${result.code}: ${result.stderr.slice(-2000)}`);
+  if (result.code !== 0) {
+    // The `error:` line says why; the rest of stderr is Tirion's progress output.
+    const cause = result.stderr.split("\n").findLast((line) => line.startsWith("error:"));
+    throw new Error(`Tirion exited ${result.code}: ${cause ?? result.stderr.slice(-2000)}`);
+  }
 
   const changed = await changedFiles(path);
   if (changed.length === 0) return { changed: false, reason: "Tirion made no change" };
@@ -137,6 +164,14 @@ async function runInGhost(config, command, cwd) {
   return run(name, args, { cwd, env: withoutSecrets(), timeoutMs: config.testTimeoutMs, childFile: childFile(config) });
 }
 
+// Tests that fail on the unchanged file too say nothing about the migration, so no attempt is used.
+async function assertPassedBefore(config, path, file, runTests) {
+  await git(path, ["checkout", "--quiet", config.baseBranch, "--", file]);
+  const baseline = await runTests();
+  await git(path, ["checkout", "--quiet", "HEAD", "--", file]);
+  if (baseline.code !== 0) throw new Error(`Unit tests already fail without the change to ${file}`);
+}
+
 // Local checks for one attempt. `fail` goes back to the Fixer; `skip` needs a person.
 export async function testFile(config, { file, attempt }) {
   const path = await prepareWorktree(config, file);
@@ -151,11 +186,20 @@ export async function testFile(config, { file, attempt }) {
     const install = await runInGhost(config, config.installCommand, path);
     if (install.code !== 0) throw new Error(`Dependency install failed: ${install.stderr.slice(-2000)}`);
   }
+  const packageDir = join(path, config.packageDir);
+  // Some tests read generated assets, which Ghost's own `test` script builds first.
+  if (config.buildCommand.length > 0) {
+    const build = await runInGhost(config, config.buildCommand, packageDir);
+    if (build.code !== 0) throw new Error(`Asset build failed: ${build.stderr.slice(-2000)}`);
+  }
+  const sha = (await git(path, ["rev-parse", "HEAD"])).stdout.trim();
   const relativeTests = tests.map((name) => name.slice(config.packageDir.length + 1));
-  const result = await runInGhost(config, [...config.testCommand, ...relativeTests], join(path, config.packageDir));
+  const runTests = () => runInGhost(config, [...config.testCommand, ...relativeTests], packageDir);
+  const result = await runTests();
   if (result.code !== 0) {
+    await assertPassedBefore(config, path, file, runTests);
     const output = `${result.stdout}\n${result.stderr}`.slice(-3000);
     return { verdict: "fail", reason: `Unit tests failed:\n${output}` };
   }
-  return { verdict: "pass", tests };
+  return { verdict: "pass", tests, sha };
 }

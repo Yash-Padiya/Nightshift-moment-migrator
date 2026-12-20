@@ -1,0 +1,27 @@
+{"time":"2026-12-19T13:04:57.269Z","step":"night.started","dryRun":false}
+{"time":"2026-12-19T13:04:57.305Z","step":"scout.finished","files":["ghost/core/server/api/endpoints/db.js"]}
+{"time":"2026-12-19T13:04:57.313Z","step":"workflow.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1}
+{"time":"2026-12-19T13:04:57.313Z","step":"workflow.superstep.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"superstep":0}
+{"time":"2026-12-19T13:04:57.314Z","step":"workflow.step.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-19T13:04:57.316Z","step":"workflow.step.finished","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-19T13:04:57.318Z","step":"workflow.checkpointed","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"superstep":0}
+{"time":"2026-12-19T13:04:57.318Z","step":"workflow.superstep.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"superstep":1}
+{"time":"2026-12-19T13:04:57.318Z","step":"workflow.step.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"node":"fix","superstep":1}
+{"time":"2026-12-19T13:04:57.351Z","step":"fix.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1}
+{"time":"2026-12-19T13:04:57.427Z","step":"fix.finished","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"changed":true,"note":"commit from before the restart"}
+{"time":"2026-12-19T13:04:57.540Z","step":"workflow.step.finished","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"node":"fix","superstep":1}
+{"time":"2026-12-19T13:04:57.540Z","step":"workflow.checkpointed","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"superstep":1}
+{"time":"2026-12-19T13:04:57.541Z","step":"workflow.superstep.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"superstep":2}
+{"time":"2026-12-19T13:04:57.541Z","step":"workflow.step.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"node":"check","superstep":2}
+{"time":"2026-12-19T13:04:57.542Z","step":"check.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1}
+{"time":"2026-12-19T13:06:33.145Z","step":"check.finished","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"verdict":"pass","merged":true,"pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/2"}
+{"time":"2026-12-19T13:06:33.282Z","step":"workflow.step.finished","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"node":"check","superstep":2}
+{"time":"2026-12-19T13:06:33.282Z","step":"workflow.checkpointed","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"superstep":2}
+{"time":"2026-12-19T13:06:33.283Z","step":"workflow.superstep.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"superstep":3}
+{"time":"2026-12-19T13:06:33.283Z","step":"workflow.step.started","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"node":"final","superstep":3}
+{"time":"2026-12-19T13:06:33.283Z","step":"workflow.step.finished","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"node":"final","superstep":3}
+{"time":"2026-12-19T13:06:33.283Z","step":"workflow.checkpointed","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"superstep":3}
+{"time":"2026-12-19T13:06:33.284Z","step":"workflow.checkpointed","file":"ghost/core/server/api/endpoints/db.js","attempt":1,"superstep":3}
+{"time":"2026-12-19T13:06:33.284Z","step":"workflow.finished","file":"ghost/core/server/api/endpoints/db.js","attempt":1}
+{"time":"2026-12-19T13:06:33.285Z","step":"file.updated","file":"ghost/core/server/api/endpoints/db.js","status":"done","attempts":1,"pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/2","merged":true}
+{"time":"2026-12-19T13:06:33.285Z","step":"night.finished","blocked":false,"report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/report-2026-12-19T13-04-57-269Z-167383.md"}

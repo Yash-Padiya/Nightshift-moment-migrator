@@ -9,6 +9,9 @@ import { killOrphan } from "./process.js";
 import { publishAndGate } from "./publish.js";
 import { writeReport } from "./report.js";
 
+// This many files failing in a row points at something broken that was not recognised.
+const MAX_ERRORS_IN_A_ROW = 3;
+
 export const progressPath = (config) => join(config.stateDir, config.dryRun ? "progress.dry-run.json" : "progress.json");
 const checkpointPath = (config, file) => join(config.stateDir, "checkpoints", `${slugFor(file)}.json`);
 
@@ -39,11 +42,11 @@ function lock(config) {
 }
 
 function parseVerdict(run) {
-  if (run.status !== "succeeded") return { verdict: "blocked", reason: `Workflow ${run.status}` };
+  if (run.status !== "succeeded") return { verdict: "error", reason: `Workflow ${run.status}` };
   try {
     return JSON.parse(run.output.content);
   } catch {
-    return { verdict: "blocked", reason: "The Checker returned no verdict" };
+    return { verdict: "error", reason: "The Checker returned no verdict" };
   }
 }
 
@@ -78,41 +81,82 @@ function nextStatus(verdict, attempts, maxAttempts) {
   return "in-progress";
 }
 
-// Returns false when something outside the file is broken, which ends the night.
+// A file that could not be checked goes to the back of the queue, with no attempt used. Errors of its
+// own are counted, so it cannot come back for ever.
+function setAside({ config, log }, progress, job, { verdict, reason }) {
+  const entry = progress.files[job.file];
+  entry.status = "deferred";
+  entry.reason = reason;
+  if (verdict === "error") {
+    entry.errors = (entry.errors ?? 0) + 1;
+    if (entry.errors >= config.maxAttempts) entry.status = "needs-human";
+  }
+  writeJson(progressPath(config), progress);
+  rmSync(checkpointPath(config, job.file), { force: true });
+  log(verdict === "error" ? "file.deferred" : "run.blocked", { ...job, status: entry.status, reason });
+}
+
+// Returns the last verdict: `blocked` ends the night, `error` counts towards ending it.
 async function handleFile(context, progress, file) {
   const { config, log } = context;
   const entry = progress.files[file] ?? { status: "in-progress", attempts: 0 };
   progress.files[file] = entry;
+  let outcome;
   do {
     entry.status = "in-progress";
     writeJson(progressPath(config), progress);
     const job = { file, attempt: entry.attempts + 1 };
-    const outcome = await runAttempt(context, job);
-    if (outcome.verdict === "blocked") {
-      entry.reason = outcome.reason;
-      writeJson(progressPath(config), progress);
-      rmSync(checkpointPath(config, file), { force: true });
-      log("run.blocked", { ...job, reason: outcome.reason });
-      return false;
+    outcome = await runAttempt(context, job);
+    if (outcome.verdict === "blocked" || outcome.verdict === "error") {
+      setAside(context, progress, job, outcome);
+      return outcome.verdict;
     }
     entry.attempts = job.attempt;
     entry.status = nextStatus(outcome.verdict, entry.attempts, config.maxAttempts);
     entry.reason = outcome.reason;
     entry.pr = outcome.pr ?? entry.pr;
+    entry.merged = outcome.merged ?? entry.merged;
     writeJson(progressPath(config), progress);
     rmSync(checkpointPath(config, file), { force: true });
     log("file.updated", { file, ...entry });
   } while (entry.status === "in-progress");
-  return true;
+  return outcome.verdict;
 }
 
 async function chooseFiles(config, progress) {
-  const unfinished = Object.keys(progress.files).filter((file) => progress.files[file].status === "in-progress");
-  const fresh = (await scout(config)).filter((file) => {
-    const status = progress.files[file]?.status;
-    return status !== "done" && status !== "needs-human" && !unfinished.includes(file);
-  });
-  return [...unfinished, ...fresh].slice(0, config.maxFiles);
+  const statusOf = (file) => progress.files[file]?.status;
+  const unfinished = Object.keys(progress.files).filter((file) => statusOf(file) === "in-progress");
+  const open = (await scout(config)).filter((file) => !["done", "needs-human", "in-progress"].includes(statusOf(file)));
+  const fresh = open.filter((file) => statusOf(file) !== "deferred");
+  const deferred = open.filter((file) => statusOf(file) === "deferred");
+  return [...unfinished, ...fresh, ...deferred].slice(0, config.maxFiles);
+}
+
+// The errors that stopped the night were probably not those files' fault, so they are not counted.
+function forgiveErrors(config, progress, files) {
+  for (const file of files) {
+    const entry = progress.files[file];
+    entry.errors -= 1;
+    entry.status = "deferred";
+  }
+  writeJson(progressPath(config), progress);
+}
+
+// Returns true when the night had to stop early.
+async function handleFiles(context, progress, files) {
+  const failing = [];
+  for (const file of files) {
+    const verdict = await handleFile(context, progress, file);
+    if (verdict === "blocked") return true;
+    if (verdict === "error") failing.push(file);
+    else failing.length = 0;
+    if (failing.length === MAX_ERRORS_IN_A_ROW) {
+      forgiveErrors(context.config, progress, failing);
+      context.log("run.blocked", { reason: `${MAX_ERRORS_IN_A_ROW} files in a row failed with errors` });
+      return true;
+    }
+  }
+  return false;
 }
 
 export async function runNight(config, { publish = publishAndGate } = {}) {
@@ -125,11 +169,7 @@ export async function runNight(config, { publish = publishAndGate } = {}) {
     const files = await chooseFiles(config, progress);
     log("scout.finished", { files });
 
-    let blocked = false;
-    for (const file of files) {
-      blocked = !(await handleFile({ config, log, publish }, progress, file));
-      if (blocked) break;
-    }
+    const blocked = await handleFiles({ config, log, publish }, progress, files);
     const report = writeReport(config, log, files, progress);
     log("night.finished", { blocked, report });
     return { blocked, files, progress, log: log.file, report };

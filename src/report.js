@@ -5,7 +5,7 @@ export function formatReport(files, progress, dryRun = false) {
   const rows = files.map((file) => {
     const entry = progress.files[file];
     if (!entry) return `- ${file}: not started`;
-    const details = [entry.pr, entry.reason?.split("\n")[0]].filter(Boolean).join(" — ");
+    const details = [entry.pr, entry.merged ? "merged" : undefined, entry.reason?.split("\n")[0]].filter(Boolean).join(" — ");
     const suffix = details ? ` — ${details}` : "";
     return `- ${file}: ${entry.status} after ${entry.attempts} attempt(s)${suffix}`;
   });

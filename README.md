@@ -4,7 +4,7 @@ Two Omega agents run overnight and migrate Ghost's server code (`ghost/core/serv
 [`Yash-Padiya/TryGhost-Ghost`](https://github.com/Yash-Padiya/TryGhost-Ghost)) from
 `moment`/`moment-timezone` to [Luxon](https://moment.github.io/luxon/), one file at a time.
 Tirion makes each code change, the file's unit tests and the SonarQube Cloud quality gate check it,
-and a person decides what to merge. Every step is logged with a timestamp in `runs/`, and progress
+and a passing PR is merged unless `AUTO_MERGE=false`. Every step is logged with a timestamp in `runs/`, and progress
 is saved to disk so a killed process resumes from its last saved step.
 
 ## Why
@@ -31,11 +31,23 @@ scout ──► for each file, up to MAX_ATTEMPTS times:
   `nightshift/luxon/<file>`.
 - **Checker** (agent) confirms the `moment` import is gone and runs the file's unit tests. If they
   pass, it pushes the branch, opens a PR on the fork and waits for the quality gate on that commit.
-  A failure is saved with `omega-memory` and given to the Fixer on the next attempt.
+  A failure, including the rule, line and message of each SonarQube issue on the PR, is saved with
+  `omega-memory` and given to the Fixer on the next attempt. Unless `AUTO_MERGE=false`, a passing PR is
+  then squash-merged.
+
+Failing tests are run again on the unchanged file. If they fail there too, the file is set aside and no
+attempt is used.
 
 A file ends as `done`, or `needs-human` after `MAX_ATTEMPTS` failures or when no unit test covers it.
-If something outside the file is broken (no `pnpm`, `gh` signed out, Sonar unreachable), the night
-stops with exit code 2 and no attempt is used up.
+Errors never use up an attempt:
+
+- **Temporary** (Tirion exit 75, or exit 1 after it gave up reconnecting; a timeout, rate limit, 5xx or lost connection from `git`, `gh` or
+  SonarQube) is retried `RETRY_LIMIT` times, doubling the wait from `RETRY_DELAY_SECONDS`.
+- **One file** (anything else, such as a rejected push or no quality gate result) sets the file aside
+  as `deferred` and moves to the next. Later nights try it after the untouched files, and after
+  `MAX_ATTEMPTS` such errors it becomes `needs-human`.
+- **Everything** (sign-in refused, a missing tool, a failed dependency install, a full disk, an outage
+  that outlasts the retries, or three files erroring in a row) stops the night with exit code 2.
 
 The two agents run in one Omega workflow. Their Omega "model" is a fixed rule (call my one tool,
 report its result), built with `functionModel` from `@future-agi/omega-core/testing`. The only
@@ -97,6 +109,7 @@ The agents branch from the clone's local `main`, so update it before a run.
 | `GHOST_PACKAGE_DIR` | `ghost` | Folder in that clone with Ghost's `package.json` and `test/`. |
 | `MIGRATION_SCOPE` | `ghost/core/server` | Subtree to migrate. |
 | `GHOST_INSTALL_COMMAND` | `pnpm install --frozen-lockfile` | Run once in the worktree; empty skips it. |
+| `GHOST_BUILD_COMMAND` | `pnpm build:assets` | Builds assets the tests read; empty skips it. |
 | `GHOST_TEST_COMMAND` | `pnpm vitest run` | Test command; test files are appended. |
 | `TIRION_BIN` | `tirion` | Tirion executable. |
 | `SONAR_TOKEN` | *(empty — secret)* | Reads quality gates. |
@@ -104,10 +117,13 @@ The agents branch from the clone's local `main`, so update it before a run.
 | `SONAR_GHOST_PROJECT_KEY` | `Yash-Padiya_TryGhost-Ghost` | Project that analyses the fork. |
 | `MAX_ATTEMPTS` | `3` | Attempts per file before `needs-human`. |
 | `MAX_FILES_PER_RUN` | `5` | Most files handled in one run. |
+| `RETRY_LIMIT` | `4` | Retries for a temporary error. |
+| `RETRY_DELAY_SECONDS` | `30` | Wait before the first retry; doubles each time. |
 | `TIRION_TIMEOUT_SECONDS` | `900` | Limit for one Tirion run. |
 | `TEST_TIMEOUT_SECONDS` | `900` | Limit for the install and for one test run. |
 | `SONAR_GATE_TIMEOUT_SECONDS` | `900` | Wait for the quality gate. |
 | `DRY_RUN` | `true` | Plan and log only: no Tirion run, worktree, push or PR. |
+| `AUTO_MERGE` | `true` | `true` squash-merges a PR whose tests and gate passed; `false` leaves it open. |
 | `RUNS_DIR` | `runs` | Logs and reports. |
 | `STATE_DIR` | `.state` | Progress, checkpoints, lessons and the worktree. |
 
@@ -152,8 +168,9 @@ an open PR is reused. If a Tirion or test process outlived the kill, it is stopp
 
 - PRs go **only** to `GHOST_FORK_REPO`, and the push is refused unless the clone's `origin` is that
   repository.
-- Nothing is merged automatically. No PR is opened on failing unit tests; merge only PRs whose
-  quality gate passed.
+- No PR is opened on failing unit tests. `AUTO_MERGE` is on by default, and merges only the exact commit that passed both the unit tests and the quality gate, only into
+  `GHOST_BASE_BRANCH` of `GHOST_FORK_REPO`. If GitHub refuses the merge, the PR stays open and the
+  report says why. The tests run on the PR branch, not on its merge with newer commits.
 - Headless Tirion runs with `--access workspace`, no shell tool, and fails rather than approving
   anything that would need a person.
 - `GH_TOKEN` and `SONAR_TOKEN` are removed from the environment of Tirion and the test runs, and
