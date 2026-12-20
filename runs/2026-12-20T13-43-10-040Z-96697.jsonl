@@ -26,3 +26,15 @@
 {"time":"2026-12-20T13:43:14.385Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":3}
 {"time":"2026-12-20T13:43:14.385Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":4}
 {"time":"2026-12-20T13:43:14.385Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T13:43:17.753Z","step":"scribe.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"pushed":true}
+{"time":"2026-12-20T13:43:17.763Z","step":"workflow.step.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T13:43:17.764Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":4}
+{"time":"2026-12-20T13:43:17.765Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:43:17.765Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T13:43:17.765Z","step":"workflow.step.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T13:43:17.765Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:43:17.767Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:43:17.768Z","step":"workflow.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1}
+{"time":"2026-12-20T13:43:17.768Z","step":"run.blocked","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"status":"deferred","reason":"Tirion exited 1: error: could not create ~/.tirion/workspaces/ghost-worktree-b5ea7773ff28a8129d040f5bba6907bb, where Tirion keeps its files: Read-only file system (os error 30); the shell sandbox of the Tirion session running this command keeps its home read-only. Keep the same home and follow the shell's guidance for the access this step needs."}
+{"time":"2026-12-20T13:43:17.769Z","step":"night.finished","blocked":true,"report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/report-2026-12-20T13-43-10-040Z-96697.md"}
+{"time":"2026-12-20T13:43:17.769Z","step":"shift.waiting","waitMs":300000,"reason":"Tirion exited 1: error: could not create ~/.tirion/workspaces/ghost-worktree-b5ea7773ff28a8129d040f5bba6907bb, where Tirion keeps its files: Read-only file system (os error 30); the shell sandbox of the Tirion session running this command keeps its home read-only. Keep the same home and follow the shell's guidance for the access this step needs."}
