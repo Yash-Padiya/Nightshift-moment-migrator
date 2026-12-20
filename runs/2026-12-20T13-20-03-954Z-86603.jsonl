@@ -136,3 +136,38 @@
 {"time":"2026-12-20T13:25:04.846Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":3}
 {"time":"2026-12-20T13:25:04.846Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":4}
 {"time":"2026-12-20T13:25:04.846Z","step":"workflow.step.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T13:25:04.909Z","step":"scribe.failed","file":"ghost/core/server/auth/session/index.ts","attempt":1,"reason":"git pull failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:25:04.919Z","step":"workflow.step.finished","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T13:25:04.920Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":4}
+{"time":"2026-12-20T13:25:04.921Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:25:04.922Z","step":"workflow.step.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T13:25:04.922Z","step":"workflow.step.finished","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T13:25:04.924Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:25:04.925Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:25:04.926Z","step":"workflow.finished","file":"ghost/core/server/auth/session/index.ts","attempt":1}
+{"time":"2026-12-20T13:25:04.927Z","step":"file.deferred","file":"ghost/core/server/auth/session/index.ts","attempt":1,"status":"deferred","reason":"git fetch failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:25:04.929Z","step":"workflow.started","file":"ghost/core/server/auth/setup.ts","attempt":1}
+{"time":"2026-12-20T13:25:04.929Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/setup.ts","attempt":1,"superstep":0}
+{"time":"2026-12-20T13:25:04.929Z","step":"workflow.step.started","file":"ghost/core/server/auth/setup.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T13:25:04.929Z","step":"workflow.step.finished","file":"ghost/core/server/auth/setup.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T13:25:04.929Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/setup.ts","attempt":1,"superstep":0}
+{"time":"2026-12-20T13:25:04.929Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/setup.ts","attempt":1,"superstep":1}
+{"time":"2026-12-20T13:25:04.929Z","step":"workflow.step.started","file":"ghost/core/server/auth/setup.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T13:25:04.931Z","step":"fix.started","file":"ghost/core/server/auth/setup.ts","attempt":1}
+{"time":"2026-12-20T13:25:04.946Z","step":"fix.finished","file":"ghost/core/server/auth/setup.ts","attempt":1,"verdict":"error","reason":"git fetch failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:25:04.953Z","step":"workflow.step.finished","file":"ghost/core/server/auth/setup.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T13:25:04.954Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/setup.ts","attempt":1,"superstep":1}
+{"time":"2026-12-20T13:25:04.954Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/setup.ts","attempt":1,"superstep":2}
+{"time":"2026-12-20T13:25:04.955Z","step":"workflow.step.started","file":"ghost/core/server/auth/setup.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T13:25:04.956Z","step":"review.started","file":"ghost/core/server/auth/setup.ts","attempt":1}
+{"time":"2026-12-20T13:25:04.957Z","step":"review.finished","file":"ghost/core/server/auth/setup.ts","attempt":1,"verdict":"error","reason":"git fetch failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:25:04.960Z","step":"workflow.step.finished","file":"ghost/core/server/auth/setup.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T13:25:04.960Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/setup.ts","attempt":1,"superstep":2}
+{"time":"2026-12-20T13:25:04.960Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/setup.ts","attempt":1,"superstep":3}
+{"time":"2026-12-20T13:25:04.960Z","step":"workflow.step.started","file":"ghost/core/server/auth/setup.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T13:25:04.961Z","step":"merge.started","file":"ghost/core/server/auth/setup.ts","attempt":1}
+{"time":"2026-12-20T13:25:04.961Z","step":"merge.finished","file":"ghost/core/server/auth/setup.ts","attempt":1,"verdict":"error","reason":"git fetch failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:25:04.964Z","step":"workflow.step.finished","file":"ghost/core/server/auth/setup.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T13:25:04.964Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/setup.ts","attempt":1,"superstep":3}
+{"time":"2026-12-20T13:25:04.964Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/setup.ts","attempt":1,"superstep":4}
+{"time":"2026-12-20T13:25:04.964Z","step":"workflow.step.started","file":"ghost/core/server/auth/setup.ts","attempt":1,"node":"scribe","superstep":4}
