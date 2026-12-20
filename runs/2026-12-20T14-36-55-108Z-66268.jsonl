@@ -1,0 +1,28 @@
+{"time":"2026-12-20T14:36:55.109Z","step":"shift.started","shift":"2026-12-20T14-36-55-109Z","deadline":"2026-12-20T14:41:54.989Z","dryRun":false}
+{"time":"2026-12-20T14:36:55.110Z","step":"night.started","dryRun":false}
+{"time":"2026-12-20T14:36:55.191Z","step":"scout.finished","files":["ghost/core/server/auth/session/index.ts","ghost/core/server/auth/setup.ts","ghost/core/server/data/exporter/export-filename.js","ghost/core/server/data/importer/handlers/markdown.js","ghost/core/server/data/schema/fixtures/fixture-manager.ts"]}
+{"time":"2026-12-20T14:36:55.204Z","step":"workflow.started","file":"ghost/core/server/auth/session/index.ts","attempt":1}
+{"time":"2026-12-20T14:36:55.204Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":0}
+{"time":"2026-12-20T14:36:55.205Z","step":"workflow.step.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T14:36:55.207Z","step":"workflow.step.finished","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T14:36:55.209Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":0}
+{"time":"2026-12-20T14:36:55.209Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":1}
+{"time":"2026-12-20T14:36:55.209Z","step":"workflow.step.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T14:36:55.242Z","step":"fix.started","file":"ghost/core/server/auth/session/index.ts","attempt":1}
+{"time":"2026-12-20T14:38:00.821Z","step":"fix.finished","file":"ghost/core/server/auth/session/index.ts","attempt":1,"changed":true}
+{"time":"2026-12-20T14:38:00.977Z","step":"workflow.step.finished","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T14:38:00.977Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":1}
+{"time":"2026-12-20T14:38:00.978Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":2}
+{"time":"2026-12-20T14:38:00.978Z","step":"workflow.step.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T14:38:00.980Z","step":"review.started","file":"ghost/core/server/auth/session/index.ts","attempt":1}
+{"time":"2026-12-20T14:38:01.075Z","step":"review.finished","file":"ghost/core/server/auth/session/index.ts","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-20T14:38:01.080Z","step":"workflow.step.finished","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T14:38:01.080Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":2}
+{"time":"2026-12-20T14:38:01.081Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":3}
+{"time":"2026-12-20T14:38:01.081Z","step":"workflow.step.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T14:38:01.083Z","step":"merge.started","file":"ghost/core/server/auth/session/index.ts","attempt":1}
+{"time":"2026-12-20T14:38:01.083Z","step":"merge.finished","file":"ghost/core/server/auth/session/index.ts","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-20T14:38:01.086Z","step":"workflow.step.finished","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T14:38:01.086Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":3}
+{"time":"2026-12-20T14:38:01.087Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"superstep":4}
+{"time":"2026-12-20T14:38:01.087Z","step":"workflow.step.started","file":"ghost/core/server/auth/session/index.ts","attempt":1,"node":"scribe","superstep":4}
