@@ -7,6 +7,47 @@ Tirion makes each code change, the file's unit tests and the SonarQube Cloud qua
 and a passing PR is merged unless `AUTO_MERGE=false`. Every step is logged with a timestamp in `runs/`, and progress
 is saved to disk so a killed process resumes from its last saved step.
 
+## The shift and the morning report
+
+`npm run shift` runs one shift of `SHIFT_HOURS` (default 6). It works batch after batch until no file is
+left or the time is up, then the Reporter sends the morning report to Discord (`DISCORD_WEBHOOK_URL`)
+and writes `runs/shift-<time>.md`. The shift is saved in `.state/shift.json`, so a restarted process
+carries on with the same shift. A blocked night (for example, an outage) waits `BLOCKED_WAIT_SECONDS`
+and tries again until the shift's time is up.
+
+- **Reporter** (agent) posts the report. Discord messages are split at line breaks and never ping anyone.
+- The report counts every Tirion run: tokens in and out, cache and reasoning tokens, estimated cost,
+  model, time and tool calls, per agent and per file. The same numbers are kept in `usage.jsonl` in the
+  state folder.
+- **Scribe** (agent) commits `runs/` to this repository and pushes it, when `PUSH_LOGS=true` and the
+  shift is live. A dry run never pushes.
+
+Nothing runs until you start it. `npm run shift` is live: it changes the fork, opens PRs and merges.
+
+## Discord
+
+The morning report goes to one Discord channel through an incoming webhook. The code is in
+`src/discord.js`, and `DISCORD_WEBHOOK_URL` is the only setting it reads.
+
+Setup:
+
+1. In Discord, open the channel's settings, go to **Integrations → Webhooks**, choose **New Webhook**
+   and copy its URL.
+2. Put it in `.env` as `DISCORD_WEBHOOK_URL=...`. The URL is a secret: anyone who has it can post to
+   the channel, so never commit it. `.env` is git-ignored.
+3. Check it with `npm run discord`. This sends the last shift report again, or a test line when there
+   is no report yet.
+
+How it sends:
+
+- Only a `https://` URL on `discord.com` or `discordapp.com` (or a subdomain of them) under
+  `/api/webhooks/` is used. Any other URL, or an empty one, is refused and nothing is sent.
+- The report is cut at line breaks into parts of at most 2000 characters, Discord's limit for one message.
+- Every part sets `allowed_mentions` to no one, so no line pings anyone.
+- Each request times out after 30 seconds. A failed request is retried `RETRY_LIMIT` times, with the wait
+  from `RETRY_DELAY_SECONDS` doubling each time.
+- The webhook URL is redacted from the logs and reports.
+
 ## Why
 
 `moment` is in maintenance mode: its maintainers have declared it a legacy project and recommend
@@ -21,7 +62,7 @@ doing it by hand file by file.
 ```
 scout ──► for each file, up to MAX_ATTEMPTS times:
             input ──► Fixer (fix_file) ──► Checker (check_file) ──► final
-          ──► morning report
+          ──► morning report (Reporter) ──► logs (Scribe)
 ```
 
 - **Scout** (plain code) lists the files under `MIGRATION_SCOPE` that import `moment` or
@@ -49,7 +90,7 @@ Errors never use up an attempt:
 - **Everything** (sign-in refused, a missing tool, a failed dependency install, a full disk, an outage
   that outlasts the retries, or three files erroring in a row) stops the night with exit code 2.
 
-The two agents run in one Omega workflow. Their Omega "model" is a fixed rule (call my one tool,
+The two migration agents run in one Omega workflow. The morning report is a second, short workflow (Reporter, then Scribe). Their Omega "model" is a fixed rule (call my one tool,
 report its result), built with `functionModel` from `@future-agi/omega-core/testing`. The only
 language model in the loop is the one Tirion uses.
 
@@ -64,6 +105,7 @@ and
 | ---- | ---- |
 | [Tirion](https://github.com/Yash-Padiya/Nightshift-moment-migrator) | Main AI coding tool — makes every code change, headless, one file per invocation. |
 | [SonarQube Cloud](https://sonarcloud.io) | Static analysis and the quality gate that each migration PR must pass. |
+| Discord webhook | Channel for the morning report. Not an AI tool. |
 | Omega (`@future-agi` packages only) | `omega-core` workflow, `omega-sdk` agents and tools, `omega-memory` lessons. |
 
 ## Other AI tools used
@@ -106,8 +148,11 @@ The agents branch from the clone's local `main`, so update it before a run.
 | `GHOST_FORK_REPO` | `Yash-Padiya/TryGhost-Ghost` | The only repository PRs may target. `TryGhost/Ghost` is refused. |
 | `GHOST_BASE_BRANCH` | `main` | Branch to read and to open PRs against. |
 | `GHOST_REPO_PATH` | `../TryGhost-Ghost` | Local clone of the fork. |
-| `GHOST_PACKAGE_DIR` | `ghost` | Folder in that clone with Ghost's `package.json` and `test/`. |
-| `MIGRATION_SCOPE` | `ghost/core/server` | Subtree to migrate. |
+| `GHOST_PACKAGE_DIRS` | `ghost clients/admin` | Folders in that clone with a `package.json` and unit tests. |
+| `GHOST_TYPECHECK_COMMAND` | `pnpm nx run {package}:test:types` | Type check at the repo root; `{package}` is the package name. Empty skips it. |
+| `CODE_REVIEW` | `true` | A second, read-only Tirion reviews each diff before its PR. |
+| `MIGRATION_SCOPE` | `ghost/core/server ghost/core/frontend ghost/test/unit clients/admin/src` | Subtrees to migrate, in order. |
+| `GHOST_TOOL_DIR` | `~/.local/opt/node24/bin` | Folder with the `node` and `pnpm` Ghost needs; put first on `PATH` when it exists. A live run does not start while a tool is missing. |
 | `GHOST_INSTALL_COMMAND` | `pnpm install --frozen-lockfile` | Run once in the worktree; empty skips it. |
 | `GHOST_BUILD_COMMAND` | `pnpm build:assets` | Builds assets the tests read; empty skips it. |
 | `GHOST_TEST_COMMAND` | `pnpm vitest run` | Test command; test files are appended. |
@@ -125,6 +170,10 @@ The agents branch from the clone's local `main`, so update it before a run.
 | `DRY_RUN` | `true` | Plan and log only: no Tirion run, worktree, push or PR. |
 | `AUTO_MERGE` | `true` | `true` squash-merges a PR whose tests and gate passed; `false` leaves it open. |
 | `RUNS_DIR` | `runs` | Logs and reports. |
+| `SHIFT_HOURS` | `6` | Length of `npm run shift`. |
+| `BLOCKED_WAIT_SECONDS` | `300` | Wait before trying again after a blocked night, within the shift. |
+| `PUSH_LOGS` | `true` | The Scribe commits and pushes `runs/` after a live shift. |
+| `DISCORD_WEBHOOK_URL` | *(empty — secret)* | Discord channel webhook for the morning report. Never commit it. |
 | `STATE_DIR` | `.state` | Progress, checkpoints, lessons and the worktree. |
 
 ## Running it
@@ -133,6 +182,9 @@ The agents branch from the clone's local `main`, so update it before a run.
 npm start        # run now
 npm run tick     # run only if tonight's run (due 02:00 UTC) has not happened
 npm run report   # print the status of every file seen so far
+npm run shift:dry # one dry-run shift: plans only, sends a report labelled as a dry run
+npm run shift    # the live six-hour shift, then the morning report (changes the fork)
+npm run discord  # send the last shift report again, or a test line
 ```
 
 Start with `DRY_RUN=true`, check the files it lists, then set `DRY_RUN=false`. For the first real
@@ -150,7 +202,8 @@ PATH=/usr/local/bin:/usr/bin
 
 Each run writes `runs/<time>-<pid>.jsonl`, one JSON line per step with a `time` field, and
 `runs/report-<time>-<pid>.md`, listing each file's status, attempts, PR link and failure reason.
-Commit these; `.state/` stays local. To retry a `needs-human` file, delete its entry from
+A shift adds `runs/shift-<time>.md`. After a live shift the Scribe commits `runs/` and pushes it when
+`PUSH_LOGS=true`. `.state/` stays local. To retry a `needs-human` file, delete its entry from
 `.state/progress.json`.
 
 ## Pull-the-plug test
