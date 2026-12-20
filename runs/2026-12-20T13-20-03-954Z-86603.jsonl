@@ -206,3 +206,18 @@
 {"time":"2026-12-20T13:25:05.033Z","step":"workflow.checkpointed","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"superstep":3}
 {"time":"2026-12-20T13:25:05.034Z","step":"workflow.superstep.started","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"superstep":4}
 {"time":"2026-12-20T13:25:05.034Z","step":"workflow.step.started","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T13:25:05.076Z","step":"scribe.failed","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"reason":"git pull failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:25:05.079Z","step":"workflow.step.finished","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T13:25:05.079Z","step":"workflow.checkpointed","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"superstep":4}
+{"time":"2026-12-20T13:25:05.079Z","step":"workflow.superstep.started","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:25:05.079Z","step":"workflow.step.started","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T13:25:05.079Z","step":"workflow.step.finished","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T13:25:05.080Z","step":"workflow.checkpointed","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:25:05.080Z","step":"workflow.checkpointed","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:25:05.080Z","step":"workflow.finished","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1}
+{"time":"2026-12-20T13:25:05.080Z","step":"file.deferred","file":"ghost/core/server/data/exporter/export-filename.js","attempt":1,"status":"deferred","reason":"git fetch failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:25:05.081Z","step":"run.blocked","reason":"3 files in a row failed with errors"}
+{"time":"2026-12-20T13:25:05.081Z","step":"night.finished","blocked":true,"report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/report-2026-12-20T13-20-03-954Z-86603.md"}
+{"time":"2026-12-20T13:25:05.081Z","step":"shift.waiting","waitMs":298994,"reason":"3 files in a row failed with errors"}
+{"time":"2026-12-20T13:30:04.266Z","step":"shift.report","report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/shift-2026-12-20T13-20-03-955Z.md"}
+{"time":"2026-12-20T13:30:04.807Z","step":"reporter.finished","sent":true}
