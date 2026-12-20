@@ -61,3 +61,38 @@
 {"time":"2026-12-20T13:20:04.381Z","step":"workflow.checkpointed","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"superstep":3}
 {"time":"2026-12-20T13:20:04.382Z","step":"workflow.superstep.started","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"superstep":4}
 {"time":"2026-12-20T13:20:04.382Z","step":"workflow.step.started","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T13:20:04.425Z","step":"scribe.failed","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"reason":"git pull failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:20:04.429Z","step":"workflow.step.finished","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-20T13:20:04.429Z","step":"workflow.checkpointed","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"superstep":4}
+{"time":"2026-12-20T13:20:04.430Z","step":"workflow.superstep.started","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:20:04.430Z","step":"workflow.step.started","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T13:20:04.431Z","step":"workflow.step.finished","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-20T13:20:04.431Z","step":"workflow.checkpointed","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:20:04.432Z","step":"workflow.checkpointed","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"superstep":5}
+{"time":"2026-12-20T13:20:04.432Z","step":"workflow.finished","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1}
+{"time":"2026-12-20T13:20:04.432Z","step":"file.deferred","file":"ghost/core/server/api/endpoints/utils/serializers/output/utils/date.js","attempt":1,"status":"deferred","reason":"git fetch failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:20:04.434Z","step":"workflow.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1}
+{"time":"2026-12-20T13:20:04.434Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":0}
+{"time":"2026-12-20T13:20:04.434Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T13:20:04.434Z","step":"workflow.step.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-20T13:20:04.434Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":0}
+{"time":"2026-12-20T13:20:04.434Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":1}
+{"time":"2026-12-20T13:20:04.434Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T13:20:04.437Z","step":"fix.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1}
+{"time":"2026-12-20T13:20:04.450Z","step":"fix.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"verdict":"error","reason":"git fetch failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:20:04.456Z","step":"workflow.step.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-20T13:20:04.456Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":1}
+{"time":"2026-12-20T13:20:04.456Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":2}
+{"time":"2026-12-20T13:20:04.456Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T13:20:04.458Z","step":"review.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1}
+{"time":"2026-12-20T13:20:04.458Z","step":"review.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"verdict":"error","reason":"git fetch failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:20:04.460Z","step":"workflow.step.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-20T13:20:04.461Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":2}
+{"time":"2026-12-20T13:20:04.461Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":3}
+{"time":"2026-12-20T13:20:04.461Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T13:20:04.462Z","step":"merge.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1}
+{"time":"2026-12-20T13:20:04.462Z","step":"merge.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"verdict":"error","reason":"git fetch failed: Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-20T13:20:04.465Z","step":"workflow.step.finished","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-20T13:20:04.465Z","step":"workflow.checkpointed","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":3}
+{"time":"2026-12-20T13:20:04.465Z","step":"workflow.superstep.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"superstep":4}
+{"time":"2026-12-20T13:20:04.465Z","step":"workflow.step.started","file":"ghost/core/server/auth/passwordreset.ts","attempt":1,"node":"scribe","superstep":4}
