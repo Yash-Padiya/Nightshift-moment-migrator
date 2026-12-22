@@ -61,3 +61,39 @@
 {"time":"2026-12-22T07:22:31.686Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":3}
 {"time":"2026-12-22T07:22:31.686Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":4}
 {"time":"2026-12-22T07:22:31.686Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T07:22:35.880Z","step":"scribe.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"pushed":true}
+{"time":"2026-12-22T07:22:35.887Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T07:22:35.888Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":4}
+{"time":"2026-12-22T07:22:35.888Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T07:22:35.889Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T07:22:35.889Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T07:22:35.889Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T07:22:35.889Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T07:22:35.890Z","step":"workflow.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1}
+{"time":"2026-12-22T07:22:35.890Z","step":"file.updated","file":"ghost/core/server/models/base/plugins/sanitize.js","status":"needs-human","attempts":1,"reason":"No unit test covers this file","updatedAt":"2026-12-22T07:22:35.890Z"}
+{"time":"2026-12-22T07:22:35.892Z","step":"workflow.started","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-22T07:22:35.892Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":0}
+{"time":"2026-12-22T07:22:35.892Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T07:22:35.892Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T07:22:35.893Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":0}
+{"time":"2026-12-22T07:22:35.893Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":1}
+{"time":"2026-12-22T07:22:35.893Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T07:22:35.895Z","step":"fix.started","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-22T07:23:03.446Z","step":"fix.finished","file":"ghost/core/server/models/invite.js","attempt":1,"changed":true}
+{"time":"2026-12-22T07:23:03.457Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T07:23:03.458Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":1}
+{"time":"2026-12-22T07:23:03.458Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":2}
+{"time":"2026-12-22T07:23:03.458Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T07:23:03.461Z","step":"review.started","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-22T07:23:33.777Z","step":"review.code","file":"ghost/core/server/models/invite.js","attempt":1,"verdict":"pass"}
+{"time":"2026-12-22T07:39:02.985Z","step":"review.finished","file":"ghost/core/server/models/invite.js","attempt":1,"verdict":"error","reason":"No quality gate result for PR 6 within the timeout"}
+{"time":"2026-12-22T07:39:02.991Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T07:39:02.991Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":2}
+{"time":"2026-12-22T07:39:02.992Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":3}
+{"time":"2026-12-22T07:39:02.992Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T07:39:02.993Z","step":"merge.started","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-22T07:39:02.993Z","step":"merge.finished","file":"ghost/core/server/models/invite.js","attempt":1,"verdict":"error","reason":"No quality gate result for PR 6 within the timeout"}
+{"time":"2026-12-22T07:39:02.996Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T07:39:02.996Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":3}
+{"time":"2026-12-22T07:39:02.996Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":4}
+{"time":"2026-12-22T07:39:02.996Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"scribe","superstep":4}
