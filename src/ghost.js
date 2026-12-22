@@ -13,6 +13,10 @@ const TEST_FILE = /\.test\.[jt]sx?$/;
 // Acceptance tests need a browser setup of their own, so they are neither migrated nor run.
 const BROWSER_TEST = /\.acceptance\.test\./;
 const REVIEW_DIFF_LIMIT = 60_000;
+// Ghost lists the imports its boundary rules still allow here. A migrated service drops its moment entry.
+export const KNOWN_VIOLATIONS = ".dependency-cruiser-known-violations.json";
+// Ghost does not let these files import luxon: their dates go through #support/time or plain Date.
+const SERVICES = "ghost/core/server/services/";
 // Tirion's JSON result grows with every model step and must be read whole.
 const TIRION_OUTPUT_LIMIT = 10_000_000;
 
@@ -88,13 +92,25 @@ export async function hasAttemptCommit(config, path, attempt) {
   return (await git(path, args)).stdout.trim() !== "";
 }
 
+function targetFor(file) {
+  if (!file.startsWith(SERVICES)) return ["Migrate the date handling in one file from moment/moment-timezone to Luxon."];
+  return [
+    "Migrate the date handling in one file away from moment/moment-timezone.",
+    "This file is a Ghost service, and Ghost's boundary lint forbids services to import luxon. Use plain",
+    "Date and Intl, and the helpers in '#support/time' (framework/support/src/time/clock.ts), as other",
+    "services do. Do not import luxon, moment or temporal-polyfill.",
+  ];
+}
+
 function fixPrompt(file, lessons) {
   const history = lessons.length ? `\nEarlier attempts failed. Fix these problems:\n${lessons.join("\n")}\n` : "";
   return [
-    "Migrate the date handling in one file from moment/moment-timezone to Luxon.",
+    ...targetFor(file),
     `File: ${file}`,
     "Edit only that file. Keep its behaviour identical, including time zones, DST, format tokens and",
     "what callers receive. Remove every moment import from it. Do not commit or push.",
+    `If ${KNOWN_VIOLATIONS} lists a moment or moment-timezone import from this file, remove that`,
+    "entry too, and change nothing else in it.",
     "Keep its types correct. In a test file, keep every test and assertion as strict as before.",
     "Read only files inside this repository, never node_modules or anything outside it. You have no shell.",
     history,
@@ -165,12 +181,13 @@ export async function fixFile(config, { file, attempt, onRetry }, lessons) {
 
   const changed = await changedFiles(path);
   if (changed.length === 0) return { changed: false, reason: "Tirion made no change" };
-  const others = changed.filter((name) => name !== file);
+  const allowed = [file, KNOWN_VIOLATIONS];
+  const others = changed.filter((name) => !allowed.includes(name));
   if (others.length > 0) {
     await discardChanges(path);
     return { changed: false, reason: `Tirion also changed other files: ${others.join(", ")}` };
   }
-  await git(path, ["add", "--", file]);
+  await git(path, ["add", "--", ...changed]);
   await git(path, ["commit", "--quiet", "-m", `Migrated ${file} to Luxon`, "-m", `Nightshift-Attempt: ${attempt}`]);
   return { changed: true };
 }
@@ -205,12 +222,14 @@ async function runInGhost(config, command, cwd) {
   return run(name, args, { cwd, env: withoutSecrets(), timeoutMs: config.testTimeoutMs, childFile: childFile(config) });
 }
 
-// A check that fails on the unchanged file too says nothing about the migration, so no attempt is used.
-async function assertPassedBefore(config, path, file, { label, check }) {
-  await git(path, ["checkout", "--quiet", await baseRef(config), "--", file]);
+// Runs `check` on the files as they were before the change. A check that fails there too says nothing
+// about the migration, so no attempt is used.
+async function passedBefore(config, path, file, check) {
+  const files = [file, KNOWN_VIOLATIONS].filter((name) => existsSync(join(path, name)));
+  await git(path, ["checkout", "--quiet", await baseRef(config), "--", ...files]);
   const baseline = await check();
-  await git(path, ["checkout", "--quiet", "HEAD", "--", file]);
-  if (baseline.code !== 0) throw new Error(`${label} already fail without the change to ${file}`);
+  await git(path, ["checkout", "--quiet", "HEAD", "--", ...files]);
+  return baseline.code === 0;
 }
 
 const readPackage = (dir) => (existsSync(join(dir, "package.json")) ? JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) : {});
@@ -252,10 +271,18 @@ export async function testFile(config, { file, attempt }) {
     const command = config.typecheckCommand.map((word) => word.replace("{package}", readPackage(packageDir).name));
     checks.push({ label: "Type checks", check: () => runInGhost(config, command, path) });
   }
-  for (const { label, check } of checks) {
+  // Ghost's own CI fails on a boundary break. A lint that fails on the unchanged file too is
+  // ignored rather than stopping the night: it cannot tell this change apart.
+  if (config.boundariesCommand.length > 0) {
+    checks.push({ label: "Boundary lint", optional: true, check: () => runInGhost(config, [...config.boundariesCommand, file], path) });
+  }
+  for (const { label, check, optional } of checks) {
     const result = await check();
     if (result.code !== 0) {
-      await assertPassedBefore(config, path, file, { label, check });
+      if (!(await passedBefore(config, path, file, check))) {
+        if (optional) continue;
+        throw new Error(`${label} already fail without the change to ${file}`);
+      }
       const output = `${result.stdout}\n${result.stderr}`.slice(-3000);
       return { verdict: "fail", reason: `${label} failed:\n${output}` };
     }

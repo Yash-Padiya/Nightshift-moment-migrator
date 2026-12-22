@@ -1,8 +1,9 @@
 # Night Shift Moment Migrator
 
-Two Omega agents run overnight and migrate Ghost's server code (`ghost/core/server` in my fork
-[`Yash-Padiya/TryGhost-Ghost`](https://github.com/Yash-Padiya/TryGhost-Ghost)) from
-`moment`/`moment-timezone` to [Luxon](https://moment.github.io/luxon/), one file at a time.
+A team of Omega agents runs overnight and migrates Ghost's code (`MIGRATION_SCOPE`, starting with
+`ghost/core/server`, in my fork [`Yash-Padiya/TryGhost-Ghost`](https://github.com/Yash-Padiya/TryGhost-Ghost))
+off `moment`/`moment-timezone`, one file at a time: to [Luxon](https://moment.github.io/luxon/), or, in
+Ghost's services, where Ghost's boundary lint forbids Luxon, to plain `Date` and Ghost's own `#support/time`.
 Tirion makes each code change, the file's unit tests and the SonarQube Cloud quality gate check it,
 and a passing PR is merged unless `AUTO_MERGE=false`. Every step is logged with a timestamp in `runs/`, and progress
 is saved to disk so a killed process resumes from its last saved step.
@@ -15,10 +16,12 @@ and writes `runs/shift-<time>.md`. The shift is saved in `.state/shift.json`, so
 carries on with the same shift. A blocked night (for example, an outage) waits `BLOCKED_WAIT_SECONDS`
 and tries again until the shift's time is up.
 
-- **Reporter** (agent) posts the report. Discord messages are split at line breaks and never ping anyone.
-- The report counts every Tirion run: tokens in and out, cache and reasoning tokens, estimated cost,
-  model, time and tool calls, per agent and per file. The same numbers are kept in `usage.jsonl` in the
-  state folder.
+- **Reporter** (agent) posts a short morning message: what merged (with PR links), the SonarQube
+  result, tokens and cost, how many files are left, and what needs you. Discord messages are split at
+  line breaks, never ping anyone, and do not expand links into preview cards.
+- The full report goes to `runs/shift-<time>.md`: each agent's part, every file, and every Tirion run
+  (tokens in and out, cache and reasoning tokens, estimated cost, model, time and tool calls). The same
+  numbers are kept in `usage.jsonl` in the state folder.
 - **Scribe** (agent) commits `runs/` to this repository and pushes it, when `PUSH_LOGS=true` and the
   shift is live. A dry run never pushes.
 
@@ -61,8 +64,8 @@ doing it by hand file by file.
 
 ```
 scout ──► for each file, up to MAX_ATTEMPTS times:
-            input ──► Fixer (fix_file) ──► Checker (check_file) ──► final
-          ──► morning report (Reporter) ──► logs (Scribe)
+            input ──► Fixer (fix_file) ──► Reviewer (review_file) ──► Merger (merge_pr) ──► Scribe (publish_log) ──► final
+end of shift:  input ──► Reporter (send_report) ──► Scribe (publish_log) ──► final
 ```
 
 - **Scout** (plain code) lists the files under `MIGRATION_SCOPE` that import `moment` or
@@ -70,11 +73,13 @@ scout ──► for each file, up to MAX_ATTEMPTS times:
 - **Fixer** (agent) runs Tirion headless on one file in a git worktree under `.state/`, so your
   checkout is never touched. It rejects a change to any other file and commits the result on
   `nightshift/luxon/<file>`.
-- **Checker** (agent) confirms the `moment` import is gone and runs the file's unit tests. If they
-  pass, it pushes the branch, opens a PR on the fork and waits for the quality gate on that commit.
-  A failure, including the rule, line and message of each SonarQube issue on the PR, is saved with
-  `omega-memory` and given to the Fixer on the next attempt. Unless `AUTO_MERGE=false`, a passing PR is
-  then squash-merged.
+- **Reviewer** (agent) confirms the `moment` import is gone, then runs the file's unit tests, the
+  type check and Ghost's boundary lint (`pnpm lint:boundaries <file>`). A second, read-only Tirion
+  reviews the diff. If all pass, it pushes the branch, opens a PR on the fork and waits for the
+  SonarQube quality gate on that exact commit. A failure, including the rule, line and message of each
+  SonarQube issue on the PR, is saved with `omega-memory` and given to the Fixer on the next attempt.
+- **Merger** (agent) squash-merges the PR, pinned to the tested commit, unless `AUTO_MERGE=false`.
+- **Scribe** (agent) commits and pushes `runs/` after each file, when `PUSH_LOGS=true`.
 
 Failing tests are run again on the unchanged file. If they fail there too, the file is set aside and no
 attempt is used.
@@ -90,7 +95,7 @@ Errors never use up an attempt:
 - **Everything** (sign-in refused, a missing tool, a failed dependency install, a full disk, an outage
   that outlasts the retries, or three files erroring in a row) stops the night with exit code 2.
 
-The two migration agents run in one Omega workflow. The morning report is a second, short workflow (Reporter, then Scribe). Their Omega "model" is a fixed rule (call my one tool,
+The four migration agents run in one Omega workflow. The morning report is a second, short workflow (Reporter, then Scribe). Their Omega "model" is a fixed rule (call my one tool,
 report its result), built with `functionModel` from `@future-agi/omega-core/testing`. The only
 language model in the loop is the one Tirion uses.
 
@@ -103,7 +108,7 @@ and
 
 | Tool | Role |
 | ---- | ---- |
-| [Tirion](https://github.com/Yash-Padiya/Nightshift-moment-migrator) | Main AI coding tool — makes every code change, headless, one file per invocation. |
+| Tirion | Main AI coding tool — makes every code change, headless, one file per invocation. |
 | [SonarQube Cloud](https://sonarcloud.io) | Static analysis and the quality gate that each migration PR must pass. |
 | Discord webhook | Channel for the morning report. Not an AI tool. |
 | Omega (`@future-agi` packages only) | `omega-core` workflow, `omega-sdk` agents and tools, `omega-memory` lessons. |
@@ -114,7 +119,8 @@ Required by the hackathon rules — every AI tool used on this project:
 
 - Tirion — all repository code changes.
 - Claude (`claude-sonnet-5-5`) — the model Tirion used to build the agents.
-- TODO: list any other AI tool used (model, assistant, or service) before submission.
+- Claude Code (Claude Opus 5.5) — pre-flight review of this repository and the fork; fixed the
+  boundary-lint handling, the dry-run state, the morning report and these docs.
 
 ## Prerequisites
 
@@ -138,7 +144,7 @@ npm test
 ```
 
 Fill in `GH_TOKEN` and `SONAR_TOKEN` in `.env`. It is git-ignored and must never be committed.
-The agents branch from the clone's local `main`, so update it before a run.
+The agents branch from the fork's `origin/main` (fetched before each file), so your local checkout is never touched.
 
 ## Configuration
 
@@ -150,6 +156,7 @@ The agents branch from the clone's local `main`, so update it before a run.
 | `GHOST_REPO_PATH` | `../TryGhost-Ghost` | Local clone of the fork. |
 | `GHOST_PACKAGE_DIRS` | `ghost clients/admin` | Folders in that clone with a `package.json` and unit tests. |
 | `GHOST_TYPECHECK_COMMAND` | `pnpm nx run {package}:test:types` | Type check at the repo root; `{package}` is the package name. Empty skips it. |
+| `GHOST_BOUNDARIES_COMMAND` | `pnpm lint:boundaries` | Ghost's boundary lint, run at the repo root with the file appended. A lint that fails without the change too is ignored. Empty skips it. |
 | `CODE_REVIEW` | `true` | A second, read-only Tirion reviews each diff before its PR. |
 | `MIGRATION_SCOPE` | `ghost/core/server ghost/core/frontend ghost/test/unit clients/admin/src` | Subtrees to migrate, in order. |
 | `GHOST_TOOL_DIR` | `~/.local/opt/node24/bin` | Folder with the `node` and `pnpm` Ghost needs; put first on `PATH` when it exists. A live run does not start while a tool is missing. |
@@ -203,16 +210,17 @@ PATH=/usr/local/bin:/usr/bin
 Each run writes `runs/<time>-<pid>.jsonl`, one JSON line per step with a `time` field, and
 `runs/report-<time>-<pid>.md`, listing each file's status, attempts, PR link and failure reason.
 A shift adds `runs/shift-<time>.md`. After a live shift the Scribe commits `runs/` and pushes it when
-`PUSH_LOGS=true`. `.state/` stays local. To retry a `needs-human` file, delete its entry from
+`PUSH_LOGS=true`. `.state/` stays local. A dry run keeps its own progress, shift, checkpoint and outcome files, so it
+never changes what a live run does. To retry a `needs-human` file, delete its entry from
 `.state/progress.json`.
 
 ## Pull-the-plug test
 
 1. Start `npm start` with `DRY_RUN=false`.
-2. When the log shows `check.started`, run `kill -9` on the `node src/index.js run` process.
+2. When the log shows `review.started`, run `kill -9` on the `node src/index.js run` process.
 3. Run `npm start` again.
 
-The new log shows `run.resumed` with `next: ["check"]`, and the Fixer does not run again. A step
+The new log shows `run.resumed` with `next: ["reviewer"]`, and the Fixer does not run again. A step
 that was in progress at the kill runs again, which is safe: a committed attempt is not rewritten and
 an open PR is reused. If a Tirion or test process outlived the kill, it is stopped first
 (`orphan.killed`). `npm test` covers this case with a fake Tirion.
@@ -232,6 +240,7 @@ an open PR is reused. If a Tirion or test process outlived the kill, it is stopp
 
 ## Links
 
-- SonarQube Cloud project: TODO
+- SonarQube Cloud projects: [agents](https://sonarcloud.io/project/overview?id=Yash-Padiya_Nightshift-moment-migrator),
+  [Ghost fork](https://sonarcloud.io/project/overview?id=Yash-Padiya_TryGhost-Ghost)
 - Demo video: TODO
 - Team: TODO

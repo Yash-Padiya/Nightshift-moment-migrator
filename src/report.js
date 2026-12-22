@@ -82,22 +82,77 @@ function fileLines(entries) {
 }
 
 // What happened during this shift only: files updated since it started.
-export async function morningReport(config, shift, now) {
+async function shiftFacts(config, shift, now) {
   const progress = readJson(join(config.stateDir, config.dryRun ? "progress.dry-run.json" : "progress.json"));
   const all = Object.entries(progress?.files ?? {});
   const entries = all.filter(([, entry]) => entry.updatedAt >= shift.startedAt);
-  const merged = entries.filter(([, entry]) => entry.merged).length;
-  const migrated = entries.filter(([, entry]) => entry.status === "done").length;
-  const deferred = entries.filter(([, entry]) => entry.status === "deferred").length;
-  const open = (await scout(config)).filter((file) => progress?.files[file]?.status !== "done").length;
-  const hours = ((now.getTime() - Date.parse(shift.startedAt)) / 3_600_000).toFixed(1);
-  const usage = usageSince(config, shift.startedAt);
+  return {
+    entries,
+    merged: entries.filter(([, entry]) => entry.merged),
+    migrated: entries.filter(([, entry]) => entry.status === "done").length,
+    deferred: entries.filter(([, entry]) => entry.status === "deferred").length,
+    open: (await scout(config)).filter((file) => progress?.files[file]?.status !== "done").length,
+    hours: ((now.getTime() - Date.parse(shift.startedAt)) / 3_600_000).toFixed(1),
+    usage: usageSince(config, shift.startedAt),
+  };
+}
 
+// Discord turns a bare link into a large preview card; <link> keeps the message short.
+const prLink = (entry) => {
+  const number = entry.pr?.split("/").at(-1);
+  return number ? `[#${number}](<${entry.pr}>)` : undefined;
+};
+const shortName = (file) => file.split("/").at(-1);
+const compact = (value) => (value >= 1e6 ? `${(value / 1e6).toFixed(1)}M` : value >= 1e3 ? `${Math.round(value / 1e3)}k` : String(value));
+
+// The morning message: short enough to read before coffee. The details go to runs/shift-<time>.md.
+export async function morningReport(config, shift, now) {
+  const { entries, merged, migrated, deferred, open, hours, usage } = await shiftFacts(config, shift, now);
+  const waiting = entries.filter(([, entry]) => entry.status === "needs-human" || (entry.status === "done" && !entry.merged));
+  const passed = entries.filter(([, entry]) => entry.gate === "passed").length;
+  const failures = entries.reduce((total, [, entry]) => total + (entry.gateFailures ?? 0), 0);
+  const tokens = usage.reduce((total, { tokens: used }) => total + (used ? used.input + used.output : 0), 0);
+  const usd = usage.reduce((total, { tokens: used }) => total + (used?.usd ?? 0), 0);
+
+  const headline = config.dryRun
+    ? `🧪 **Night Shift, dry run.** ${count(entries.length, "file")} planned, nothing touched.`
+    : migrated > 0
+      ? `☀️ **Good morning!** While you slept, the agents moved ${count(migrated, "file")} off moment. 🕰️➡️✨`
+      : "☀️ **Good morning!** A quiet night: no file was migrated.";
+  const lines = [headline, ""];
+  if (merged.length > 0) {
+    const shown = merged.slice(0, 5).map(([file, entry]) => `${prLink(entry) ?? ""} ${shortName(file)}`.trim());
+    const more = merged.length > 5 ? `, +${merged.length - 5} more` : "";
+    lines.push(`✅ Merged: ${shown.join(", ")}${more}`);
+  }
+  if (passed + failures > 0) lines.push(`🛡️ SonarQube: ${passed} passed, ${failures} failed`);
+  if (deferred > 0) lines.push(`⏸️ ${count(deferred, "file")} set aside, retried next shift`);
+  for (const { stoppedAt, resumedAt } of shift.interruptions) {
+    lines.push(`🔌 Stopped at ${clock(stoppedAt)}, back at ${clock(resumedAt)} from the saved step`);
+  }
+  if (shift.lastBlocked) lines.push(`🚧 Waited on: ${shift.lastBlocked.split("\n")[0].slice(0, 120)}`);
+  lines.push(`🤖 ${count(usage.length, "Tirion run")} · ${compact(tokens)} tokens · $${usd.toFixed(2)} · ${hours} h`);
+  lines.push(`📉 ${count(open, "file")} still on moment`);
+  if (waiting.length === 0) {
+    lines.push("", "🙌 Needs you: nothing. Enjoy the coffee.");
+  } else {
+    lines.push("", `🙋 Needs you (${waiting.length}):`);
+    for (const [file, entry] of waiting.slice(0, 5)) {
+      const why = entry.status === "done" ? "green, waiting for your merge" : (entry.reason?.split("\n")[0] ?? "").slice(0, 80);
+      lines.push(`• ${[prLink(entry), shortName(file)].filter(Boolean).join(" ")}: ${why}`);
+    }
+    if (waiting.length > 5) lines.push(`• +${waiting.length - 5} more in runs/`);
+  }
+  return lines.join("\n");
+}
+
+// Everything, for runs/shift-<time>.md: each agent's part, each file and each Tirion run.
+export async function shiftDetails(config, shift, now) {
+  const { entries, merged, migrated, deferred, open, hours, usage } = await shiftFacts(config, shift, now);
   const lines = [
-    `☀️ **Morning report**${config.dryRun ? " (dry run: nothing was changed)" : ""}`,
-    "Good morning. Here is what happened while you were asleep:",
+    "## Details",
     "",
-    `• ${count(migrated, "file")} migrated from moment to Luxon, ${merged} merged`,
+    `• ${count(migrated, "file")} migrated from moment, ${merged.length} merged`,
   ];
   if (config.dryRun) lines.push(`• ${count(entries.length, "file")} planned`);
   if (deferred > 0) lines.push(`• ${count(deferred, "file")} set aside after an error`);

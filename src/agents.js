@@ -94,7 +94,8 @@ const failed = (outcome) => outcome?.verdict === "blocked" || outcome?.verdict =
 // `error` (move to the next file), and neither uses up one of the file's attempts.
 export function createTeam({ config, job, log, publish, merge = mergePullRequest, deadline, onEvent, onCheckpoint }) {
   const store = new FileMemoryStore(join(config.stateDir, "lessons.jsonl"));
-  const handoff = (name) => join(config.stateDir, "outcomes", `${slugFor(job.file)}-${job.attempt}-${name}.json`);
+  const outcomes = config.dryRun ? "outcomes.dry-run" : "outcomes";
+  const handoff = (name) => join(config.stateDir, outcomes, `${slugFor(job.file)}-${job.attempt}-${name}.json`);
   const onRetry = (details) => log("retry", { ...job, ...details });
 
   // Runs one agent's work and leaves the outcome on disk for the next agent, also after a restart.

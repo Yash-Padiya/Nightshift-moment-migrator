@@ -1,50 +1,36 @@
 # Run logs
 
-Every overnight run writes exactly one log file in this directory. The files are committed —
-they are the record of what the agents did while nobody was watching.
+Every run writes its logs here, and the Scribe commits them. They are the record of what the agents
+did while nobody was watching. Secrets and token-shaped strings are redacted before a line is written.
 
-## File naming
+## Files
 
-```
-runs/<ISO-start-time>.jsonl
-```
+| File | What it is |
+| ---- | ---------- |
+| `<start-time>-<pid>.jsonl` | One line per step of one run (one batch of files). |
+| `report-<start-time>-<pid>.md` | Each file's status at the end of that run. |
+| `shift-<start-time>.md` | The morning report of a shift, followed by its details: each agent's part, every file and every Tirion run. |
+| `live-shift-console.txt` | The console output of a live shift, when it is started with `tee`. |
 
-`<ISO-start-time>` is the UTC timestamp at which the run started, in ISO 8601 form with the
-colons replaced by dashes so the name is valid on every filesystem, for example:
-
-```
-runs/2026-12-18T22-30-05Z.jsonl
-```
+`<start-time>` is the UTC start time in ISO 8601 form, with `:` and `.` replaced by `-`.
 
 ## Line format
 
-The format is [JSON Lines](https://jsonlines.org/): one JSON object per line, no wrapping array,
-no trailing commas. Every line has the same fields.
+[JSON Lines](https://jsonlines.org/): one JSON object per line. Every line has:
 
-| Field     | Type            | Description |
-| --------- | --------------- | ----------- |
-| `ts`      | string          | ISO 8601 timestamp in UTC, e.g. `2026-12-18T22:30:05.412Z`. |
-| `run_id`  | string          | Identifier of the run; identical on every line of one file. |
-| `agent`   | string          | Which agent emitted the line: `scout`, `fixer`, `checker`, or `reporter`. |
-| `step`    | string          | The step being logged, e.g. `scan_scope`, `tirion_edit`, `unit_tests`, `quality_gate`. |
-| `file`    | string \| null  | Path of the Ghost source file the step concerns, relative to the Ghost repo root; `null` for run-level steps. |
-| `status`  | string          | Outcome: `started`, `ok`, `failed`, `skipped`, or `needs-human`. |
-| `attempt` | number          | 1-based attempt counter for this file; capped by `MAX_ATTEMPTS`. |
-| `details` | object          | Free-form, step-specific detail (test counts, gate status, PR number, error message). |
+| Field | Description |
+| ----- | ----------- |
+| `time` | ISO 8601 timestamp in UTC. |
+| `step` | What happened, for example `shift.started`, `scout.finished`, `fix.started`, `review.code`, `merge.finished`, `file.updated`, `run.resumed`, `night.finished`. |
+
+Most lines also carry `file` and `attempt`. Workflow lines add `node` (`fixer`, `reviewer`, `merger`,
+`scribe`) and `superstep`; `*.finished` lines add the step's outcome (`verdict`, `reason`, `pr`,
+`gate`, `merged`).
 
 ## Example
 
 ```jsonl
-{"ts":"2026-12-18T22:30:05.412Z","run_id":"2026-12-18T22-30-05Z","agent":"scout","step":"scan_scope","file":null,"status":"ok","attempt":1,"details":{"candidates":37}}
-{"ts":"2026-12-18T22:30:11.004Z","run_id":"2026-12-18T22-30-05Z","agent":"fixer","step":"tirion_edit","file":"ghost/core/server/services/url/UrlGenerator.js","status":"started","attempt":1,"details":{}}
-{"ts":"2026-12-18T22:34:48.900Z","run_id":"2026-12-18T22-30-05Z","agent":"checker","step":"quality_gate","file":"ghost/core/server/services/url/UrlGenerator.js","status":"failed","attempt":1,"details":{"gate":"ERROR","pr":12}}
+{"time":"2026-12-22T16:18:49.866Z","step":"shift.started","shift":"2026-12-22T16-18-49-865Z","deadline":"2026-12-22T16:28:49.865Z","dryRun":false}
+{"time":"2026-12-22T16:19:12.101Z","step":"fix.started","file":"ghost/core/server/services/email-service/newsletter-email-event-storage.js","attempt":1}
+{"time":"2026-12-22T16:25:40.512Z","step":"merge.finished","file":"ghost/core/server/services/email-service/newsletter-email-event-storage.js","attempt":1,"verdict":"pass","gate":"passed","merged":true}
 ```
-
-## Rules
-
-- **Secrets must never appear in logs.** No token, API key, or `Authorization` header value is
-  ever written to a log line — not in `details`, not in a captured command line, not in an error
-  message. Values coming from `LLM_KEY`, `GH_TOKEN`, and `SONAR_TOKEN` are redacted before a line
-  is written.
-- Lines are append-only; a step is never rewritten after the fact.
-- The log is the source of truth for the morning report, so every step an agent takes gets a line.

@@ -16,7 +16,9 @@ const secrets = (config) => [config.ghToken, config.sonarToken, config.discordWe
 export const createRunLog = (config) => createLog(config.runsDir, secrets(config));
 
 export const progressPath = (config) => join(config.stateDir, config.dryRun ? "progress.dry-run.json" : "progress.json");
-const checkpointPath = (config, file) => join(config.stateDir, "checkpoints", `${slugFor(file)}.json`);
+// A dry run keeps its own checkpoints, so one left behind can never be resumed by a live run.
+const checkpointPath = (config, file) =>
+  join(config.stateDir, config.dryRun ? "checkpoints.dry-run" : "checkpoints", `${slugFor(file)}.json`);
 
 function isRunning(pid) {
   try {

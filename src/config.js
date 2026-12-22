@@ -38,6 +38,8 @@ export function loadConfig(env, root) {
     buildCommand: command("GHOST_BUILD_COMMAND", "pnpm build:assets"),
     testCommand: words(text("GHOST_TEST_COMMAND", "pnpm vitest run")),
     typecheckCommand: command("GHOST_TYPECHECK_COMMAND", "pnpm nx run {package}:test:types"),
+    // Ghost's architecture lint, run on the one file. Empty skips it.
+    boundariesCommand: command("GHOST_BOUNDARIES_COMMAND", "pnpm lint:boundaries"),
     tirionBin: text("TIRION_BIN", "tirion"),
     codeReview: flag("CODE_REVIEW", "true"),
     ghToken: text("GH_TOKEN"),

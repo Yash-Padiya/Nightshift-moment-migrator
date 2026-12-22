@@ -6,7 +6,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { createReportTeam } from "./agents.js";
 import { readJson, writeJson } from "./files.js";
 import { createRunLog, progressPath, runNight } from "./night.js";
-import { morningReport } from "./report.js";
+import { morningReport, shiftDetails } from "./report.js";
 
 const HEARTBEAT_MS = 60_000;
 
@@ -61,8 +61,9 @@ export async function runShift(config, { publish, merge, send, now = () => new D
   try {
     shift.ended = await work(config, shift, { log, publish, merge });
     const message = log.redact(await morningReport(config, shift, now()));
+    const details = log.redact(await shiftDetails(config, shift, now()));
     const report = join(config.runsDir, `shift-${shift.id}.md`);
-    writeFileSync(report, `${message}\n`);
+    writeFileSync(report, `${message}\n\n${details}\n`);
     log("shift.report", { report });
 
     const { workflow, runner } = createReportTeam({ config, shiftId: shift.id, message, log, send });

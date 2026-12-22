@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { loadConfig } from "../src/config.js";
 import { prepareWorktree } from "../src/ghost.js";
 import { runNight } from "../src/night.js";
 import { findExecutable } from "../src/process.js";
@@ -207,4 +208,28 @@ test("after SIGKILL during the check, a new process resumes without running the 
   assert.equal(result.progress.files[TARGET].attempts, 1);
   assert.equal(tirionCalls(root).length, 1);
   assert.ok(logSteps(result.log).some((entry) => entry.step === "run.resumed"));
+});
+
+// A fake boundary lint: `rule` gets the file's text and returns true when the lint passes.
+function withLint(rule) {
+  const fixture = createFixture({ MAX_ATTEMPTS: "1" });
+  const lint = join(fixture.root, "bin/lint.js");
+  writeFileSync(lint, `const text = require("node:fs").readFileSync(process.argv[2], "utf8");\nprocess.exit((${rule})(text) ? 0 : 1);\n`);
+  const env = { ...fixture.env, GHOST_BOUNDARIES_COMMAND: `${process.execPath} ${lint}` };
+  return { ...fixture, config: loadConfig(env, fixture.root) };
+}
+
+test("a change that breaks Ghost's boundary lint is sent back to the Fixer", async () => {
+  const { config } = withLint("(text) => text.includes('moment')");
+  const result = await runNight(config, { publish: pass });
+
+  assert.equal(result.progress.files[TARGET].status, "needs-human");
+  assert.match(result.progress.files[TARGET].reason, /^Boundary lint failed/);
+});
+
+test("a boundary lint that fails without the change too is ignored", async () => {
+  const { config } = withLint("() => false");
+  const result = await runNight(config, { publish: pass });
+
+  assert.equal(result.progress.files[TARGET].status, "done");
 });
