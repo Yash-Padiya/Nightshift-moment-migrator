@@ -96,3 +96,16 @@
 {"time":"2026-12-22T12:47:27.030Z","step":"workflow.checkpointed","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":3}
 {"time":"2026-12-22T12:47:27.031Z","step":"workflow.superstep.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":4}
 {"time":"2026-12-22T12:47:27.031Z","step":"workflow.step.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T12:47:30.870Z","step":"scribe.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"pushed":true}
+{"time":"2026-12-22T12:47:30.876Z","step":"workflow.step.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T12:47:30.877Z","step":"workflow.checkpointed","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":4}
+{"time":"2026-12-22T12:47:30.877Z","step":"workflow.superstep.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":5}
+{"time":"2026-12-22T12:47:30.877Z","step":"workflow.step.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T12:47:30.877Z","step":"workflow.step.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T12:47:30.878Z","step":"workflow.checkpointed","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":5}
+{"time":"2026-12-22T12:47:30.879Z","step":"workflow.checkpointed","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":5}
+{"time":"2026-12-22T12:47:30.880Z","step":"workflow.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1}
+{"time":"2026-12-22T12:47:30.881Z","step":"file.deferred","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"status":"deferred","reason":"Tirion exited 1: error: tool error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there · choose a directory inside one your account owns"}
+{"time":"2026-12-22T12:47:30.882Z","step":"run.blocked","reason":"3 files in a row failed with errors"}
+{"time":"2026-12-22T12:47:30.882Z","step":"night.finished","blocked":true,"report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/report-2026-12-22T12-47-08-590Z-110662.md"}
+{"time":"2026-12-22T12:47:30.883Z","step":"shift.waiting","waitMs":300000,"reason":"3 files in a row failed with errors"}
