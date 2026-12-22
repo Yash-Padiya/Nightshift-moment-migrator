@@ -62,6 +62,7 @@ async function runAttempt(context, job) {
     log,
     publish,
     merge,
+    deadline: context.deadline,
     onEvent: (event) => log(event.kind, { ...job, node: event.nodeId, superstep: event.superstep }),
     onCheckpoint: (checkpoint) => writeJson(checkpointPath(config, job.file), { attempt: job.attempt, checkpoint }),
   });

@@ -92,7 +92,7 @@ const failed = (outcome) => outcome?.verdict === "blocked" || outcome?.verdict =
 
 // `job` is {file, attempt}. No tool throws. A failure comes back as `blocked` (stop the batch) or
 // `error` (move to the next file), and neither uses up one of the file's attempts.
-export function createTeam({ config, job, log, publish, merge = mergePullRequest, onEvent, onCheckpoint }) {
+export function createTeam({ config, job, log, publish, merge = mergePullRequest, deadline, onEvent, onCheckpoint }) {
   const store = new FileMemoryStore(join(config.stateDir, "lessons.jsonl"));
   const handoff = (name) => join(config.stateDir, "outcomes", `${slugFor(job.file)}-${job.attempt}-${name}.json`);
   const onRetry = (details) => log("retry", { ...job, ...details });
@@ -129,7 +129,7 @@ export function createTeam({ config, job, log, publish, merge = mergePullRequest
       log("review.code", { ...job, ...review });
       if (review.verdict !== "pass") return review;
     }
-    return publish(config, { ...job, sha, onRetry });
+    return publish(config, { ...job, sha, onRetry, deadline });
   };
 
   const review = step("review", async () => {

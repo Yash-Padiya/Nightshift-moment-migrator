@@ -127,6 +127,31 @@ test("a commit merged before a restart is not published again", async () => {
   assert.ok(!calls.some((call) => call.startsWith("push") || call.startsWith("pr create")));
 });
 
+test("the gate wait stops at the shift's deadline instead of its own timeout", async () => {
+  const config = loadConfig({ SONAR_TOKEN: "t", SONAR_GATE_TIMEOUT_SECONDS: "900" }, "/x");
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls += 1;
+    return { ok: true, status: 200, json: async () => ({ pullRequests: [] }) };
+  };
+  await assert.rejects(
+    waitForGate(config, { number: 7, sha: "abc", deadline: Date.now() }, { fetchImpl, pollMs: 1 }),
+    /before the shift's time ran out/,
+  );
+  assert.equal(calls, 1);
+});
+
+test("a SonarQube request that hangs does not hold the gate past the deadline", async () => {
+  const config = loadConfig({ SONAR_TOKEN: "t", SONAR_GATE_TIMEOUT_SECONDS: "900" }, "/x");
+  const fetchImpl = () => new Promise(() => {});
+  const started = Date.now();
+  await assert.rejects(
+    waitForGate(config, { number: 7, sha: "abc", deadline: Date.now() + 50 }, { fetchImpl, pollMs: 1 }),
+    /before the shift's time ran out/,
+  );
+  assert.ok(Date.now() - started < 1000);
+});
+
 test("a temporary SonarQube error is retried, a refused token is not", async () => {
   const config = loadConfig({ SONAR_TOKEN: "t" }, "/x");
   config.retryDelayMs = 1;

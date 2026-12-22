@@ -83,27 +83,49 @@ async function openIssues(config, sonar, number) {
   });
 }
 
+const TIME_UP = Symbol("time up");
+
+// Settles by `until` even when a request hangs or a retry waits longer than the time left.
+async function beforeUntil(until, work) {
+  const stop = new AbortController();
+  const expiry = sleep(Math.max(0, until - Date.now()), undefined, { signal: stop.signal }).then(
+    () => TIME_UP,
+    () => TIME_UP,
+  );
+  try {
+    return await Promise.race([work(), expiry]);
+  } finally {
+    stop.abort();
+  }
+}
+
 // Waits for the analysis of exactly `sha`, so an older result is never read as this attempt's.
-export async function waitForGate(config, { number, sha, onRetry }, { fetchImpl = fetch, pollMs = 15_000 } = {}) {
+export async function waitForGate(config, { number, sha, onRetry, deadline = Infinity }, { fetchImpl = fetch, pollMs = 15_000 } = {}) {
   const sonar = { fetchImpl, onRetry };
-  const deadline = Date.now() + config.gateTimeoutMs;
+  // Stop at the gate timeout or the shift's deadline, whichever comes first.
+  const until = Math.min(Date.now() + config.gateTimeoutMs, deadline);
   const project = config.sonarProjectKey;
-  do {
+  const poll = async () => {
     const list = await sonarGet(config, sonar, "/api/project_pull_requests/list", { project });
     const analysed = list.pullRequests.find((entry) => entry.key === String(number));
-    if (analysed?.commit?.sha === sha) {
-      const query = { projectKey: project, pullRequest: String(number) };
-      const { projectStatus } = await sonarGet(config, sonar, "/api/qualitygates/project_status", query);
-      if (projectStatus.status === "OK") return { verdict: "pass", gate: "passed" };
-      if (projectStatus.status === "ERROR") {
-        const failed = projectStatus.conditions.filter((c) => c.status === "ERROR").map((c) => c.metricKey);
-        const summary = `Quality gate failed: ${failed.join(", ")}`;
-        const issues = await openIssues(config, sonar, number);
-        return { verdict: "fail", gate: "failed", reason: [summary, ...issues].join("\n") };
-      }
-    }
-    await sleep(pollMs);
-  } while (Date.now() < deadline);
+    if (analysed?.commit?.sha !== sha) return undefined;
+    const query = { projectKey: project, pullRequest: String(number) };
+    const { projectStatus } = await sonarGet(config, sonar, "/api/qualitygates/project_status", query);
+    if (projectStatus.status === "OK") return { verdict: "pass", gate: "passed" };
+    if (projectStatus.status !== "ERROR") return undefined;
+    const failed = projectStatus.conditions.filter((c) => c.status === "ERROR").map((c) => c.metricKey);
+    const summary = `Quality gate failed: ${failed.join(", ")}`;
+    const issues = await openIssues(config, sonar, number);
+    return { verdict: "fail", gate: "failed", reason: [summary, ...issues].join("\n") };
+  };
+  do {
+    const result = await beforeUntil(until, poll);
+    if (result === TIME_UP) break;
+    if (result) return result;
+    const left = until - Date.now();
+    if (left > 0) await sleep(Math.min(pollMs, left));
+  } while (Date.now() < until);
+  if (Date.now() >= deadline) throw new Error(`No quality gate result for PR ${number} before the shift's time ran out`);
   throw new Error(`No quality gate result for PR ${number} within the timeout`);
 }
 
@@ -119,7 +141,7 @@ export async function mergePullRequest(config, { number, sha, onRetry }, { gh = 
 }
 
 // `sha` is the commit the unit tests passed on. The gate and the merge are held to the same one.
-export async function publishAndGate(config, { file, sha, onRetry }, { gh = runGh, gitRun = git, gate = waitForGate } = {}) {
+export async function publishAndGate(config, { file, sha, onRetry, deadline }, { gh = runGh, gitRun = git, gate = waitForGate } = {}) {
   const head = (await gitRun(worktreePath(config), ["rev-parse", "HEAD"])).stdout.trim();
   if (head !== sha) throw new Error(`The branch moved after its tests ran: tested ${sha}, found ${head}`);
 
@@ -129,6 +151,6 @@ export async function publishAndGate(config, { file, sha, onRetry }, { gh = runG
   if (done) return { verdict: "pass", gate: "passed", pr: done.url, merged: true };
 
   const pr = await openPullRequest(config, file, { gh, gitRun, onRetry });
-  const result = await gate(config, { number: pr.number, sha, onRetry });
+  const result = await gate(config, { number: pr.number, sha, onRetry, deadline });
   return { ...result, pr: pr.url, number: pr.number, sha };
 }
