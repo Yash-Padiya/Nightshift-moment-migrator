@@ -1,0 +1,28 @@
+{"time":"2026-12-22T16:18:49.866Z","step":"shift.started","shift":"2026-12-22T16-18-49-865Z","deadline":"2026-12-22T16:28:49.985Z","dryRun":false}
+{"time":"2026-12-22T16:18:49.867Z","step":"night.started","dryRun":false}
+{"time":"2026-12-22T16:18:49.961Z","step":"scout.finished","files":["ghost/core/server/services/custom-redirects/utils.ts","ghost/core/server/services/email-analytics/jobs/email-analytics-job-scheduler.ts","ghost/core/server/services/email-service/newsletter-email-event-storage.js","ghost/core/server/services/link-tracking/link-click-tracking-service.js","ghost/core/server/services/members-events/last-seen-at-cache.js"]}
+{"time":"2026-12-22T16:18:49.975Z","step":"workflow.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1}
+{"time":"2026-12-22T16:18:49.975Z","step":"workflow.superstep.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"superstep":0}
+{"time":"2026-12-22T16:18:49.976Z","step":"workflow.step.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T16:18:49.978Z","step":"workflow.step.finished","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T16:18:49.980Z","step":"workflow.checkpointed","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"superstep":0}
+{"time":"2026-12-22T16:18:49.980Z","step":"workflow.superstep.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"superstep":1}
+{"time":"2026-12-22T16:18:49.980Z","step":"workflow.step.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T16:18:50.010Z","step":"fix.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1}
+{"time":"2026-12-22T16:19:12.154Z","step":"fix.finished","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"changed":true}
+{"time":"2026-12-22T16:19:12.309Z","step":"workflow.step.finished","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T16:19:12.309Z","step":"workflow.checkpointed","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"superstep":1}
+{"time":"2026-12-22T16:19:12.310Z","step":"workflow.superstep.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"superstep":2}
+{"time":"2026-12-22T16:19:12.310Z","step":"workflow.step.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T16:19:12.312Z","step":"review.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1}
+{"time":"2026-12-22T16:19:12.400Z","step":"review.finished","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-22T16:19:12.407Z","step":"workflow.step.finished","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T16:19:12.407Z","step":"workflow.checkpointed","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"superstep":2}
+{"time":"2026-12-22T16:19:12.408Z","step":"workflow.superstep.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"superstep":3}
+{"time":"2026-12-22T16:19:12.408Z","step":"workflow.step.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T16:19:12.410Z","step":"merge.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1}
+{"time":"2026-12-22T16:19:12.410Z","step":"merge.finished","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-22T16:19:12.413Z","step":"workflow.step.finished","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T16:19:12.413Z","step":"workflow.checkpointed","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"superstep":3}
+{"time":"2026-12-22T16:19:12.414Z","step":"workflow.superstep.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"superstep":4}
+{"time":"2026-12-22T16:19:12.414Z","step":"workflow.step.started","file":"ghost/core/server/services/custom-redirects/utils.ts","attempt":1,"node":"scribe","superstep":4}
