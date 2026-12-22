@@ -26,3 +26,38 @@
 {"time":"2026-12-22T07:21:57.090Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":3}
 {"time":"2026-12-22T07:21:57.090Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":4}
 {"time":"2026-12-22T07:21:57.090Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T07:22:01.559Z","step":"scribe.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"pushed":true}
+{"time":"2026-12-22T07:22:01.570Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T07:22:01.571Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":4}
+{"time":"2026-12-22T07:22:01.572Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T07:22:01.572Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T07:22:01.572Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T07:22:01.573Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T07:22:01.576Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T07:22:01.577Z","step":"workflow.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1}
+{"time":"2026-12-22T07:22:01.578Z","step":"file.updated","file":"ghost/core/server/models/base/plugins/data-manipulation.js","status":"needs-human","attempts":1,"reason":"No unit test covers this file","updatedAt":"2026-12-22T07:22:01.578Z"}
+{"time":"2026-12-22T07:22:01.580Z","step":"workflow.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1}
+{"time":"2026-12-22T07:22:01.580Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":0}
+{"time":"2026-12-22T07:22:01.580Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T07:22:01.581Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T07:22:01.581Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":0}
+{"time":"2026-12-22T07:22:01.581Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":1}
+{"time":"2026-12-22T07:22:01.581Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T07:22:01.584Z","step":"fix.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1}
+{"time":"2026-12-22T07:22:31.550Z","step":"fix.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"changed":true}
+{"time":"2026-12-22T07:22:31.554Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T07:22:31.555Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":1}
+{"time":"2026-12-22T07:22:31.555Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":2}
+{"time":"2026-12-22T07:22:31.555Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T07:22:31.557Z","step":"review.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1}
+{"time":"2026-12-22T07:22:31.670Z","step":"review.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-22T07:22:31.678Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T07:22:31.679Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":2}
+{"time":"2026-12-22T07:22:31.680Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":3}
+{"time":"2026-12-22T07:22:31.680Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T07:22:31.683Z","step":"merge.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1}
+{"time":"2026-12-22T07:22:31.683Z","step":"merge.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-22T07:22:31.685Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T07:22:31.686Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":3}
+{"time":"2026-12-22T07:22:31.686Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"superstep":4}
+{"time":"2026-12-22T07:22:31.686Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/sanitize.js","attempt":1,"node":"scribe","superstep":4}
