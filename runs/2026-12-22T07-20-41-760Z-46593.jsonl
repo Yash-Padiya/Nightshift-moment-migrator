@@ -238,3 +238,38 @@
 {"time":"2026-12-22T07:41:56.674Z","step":"workflow.checkpointed","file":"ghost/core/server/overrides.js","attempt":3,"superstep":3}
 {"time":"2026-12-22T07:41:56.674Z","step":"workflow.superstep.started","file":"ghost/core/server/overrides.js","attempt":3,"superstep":4}
 {"time":"2026-12-22T07:41:56.674Z","step":"workflow.step.started","file":"ghost/core/server/overrides.js","attempt":3,"node":"scribe","superstep":4}
+{"time":"2026-12-22T07:42:03.133Z","step":"scribe.finished","file":"ghost/core/server/overrides.js","attempt":3,"pushed":true}
+{"time":"2026-12-22T07:42:03.140Z","step":"workflow.step.finished","file":"ghost/core/server/overrides.js","attempt":3,"node":"scribe","superstep":4}
+{"time":"2026-12-22T07:42:03.140Z","step":"workflow.checkpointed","file":"ghost/core/server/overrides.js","attempt":3,"superstep":4}
+{"time":"2026-12-22T07:42:03.141Z","step":"workflow.superstep.started","file":"ghost/core/server/overrides.js","attempt":3,"superstep":5}
+{"time":"2026-12-22T07:42:03.141Z","step":"workflow.step.started","file":"ghost/core/server/overrides.js","attempt":3,"node":"final","superstep":5}
+{"time":"2026-12-22T07:42:03.141Z","step":"workflow.step.finished","file":"ghost/core/server/overrides.js","attempt":3,"node":"final","superstep":5}
+{"time":"2026-12-22T07:42:03.141Z","step":"workflow.checkpointed","file":"ghost/core/server/overrides.js","attempt":3,"superstep":5}
+{"time":"2026-12-22T07:42:03.142Z","step":"workflow.checkpointed","file":"ghost/core/server/overrides.js","attempt":3,"superstep":5}
+{"time":"2026-12-22T07:42:03.142Z","step":"workflow.finished","file":"ghost/core/server/overrides.js","attempt":3}
+{"time":"2026-12-22T07:42:03.143Z","step":"file.updated","file":"ghost/core/server/overrides.js","status":"in-progress","attempts":3,"reason":"Tirion made no change","updatedAt":"2026-12-22T07:42:03.142Z"}
+{"time":"2026-12-22T07:42:03.145Z","step":"workflow.started","file":"ghost/core/server/overrides.js","attempt":4}
+{"time":"2026-12-22T07:42:03.145Z","step":"workflow.superstep.started","file":"ghost/core/server/overrides.js","attempt":4,"superstep":0}
+{"time":"2026-12-22T07:42:03.146Z","step":"workflow.step.started","file":"ghost/core/server/overrides.js","attempt":4,"node":"input","superstep":0}
+{"time":"2026-12-22T07:42:03.146Z","step":"workflow.step.finished","file":"ghost/core/server/overrides.js","attempt":4,"node":"input","superstep":0}
+{"time":"2026-12-22T07:42:03.146Z","step":"workflow.checkpointed","file":"ghost/core/server/overrides.js","attempt":4,"superstep":0}
+{"time":"2026-12-22T07:42:03.146Z","step":"workflow.superstep.started","file":"ghost/core/server/overrides.js","attempt":4,"superstep":1}
+{"time":"2026-12-22T07:42:03.146Z","step":"workflow.step.started","file":"ghost/core/server/overrides.js","attempt":4,"node":"fixer","superstep":1}
+{"time":"2026-12-22T07:42:03.147Z","step":"fix.started","file":"ghost/core/server/overrides.js","attempt":4}
+{"time":"2026-12-22T07:42:55.555Z","step":"fix.finished","file":"ghost/core/server/overrides.js","attempt":4,"changed":true}
+{"time":"2026-12-22T07:42:55.560Z","step":"workflow.step.finished","file":"ghost/core/server/overrides.js","attempt":4,"node":"fixer","superstep":1}
+{"time":"2026-12-22T07:42:55.561Z","step":"workflow.checkpointed","file":"ghost/core/server/overrides.js","attempt":4,"superstep":1}
+{"time":"2026-12-22T07:42:55.561Z","step":"workflow.superstep.started","file":"ghost/core/server/overrides.js","attempt":4,"superstep":2}
+{"time":"2026-12-22T07:42:55.561Z","step":"workflow.step.started","file":"ghost/core/server/overrides.js","attempt":4,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T07:42:55.563Z","step":"review.started","file":"ghost/core/server/overrides.js","attempt":4}
+{"time":"2026-12-22T07:42:55.675Z","step":"review.finished","file":"ghost/core/server/overrides.js","attempt":4,"verdict":"fail","reason":"ghost/core/server/overrides.js still imports moment"}
+{"time":"2026-12-22T07:42:55.681Z","step":"workflow.step.finished","file":"ghost/core/server/overrides.js","attempt":4,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T07:42:55.682Z","step":"workflow.checkpointed","file":"ghost/core/server/overrides.js","attempt":4,"superstep":2}
+{"time":"2026-12-22T07:42:55.682Z","step":"workflow.superstep.started","file":"ghost/core/server/overrides.js","attempt":4,"superstep":3}
+{"time":"2026-12-22T07:42:55.682Z","step":"workflow.step.started","file":"ghost/core/server/overrides.js","attempt":4,"node":"merger","superstep":3}
+{"time":"2026-12-22T07:42:55.684Z","step":"merge.started","file":"ghost/core/server/overrides.js","attempt":4}
+{"time":"2026-12-22T07:42:55.684Z","step":"merge.finished","file":"ghost/core/server/overrides.js","attempt":4,"verdict":"fail","reason":"ghost/core/server/overrides.js still imports moment"}
+{"time":"2026-12-22T07:42:55.688Z","step":"workflow.step.finished","file":"ghost/core/server/overrides.js","attempt":4,"node":"merger","superstep":3}
+{"time":"2026-12-22T07:42:55.688Z","step":"workflow.checkpointed","file":"ghost/core/server/overrides.js","attempt":4,"superstep":3}
+{"time":"2026-12-22T07:42:55.689Z","step":"workflow.superstep.started","file":"ghost/core/server/overrides.js","attempt":4,"superstep":4}
+{"time":"2026-12-22T07:42:55.689Z","step":"workflow.step.started","file":"ghost/core/server/overrides.js","attempt":4,"node":"scribe","superstep":4}
