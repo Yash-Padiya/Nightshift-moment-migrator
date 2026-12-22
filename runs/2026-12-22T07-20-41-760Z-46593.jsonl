@@ -97,3 +97,38 @@
 {"time":"2026-12-22T07:39:02.996Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":3}
 {"time":"2026-12-22T07:39:02.996Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":4}
 {"time":"2026-12-22T07:39:02.996Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T07:39:09.254Z","step":"scribe.finished","file":"ghost/core/server/models/invite.js","attempt":1,"pushed":true}
+{"time":"2026-12-22T07:39:09.264Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T07:39:09.265Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":4}
+{"time":"2026-12-22T07:39:09.266Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T07:39:09.266Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T07:39:09.267Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T07:39:09.268Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T07:39:09.269Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T07:39:09.270Z","step":"workflow.finished","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-22T07:39:09.271Z","step":"file.deferred","file":"ghost/core/server/models/invite.js","attempt":1,"status":"deferred","reason":"No quality gate result for PR 6 within the timeout"}
+{"time":"2026-12-22T07:39:09.274Z","step":"workflow.started","file":"ghost/core/server/models/post.js","attempt":1}
+{"time":"2026-12-22T07:39:09.274Z","step":"workflow.superstep.started","file":"ghost/core/server/models/post.js","attempt":1,"superstep":0}
+{"time":"2026-12-22T07:39:09.275Z","step":"workflow.step.started","file":"ghost/core/server/models/post.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T07:39:09.275Z","step":"workflow.step.finished","file":"ghost/core/server/models/post.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T07:39:09.275Z","step":"workflow.checkpointed","file":"ghost/core/server/models/post.js","attempt":1,"superstep":0}
+{"time":"2026-12-22T07:39:09.276Z","step":"workflow.superstep.started","file":"ghost/core/server/models/post.js","attempt":1,"superstep":1}
+{"time":"2026-12-22T07:39:09.276Z","step":"workflow.step.started","file":"ghost/core/server/models/post.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T07:39:09.278Z","step":"fix.started","file":"ghost/core/server/models/post.js","attempt":1}
+{"time":"2026-12-22T07:39:16.061Z","step":"fix.finished","file":"ghost/core/server/models/post.js","attempt":1,"verdict":"error","reason":"git switch failed: fatal: 'nightshift/luxon/ghost-core-server-models-post-js' is already used by worktree at '/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/.state/ghost-worktree'"}
+{"time":"2026-12-22T07:39:16.065Z","step":"workflow.step.finished","file":"ghost/core/server/models/post.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T07:39:16.065Z","step":"workflow.checkpointed","file":"ghost/core/server/models/post.js","attempt":1,"superstep":1}
+{"time":"2026-12-22T07:39:16.065Z","step":"workflow.superstep.started","file":"ghost/core/server/models/post.js","attempt":1,"superstep":2}
+{"time":"2026-12-22T07:39:16.065Z","step":"workflow.step.started","file":"ghost/core/server/models/post.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T07:39:16.066Z","step":"review.started","file":"ghost/core/server/models/post.js","attempt":1}
+{"time":"2026-12-22T07:39:16.067Z","step":"review.finished","file":"ghost/core/server/models/post.js","attempt":1,"verdict":"error","reason":"git switch failed: fatal: 'nightshift/luxon/ghost-core-server-models-post-js' is already used by worktree at '/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/.state/ghost-worktree'"}
+{"time":"2026-12-22T07:39:16.069Z","step":"workflow.step.finished","file":"ghost/core/server/models/post.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T07:39:16.069Z","step":"workflow.checkpointed","file":"ghost/core/server/models/post.js","attempt":1,"superstep":2}
+{"time":"2026-12-22T07:39:16.069Z","step":"workflow.superstep.started","file":"ghost/core/server/models/post.js","attempt":1,"superstep":3}
+{"time":"2026-12-22T07:39:16.069Z","step":"workflow.step.started","file":"ghost/core/server/models/post.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T07:39:16.071Z","step":"merge.started","file":"ghost/core/server/models/post.js","attempt":1}
+{"time":"2026-12-22T07:39:16.071Z","step":"merge.finished","file":"ghost/core/server/models/post.js","attempt":1,"verdict":"error","reason":"git switch failed: fatal: 'nightshift/luxon/ghost-core-server-models-post-js' is already used by worktree at '/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/.state/ghost-worktree'"}
+{"time":"2026-12-22T07:39:16.073Z","step":"workflow.step.finished","file":"ghost/core/server/models/post.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T07:39:16.073Z","step":"workflow.checkpointed","file":"ghost/core/server/models/post.js","attempt":1,"superstep":3}
+{"time":"2026-12-22T07:39:16.073Z","step":"workflow.superstep.started","file":"ghost/core/server/models/post.js","attempt":1,"superstep":4}
+{"time":"2026-12-22T07:39:16.073Z","step":"workflow.step.started","file":"ghost/core/server/models/post.js","attempt":1,"node":"scribe","superstep":4}
