@@ -271,10 +271,14 @@ export async function testFile(config, { file, attempt }) {
     const command = config.typecheckCommand.map((word) => word.replace("{package}", readPackage(packageDir).name));
     checks.push({ label: "Type checks", check: () => runInGhost(config, command, path) });
   }
-  // Ghost's own CI fails on a boundary break. A lint that fails on the unchanged file too is
-  // ignored rather than stopping the night: it cannot tell this change apart.
-  if (config.boundariesCommand.length > 0) {
-    checks.push({ label: "Boundary lint", optional: true, check: () => runInGhost(config, [...config.boundariesCommand, file], path) });
+  // Ghost's own CI fails on these. A lint that fails on the unchanged file too is ignored rather
+  // than stopping the night: it cannot tell this change apart.
+  const lints = [
+    ["Boundary lint", config.boundariesCommand],
+    ["Oxlint", config.oxlintCommand],
+  ];
+  for (const [label, lint] of lints.filter(([, words]) => words.length > 0)) {
+    checks.push({ label, optional: true, check: () => runInGhost(config, [...lint, file], path) });
   }
   for (const { label, check, optional } of checks) {
     const result = await check();

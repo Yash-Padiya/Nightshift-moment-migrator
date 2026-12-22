@@ -74,7 +74,7 @@ end of shift:  input ──► Reporter (send_report) ──► Scribe (publish_
   checkout is never touched. It rejects a change to any other file and commits the result on
   `nightshift/luxon/<file>`.
 - **Reviewer** (agent) confirms the `moment` import is gone, then runs the file's unit tests, the
-  type check and Ghost's boundary lint (`pnpm lint:boundaries <file>`). A second, read-only Tirion
+  type check and Ghost's own lints (`pnpm lint:boundaries <file>`, `pnpm lint:oxlint <file>`). A second, read-only Tirion
   reviews the diff. If all pass, it pushes the branch, opens a PR on the fork and waits for the
   SonarQube quality gate on that exact commit. A failure, including the rule, line and message of each
   SonarQube issue on the PR, is saved with `omega-memory` and given to the Fixer on the next attempt.
@@ -157,6 +157,7 @@ The agents branch from the fork's `origin/main` (fetched before each file), so y
 | `GHOST_PACKAGE_DIRS` | `ghost clients/admin` | Folders in that clone with a `package.json` and unit tests. |
 | `GHOST_TYPECHECK_COMMAND` | `pnpm nx run {package}:test:types` | Type check at the repo root; `{package}` is the package name. Empty skips it. |
 | `GHOST_BOUNDARIES_COMMAND` | `pnpm lint:boundaries` | Ghost's boundary lint, run at the repo root with the file appended. A lint that fails without the change too is ignored. Empty skips it. |
+| `GHOST_OXLINT_COMMAND` | `pnpm lint:oxlint` | Ghost's oxlint, run the same way. |
 | `CODE_REVIEW` | `true` | A second, read-only Tirion reviews each diff before its PR. |
 | `MIGRATION_SCOPE` | `ghost/core/server ghost/core/frontend ghost/test/unit clients/admin/src` | Subtrees to migrate, in order. |
 | `GHOST_TOOL_DIR` | `~/.local/opt/node24/bin` | Folder with the `node` and `pnpm` Ghost needs; put first on `PATH` when it exists. A live run does not start while a tool is missing. |
