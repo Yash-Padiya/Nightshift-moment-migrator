@@ -1,0 +1,28 @@
+{"time":"2026-12-22T07:20:41.761Z","step":"shift.started","shift":"2026-12-22T07-20-41-760Z","deadline":"2026-12-22T07:40:41.640Z","dryRun":false}
+{"time":"2026-12-22T07:20:41.762Z","step":"night.started","dryRun":false}
+{"time":"2026-12-22T07:20:41.853Z","step":"scout.finished","files":["ghost/core/server/models/base/plugins/data-manipulation.js","ghost/core/server/models/base/plugins/sanitize.js","ghost/core/server/models/invite.js","ghost/core/server/models/post.js","ghost/core/server/overrides.js"]}
+{"time":"2026-12-22T07:20:41.869Z","step":"workflow.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1}
+{"time":"2026-12-22T07:20:41.869Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":0}
+{"time":"2026-12-22T07:20:41.870Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T07:20:41.872Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T07:20:41.874Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":0}
+{"time":"2026-12-22T07:20:41.874Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":1}
+{"time":"2026-12-22T07:20:41.874Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T07:20:41.903Z","step":"fix.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1}
+{"time":"2026-12-22T07:21:56.795Z","step":"fix.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"changed":true}
+{"time":"2026-12-22T07:21:56.948Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T07:21:56.948Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":1}
+{"time":"2026-12-22T07:21:56.949Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":2}
+{"time":"2026-12-22T07:21:56.949Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T07:21:56.951Z","step":"review.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1}
+{"time":"2026-12-22T07:21:57.076Z","step":"review.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-22T07:21:57.084Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T07:21:57.084Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":2}
+{"time":"2026-12-22T07:21:57.084Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":3}
+{"time":"2026-12-22T07:21:57.084Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T07:21:57.086Z","step":"merge.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1}
+{"time":"2026-12-22T07:21:57.086Z","step":"merge.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-22T07:21:57.089Z","step":"workflow.step.finished","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T07:21:57.090Z","step":"workflow.checkpointed","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":3}
+{"time":"2026-12-22T07:21:57.090Z","step":"workflow.superstep.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"superstep":4}
+{"time":"2026-12-22T07:21:57.090Z","step":"workflow.step.started","file":"ghost/core/server/models/base/plugins/data-manipulation.js","attempt":1,"node":"scribe","superstep":4}
