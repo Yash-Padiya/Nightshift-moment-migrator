@@ -26,3 +26,38 @@
 {"time":"2026-12-22T12:47:12.417Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"superstep":3}
 {"time":"2026-12-22T12:47:12.417Z","step":"workflow.superstep.started","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"superstep":4}
 {"time":"2026-12-22T12:47:12.417Z","step":"workflow.step.started","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T12:47:16.302Z","step":"scribe.finished","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"pushed":true}
+{"time":"2026-12-22T12:47:16.314Z","step":"workflow.step.finished","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T12:47:16.315Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"superstep":4}
+{"time":"2026-12-22T12:47:16.316Z","step":"workflow.superstep.started","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T12:47:16.316Z","step":"workflow.step.started","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T12:47:16.316Z","step":"workflow.step.finished","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T12:47:16.316Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T12:47:16.319Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T12:47:16.320Z","step":"workflow.finished","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1}
+{"time":"2026-12-22T12:47:16.320Z","step":"file.deferred","file":"ghost/core/server/services/comments/comments-service-emails.js","attempt":1,"status":"deferred","reason":"Tirion exited 1: error: tool error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there · choose a directory inside one your account owns"}
+{"time":"2026-12-22T12:47:16.322Z","step":"workflow.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1}
+{"time":"2026-12-22T12:47:16.322Z","step":"workflow.superstep.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":0}
+{"time":"2026-12-22T12:47:16.322Z","step":"workflow.step.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T12:47:16.322Z","step":"workflow.step.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T12:47:16.322Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":0}
+{"time":"2026-12-22T12:47:16.323Z","step":"workflow.superstep.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":1}
+{"time":"2026-12-22T12:47:16.323Z","step":"workflow.step.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T12:47:16.325Z","step":"fix.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1}
+{"time":"2026-12-22T12:47:19.729Z","step":"fix.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: tool error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there · choose a directory inside one your account owns"}
+{"time":"2026-12-22T12:47:19.871Z","step":"workflow.step.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T12:47:19.871Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":1}
+{"time":"2026-12-22T12:47:19.872Z","step":"workflow.superstep.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":2}
+{"time":"2026-12-22T12:47:19.872Z","step":"workflow.step.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T12:47:19.874Z","step":"review.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1}
+{"time":"2026-12-22T12:47:19.874Z","step":"review.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: tool error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there · choose a directory inside one your account owns"}
+{"time":"2026-12-22T12:47:19.877Z","step":"workflow.step.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T12:47:19.878Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":2}
+{"time":"2026-12-22T12:47:19.878Z","step":"workflow.superstep.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":3}
+{"time":"2026-12-22T12:47:19.878Z","step":"workflow.step.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T12:47:19.879Z","step":"merge.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1}
+{"time":"2026-12-22T12:47:19.880Z","step":"merge.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: tool error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there · choose a directory inside one your account owns"}
+{"time":"2026-12-22T12:47:19.882Z","step":"workflow.step.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T12:47:19.882Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":3}
+{"time":"2026-12-22T12:47:19.882Z","step":"workflow.superstep.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":4}
+{"time":"2026-12-22T12:47:19.882Z","step":"workflow.step.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"scribe","superstep":4}
