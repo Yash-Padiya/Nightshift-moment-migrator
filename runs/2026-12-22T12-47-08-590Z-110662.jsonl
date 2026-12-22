@@ -61,3 +61,38 @@
 {"time":"2026-12-22T12:47:19.882Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":3}
 {"time":"2026-12-22T12:47:19.882Z","step":"workflow.superstep.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":4}
 {"time":"2026-12-22T12:47:19.882Z","step":"workflow.step.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T12:47:23.572Z","step":"scribe.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"pushed":true}
+{"time":"2026-12-22T12:47:23.580Z","step":"workflow.step.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-22T12:47:23.581Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":4}
+{"time":"2026-12-22T12:47:23.581Z","step":"workflow.superstep.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T12:47:23.582Z","step":"workflow.step.started","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T12:47:23.582Z","step":"workflow.step.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-22T12:47:23.582Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T12:47:23.583Z","step":"workflow.checkpointed","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"superstep":5}
+{"time":"2026-12-22T12:47:23.584Z","step":"workflow.finished","file":"ghost/core/server/services/comments/comments-service.js","attempt":1}
+{"time":"2026-12-22T12:47:23.584Z","step":"file.deferred","file":"ghost/core/server/services/comments/comments-service.js","attempt":1,"status":"deferred","reason":"Tirion exited 1: error: tool error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there · choose a directory inside one your account owns"}
+{"time":"2026-12-22T12:47:23.587Z","step":"workflow.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1}
+{"time":"2026-12-22T12:47:23.587Z","step":"workflow.superstep.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":0}
+{"time":"2026-12-22T12:47:23.587Z","step":"workflow.step.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T12:47:23.588Z","step":"workflow.step.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T12:47:23.588Z","step":"workflow.checkpointed","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":0}
+{"time":"2026-12-22T12:47:23.588Z","step":"workflow.superstep.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":1}
+{"time":"2026-12-22T12:47:23.588Z","step":"workflow.step.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T12:47:23.591Z","step":"fix.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1}
+{"time":"2026-12-22T12:47:26.999Z","step":"fix.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: tool error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there · choose a directory inside one your account owns"}
+{"time":"2026-12-22T12:47:27.007Z","step":"workflow.step.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T12:47:27.008Z","step":"workflow.checkpointed","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":1}
+{"time":"2026-12-22T12:47:27.008Z","step":"workflow.superstep.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":2}
+{"time":"2026-12-22T12:47:27.008Z","step":"workflow.step.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T12:47:27.010Z","step":"review.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1}
+{"time":"2026-12-22T12:47:27.010Z","step":"review.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: tool error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there · choose a directory inside one your account owns"}
+{"time":"2026-12-22T12:47:27.018Z","step":"workflow.step.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T12:47:27.018Z","step":"workflow.checkpointed","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":2}
+{"time":"2026-12-22T12:47:27.021Z","step":"workflow.superstep.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":3}
+{"time":"2026-12-22T12:47:27.021Z","step":"workflow.step.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T12:47:27.025Z","step":"merge.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1}
+{"time":"2026-12-22T12:47:27.025Z","step":"merge.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"verdict":"error","reason":"Tirion exited 1: error: tool error: another account owns /home, which holds ~/.tirion/workspaces, so Tirion does not keep its files there · choose a directory inside one your account owns"}
+{"time":"2026-12-22T12:47:27.030Z","step":"workflow.step.finished","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T12:47:27.030Z","step":"workflow.checkpointed","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":3}
+{"time":"2026-12-22T12:47:27.031Z","step":"workflow.superstep.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"superstep":4}
+{"time":"2026-12-22T12:47:27.031Z","step":"workflow.step.started","file":"ghost/core/server/services/content-import/import/importer.ts","attempt":1,"node":"scribe","superstep":4}
