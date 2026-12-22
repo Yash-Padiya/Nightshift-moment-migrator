@@ -1,0 +1,30 @@
+{"time":"2026-12-22T08:18:28.201Z","step":"shift.started","shift":"2026-12-22T08-18-28-201Z","deadline":"2026-12-22T08:38:28.081Z","dryRun":false}
+{"time":"2026-12-22T08:18:28.202Z","step":"night.started","dryRun":false}
+{"time":"2026-12-22T08:18:28.294Z","step":"scout.finished","files":["ghost/core/server/services/automations/automation-entry-stats.ts","ghost/core/server/services/comments/comments-service-emails.js","ghost/core/server/services/comments/comments-service.js","ghost/core/server/services/content-import/import/importer.ts","ghost/core/server/services/custom-redirects/utils.ts"]}
+{"time":"2026-12-22T08:18:28.306Z","step":"workflow.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1}
+{"time":"2026-12-22T08:18:28.307Z","step":"workflow.superstep.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"superstep":0}
+{"time":"2026-12-22T08:18:28.307Z","step":"workflow.step.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T08:18:28.310Z","step":"workflow.step.finished","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-22T08:18:28.311Z","step":"workflow.checkpointed","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"superstep":0}
+{"time":"2026-12-22T08:18:28.312Z","step":"workflow.superstep.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"superstep":1}
+{"time":"2026-12-22T08:18:28.312Z","step":"workflow.step.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T08:18:28.341Z","step":"fix.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1}
+{"time":"2026-12-22T08:19:53.023Z","step":"fix.finished","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"changed":true}
+{"time":"2026-12-22T08:19:53.179Z","step":"workflow.step.finished","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-22T08:19:53.180Z","step":"workflow.checkpointed","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"superstep":1}
+{"time":"2026-12-22T08:19:53.180Z","step":"workflow.superstep.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"superstep":2}
+{"time":"2026-12-22T08:19:53.180Z","step":"workflow.step.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T08:19:53.182Z","step":"review.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1}
+{"time":"2026-12-22T08:21:27.255Z","step":"review.code","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"verdict":"pass"}
+{"time":"2026-12-22T08:32:38.627Z","step":"retry","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"retry":1,"waitMs":30000,"reason":"fetch failed"}
+{"time":"2026-12-22T08:57:43.054Z","step":"review.finished","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"verdict":"error","reason":"No quality gate result for PR 7 before the shift's time ran out"}
+{"time":"2026-12-22T08:57:43.066Z","step":"workflow.step.finished","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-22T08:57:43.067Z","step":"workflow.checkpointed","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"superstep":2}
+{"time":"2026-12-22T08:57:43.068Z","step":"workflow.superstep.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"superstep":3}
+{"time":"2026-12-22T08:57:43.068Z","step":"workflow.step.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T08:57:43.072Z","step":"merge.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1}
+{"time":"2026-12-22T08:57:43.073Z","step":"merge.finished","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"verdict":"error","reason":"No quality gate result for PR 7 before the shift's time ran out"}
+{"time":"2026-12-22T08:57:43.082Z","step":"workflow.step.finished","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-22T08:57:43.082Z","step":"workflow.checkpointed","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"superstep":3}
+{"time":"2026-12-22T08:57:43.082Z","step":"workflow.superstep.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"superstep":4}
+{"time":"2026-12-22T08:57:43.083Z","step":"workflow.step.started","file":"ghost/core/server/services/automations/automation-entry-stats.ts","attempt":1,"node":"scribe","superstep":4}
