@@ -13,6 +13,11 @@ const fs = require("node:fs");
 const args = process.argv.slice(2);
 const root = args[args.indexOf("--cd") + 1];
 const file = /^File: (.+)$/m.exec(args.at(-1))[1];
+if (args.at(-1).includes("VERDICT:")) {
+  const reject = fs.existsSync(__dirname + "/reject");
+  process.stdout.write(reject ? "VERDICT: REJECT: time zone lost\\n" : "VERDICT: APPROVE\\n");
+  process.exit(0);
+}
 fs.appendFileSync(__dirname + "/calls.log", file + "\\n");
 if (fs.existsSync(root + "/node_modules")) {
   process.stderr.write("tool: grep\\nerror: non-interactive prompt requested permission\\n");
@@ -64,6 +69,11 @@ export function createFixture(overrides = {}, others = []) {
     GHOST_REPO_PATH: repo,
     GHOST_INSTALL_COMMAND: "",
     GHOST_BUILD_COMMAND: "",
+    GHOST_TYPECHECK_COMMAND: "",
+    MIGRATION_SCOPE: "ghost/core/server",
+    AUTO_MERGE: "false",
+    PUSH_LOGS: "false",
+    DISCORD_WEBHOOK_URL: "",
     GHOST_TEST_COMMAND: `${process.execPath} --test`,
     TIRION_BIN: join(root, "bin/tirion"),
     DRY_RUN: "false",

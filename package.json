@@ -9,6 +9,9 @@
     "node": ">=22.18.0"
   },
   "scripts": {
+    "shift": "node src/index.js shift --live",
+    "shift:dry": "DRY_RUN=true node src/index.js shift",
+    "discord": "node src/index.js discord",
     "start": "node src/index.js run",
     "tick": "node src/index.js tick",
     "report": "node src/index.js report",

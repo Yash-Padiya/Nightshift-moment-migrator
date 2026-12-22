@@ -29,3 +29,6 @@ $RECYCLE.BIN/
 *.sublime-workspace
 
 # NOTE: runs/ is deliberately NOT ignored — the overnight run logs must be committed.
+.pnpm-store/
+.state-live/
+.state*/

@@ -20,9 +20,20 @@ export function findExecutable(name) {
   throw new Error(`${name} was not found on PATH`);
 }
 
+export function missingTools(names) {
+  return [...new Set(names.filter(Boolean))].filter((name) => {
+    try {
+      findExecutable(name);
+      return false;
+    } catch {
+      return true;
+    }
+  });
+}
+
 export function withoutSecrets(env = process.env) {
   const clean = { ...env };
-  for (const name of ["GH_TOKEN", "GITHUB_TOKEN", "SONAR_TOKEN"]) delete clean[name];
+  for (const name of ["GH_TOKEN", "GITHUB_TOKEN", "SONAR_TOKEN", "DISCORD_WEBHOOK_URL"]) delete clean[name];
   return clean;
 }
 
@@ -50,7 +61,7 @@ export function killOrphan(childFile) {
   return alive;
 }
 
-export function run(command, args, { cwd, env = process.env, timeoutMs = 120_000, childFile } = {}) {
+export function run(command, args, { cwd, env = process.env, timeoutMs = 120_000, childFile, stdoutLimit = OUTPUT_LIMIT } = {}) {
   const executable = findExecutable(command);
   return new Promise((done, reject) => {
     const child = spawn(executable, args, { cwd, env, detached: true, stdio: ["ignore", "pipe", "pipe"] });
@@ -58,7 +69,7 @@ export function run(command, args, { cwd, env = process.env, timeoutMs = 120_000
     let stdout = "";
     let stderr = "";
     let timedOut = false;
-    child.stdout.on("data", (chunk) => (stdout = (stdout + chunk).slice(-OUTPUT_LIMIT)));
+    child.stdout.on("data", (chunk) => (stdout = (stdout + chunk).slice(-stdoutLimit)));
     child.stderr.on("data", (chunk) => (stderr = (stderr + chunk).slice(-OUTPUT_LIMIT)));
     const stop = () => killGroup(child.pid);
     const timer = setTimeout(() => {

@@ -12,6 +12,9 @@ import { writeReport } from "./report.js";
 // This many files failing in a row points at something broken that was not recognised.
 const MAX_ERRORS_IN_A_ROW = 3;
 
+const secrets = (config) => [config.ghToken, config.sonarToken, config.discordWebhook];
+export const createRunLog = (config) => createLog(config.runsDir, secrets(config));
+
 export const progressPath = (config) => join(config.stateDir, config.dryRun ? "progress.dry-run.json" : "progress.json");
 const checkpointPath = (config, file) => join(config.stateDir, "checkpoints", `${slugFor(file)}.json`);
 
@@ -46,18 +49,19 @@ function parseVerdict(run) {
   try {
     return JSON.parse(run.output.content);
   } catch {
-    return { verdict: "error", reason: "The Checker returned no verdict" };
+    return { verdict: "error", reason: "The team returned no verdict" };
   }
 }
 
 async function runAttempt(context, job) {
-  const { config, log, publish } = context;
+  const { config, log, publish, merge } = context;
   const saved = readJson(checkpointPath(config, job.file));
   const { workflow, runner } = createTeam({
     config,
     job,
     log,
     publish,
+    merge,
     onEvent: (event) => log(event.kind, { ...job, node: event.nodeId, superstep: event.superstep }),
     onCheckpoint: (checkpoint) => writeJson(checkpointPath(config, job.file), { attempt: job.attempt, checkpoint }),
   });
@@ -87,6 +91,7 @@ function setAside({ config, log }, progress, job, { verdict, reason }) {
   const entry = progress.files[job.file];
   entry.status = "deferred";
   entry.reason = reason;
+  entry.updatedAt = new Date().toISOString();
   if (verdict === "error") {
     entry.errors = (entry.errors ?? 0) + 1;
     if (entry.errors >= config.maxAttempts) entry.status = "needs-human";
@@ -116,6 +121,9 @@ async function handleFile(context, progress, file) {
     entry.reason = outcome.reason;
     entry.pr = outcome.pr ?? entry.pr;
     entry.merged = outcome.merged ?? entry.merged;
+    entry.gate = outcome.gate ?? entry.gate;
+    if (outcome.gate === "failed") entry.gateFailures = (entry.gateFailures ?? 0) + 1;
+    entry.updatedAt = new Date().toISOString();
     writeJson(progressPath(config), progress);
     rmSync(checkpointPath(config, file), { force: true });
     log("file.updated", { file, ...entry });
@@ -126,7 +134,8 @@ async function handleFile(context, progress, file) {
 async function chooseFiles(config, progress) {
   const statusOf = (file) => progress.files[file]?.status;
   const unfinished = Object.keys(progress.files).filter((file) => statusOf(file) === "in-progress");
-  const open = (await scout(config)).filter((file) => !["done", "needs-human", "in-progress"].includes(statusOf(file)));
+  const settled = ["done", "needs-human", "in-progress", "planned"];
+  const open = (await scout(config)).filter((file) => !settled.includes(statusOf(file)));
   const fresh = open.filter((file) => statusOf(file) !== "deferred");
   const deferred = open.filter((file) => statusOf(file) === "deferred");
   return [...unfinished, ...fresh, ...deferred].slice(0, config.maxFiles);
@@ -142,37 +151,40 @@ function forgiveErrors(config, progress, files) {
   writeJson(progressPath(config), progress);
 }
 
-// Returns true when the night had to stop early.
+// Returns why the batch had to stop early, or undefined. No file is started after the deadline.
 async function handleFiles(context, progress, files) {
   const failing = [];
   for (const file of files) {
+    if (Date.now() >= context.deadline) break;
     const verdict = await handleFile(context, progress, file);
-    if (verdict === "blocked") return true;
+    if (verdict === "blocked") return progress.files[file].reason;
     if (verdict === "error") failing.push(file);
     else failing.length = 0;
     if (failing.length === MAX_ERRORS_IN_A_ROW) {
       forgiveErrors(context.config, progress, failing);
-      context.log("run.blocked", { reason: `${MAX_ERRORS_IN_A_ROW} files in a row failed with errors` });
-      return true;
+      const reason = `${MAX_ERRORS_IN_A_ROW} files in a row failed with errors`;
+      context.log("run.blocked", { reason });
+      return reason;
     }
   }
-  return false;
+  return undefined;
 }
 
-export async function runNight(config, { publish = publishAndGate } = {}) {
+export async function runNight(config, options = {}) {
+  const { publish = publishAndGate, merge, log = createRunLog(config), deadline = Infinity } = options;
   const unlock = lock(config);
   try {
-    const log = createLog(config.runsDir, [config.ghToken, config.sonarToken]);
     log("night.started", { dryRun: config.dryRun });
     if (killOrphan(join(config.stateDir, "child.json"))) log("orphan.killed");
     const progress = readJson(progressPath(config)) ?? { files: {} };
     const files = await chooseFiles(config, progress);
     log("scout.finished", { files });
 
-    const blocked = await handleFiles({ config, log, publish }, progress, files);
+    const reason = await handleFiles({ config, log, publish, merge, deadline }, progress, files);
+    const blocked = reason !== undefined;
     const report = writeReport(config, log, files, progress);
     log("night.finished", { blocked, report });
-    return { blocked, files, progress, log: log.file, report };
+    return { blocked, reason, files, progress, log: log.file, report };
   } finally {
     unlock();
   }

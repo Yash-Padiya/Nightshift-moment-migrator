@@ -22,7 +22,7 @@ test("migrates a file, logs every step with a time, and does not repeat finished
   const entries = logSteps(result.log);
   assert.ok(entries.every((entry) => !Number.isNaN(Date.parse(entry.time))));
   const steps = entries.map((entry) => entry.step);
-  for (const step of ["fix.started", "fix.finished", "check.started", "check.finished", "night.finished"]) {
+  for (const step of ["fix.started", "fix.finished", "review.started", "review.finished", "night.finished"]) {
     assert.ok(steps.includes(step), step);
   }
   assert.match(readFileSync(join(repo, TARGET), "utf8"), /moment/, "the user's checkout is untouched");

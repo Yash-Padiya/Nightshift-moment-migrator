@@ -1,5 +1,5 @@
-// Push the branch, open one PR on the fork, read its SonarQube Cloud quality gate and, when
-// AUTO_MERGE is on, merge exactly the commit that passed.
+// Push the branch, open one PR on the fork and read its SonarQube Cloud quality gate (the Reviewer),
+// then merge exactly the commit that passed (the Merger).
 import { setTimeout as sleep } from "node:timers/promises";
 import { branchFor, git, worktreePath } from "./ghost.js";
 import { run } from "./process.js";
@@ -94,12 +94,12 @@ export async function waitForGate(config, { number, sha, onRetry }, { fetchImpl 
     if (analysed?.commit?.sha === sha) {
       const query = { projectKey: project, pullRequest: String(number) };
       const { projectStatus } = await sonarGet(config, sonar, "/api/qualitygates/project_status", query);
-      if (projectStatus.status === "OK") return { verdict: "pass" };
+      if (projectStatus.status === "OK") return { verdict: "pass", gate: "passed" };
       if (projectStatus.status === "ERROR") {
         const failed = projectStatus.conditions.filter((c) => c.status === "ERROR").map((c) => c.metricKey);
         const summary = `Quality gate failed: ${failed.join(", ")}`;
         const issues = await openIssues(config, sonar, number);
-        return { verdict: "fail", reason: [summary, ...issues].join("\n") };
+        return { verdict: "fail", gate: "failed", reason: [summary, ...issues].join("\n") };
       }
     }
     await sleep(pollMs);
@@ -108,10 +108,10 @@ export async function waitForGate(config, { number, sha, onRetry }, { fetchImpl 
 }
 
 // A failed merge leaves the green PR for a person instead of stopping the night.
-async function merge(config, gh, { number, sha }) {
+export async function mergePullRequest(config, { number, sha, onRetry }, { gh = runGh } = {}) {
   const args = ["pr", "merge", String(number), "--repo", config.forkRepo, "--squash", "--match-head-commit", sha];
   try {
-    await withRetry(config, () => gh(config, args));
+    await withRetry(config, () => gh(config, args), { onRetry });
     return { merged: true };
   } catch (error) {
     return { merged: false, reason: `Auto-merge failed, PR left open: ${error.message}` };
@@ -126,10 +126,9 @@ export async function publishAndGate(config, { file, sha, onRetry }, { gh = runG
   // A run killed just after merging must not push or open the PR again.
   const earlier = await withRetry(config, () => listPullRequests(config, gh, branchFor(file)), { onRetry });
   const done = earlier.find((pr) => pr.state === "MERGED" && pr.headRefOid === sha);
-  if (done) return { verdict: "pass", pr: done.url, merged: true };
+  if (done) return { verdict: "pass", gate: "passed", pr: done.url, merged: true };
 
   const pr = await openPullRequest(config, file, { gh, gitRun, onRetry });
   const result = await gate(config, { number: pr.number, sha, onRetry });
-  if (result.verdict !== "pass" || !config.autoMerge) return { ...result, pr: pr.url };
-  return { ...result, ...(await merge(config, gh, { number: pr.number, sha })), pr: pr.url };
+  return { ...result, pr: pr.url, number: pr.number, sha };
 }

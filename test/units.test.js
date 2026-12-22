@@ -5,11 +5,33 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { loadConfig } from "../src/config.js";
 import { createLog } from "../src/log.js";
-import { publishAndGate, remoteMatches, waitForGate } from "../src/publish.js";
+import { mergePullRequest, publishAndGate, remoteMatches, waitForGate } from "../src/publish.js";
 import { isTemporary } from "../src/retry.js";
 import { latestDue, tick } from "../src/schedule.js";
+import { missingTools } from "../src/process.js";
+import { parseResult, recordUsage, usageLines, usageSince } from "../src/usage.js";
 
 const tempDir = () => mkdtempSync(join(tmpdir(), "nightshift-unit-"));
+
+test("tokens of each Tirion run are added up for the report", () => {
+  const config = { stateDir: tempDir() };
+  const usage = { input_tokens: 1000, output_tokens: 50, cached_input_tokens: 400, estimated_usd_micros: 2500 };
+  const stdout = JSON.stringify({ schema_version: 1, final_text: "VERDICT: APPROVE", effective_model: "m", usage: { session: usage } });
+  const { answer, report } = parseResult(stdout);
+  assert.equal(answer, "VERDICT: APPROVE");
+  recordUsage(config, { role: "fixer", file: "a/b.js", attempt: 1, ms: 2000, exitCode: 0 }, report);
+  recordUsage(config, { role: "review", file: "a/b.js", attempt: 1, ms: 2000, exitCode: 143 }, parseResult("").report);
+
+  const text = usageLines(usageSince(config, "2000")).join("\n");
+  assert.match(text, /2 runs of Tirion, 1,050 tokens \(1,000 in, 50 out\)/);
+  assert.match(text, /400 read from cache/);
+  assert.match(text, /\$0\.0025 at list prices/);
+  assert.match(text, /1 of the runs stopped before reporting tokens/);
+});
+
+test("tools that are not installed are named before a run", () => {
+  assert.deepEqual(missingTools([process.execPath, "no-such-tool", undefined, "no-such-tool"]), ["no-such-tool"]);
+});
 
 test("the upstream Ghost repository is refused", () => {
   assert.throws(() => loadConfig({ GHOST_FORK_REPO: "TryGhost/Ghost" }, "/x"), /never TryGhost/);
@@ -39,6 +61,7 @@ test("the gate is read only for the pushed commit", async () => {
   const gate = await waitForGate(config, { number: 7, sha: "new" }, { fetchImpl, pollMs: 1 });
   assert.deepEqual(gate, {
     verdict: "fail",
+    gate: "failed",
     reason: "Quality gate failed: new_coverage\n- javascript:S1481 ghost/core/a.js:4: Remove it.",
   });
   assert.equal(shas.length, 0);
@@ -61,7 +84,7 @@ function publishing(env, { verdict = "pass", prs = [], mergeError } = {}) {
   const deps = { gh, gitRun, gate: async () => ({ verdict }) };
   const publish = (sha = "abc") => publishAndGate(config, { file: "a.js", sha }, deps);
   const merges = () => calls.filter((call) => call.startsWith("pr merge"));
-  return { publish, calls, merges };
+  return { publish, calls, merges, config, gh };
 }
 
 test("AUTO_MERGE is on unless it is set to false", () => {
@@ -71,13 +94,14 @@ test("AUTO_MERGE is on unless it is set to false", () => {
 
 test("with AUTO_MERGE=false a green PR stays open", async () => {
   const { publish, merges } = publishing({ AUTO_MERGE: "false" });
-  assert.deepEqual(await publish(), { verdict: "pass", pr: "u" });
+  assert.deepEqual(await publish(), { verdict: "pass", pr: "u", number: 7, sha: "abc" });
   assert.deepEqual(merges(), []);
 });
 
 test("AUTO_MERGE merges only the tested commit, only into the fork", async () => {
-  const { publish, merges } = publishing({ AUTO_MERGE: "true" });
-  assert.deepEqual(await publish(), { verdict: "pass", merged: true, pr: "u" });
+  const { publish, merges, config, gh } = publishing({ AUTO_MERGE: "true" });
+  assert.deepEqual(await publish(), { verdict: "pass", pr: "u", number: 7, sha: "abc" });
+  assert.deepEqual(await mergePullRequest(config, { number: 7, sha: "abc" }, { gh }), { merged: true });
   assert.deepEqual(merges(), ["pr merge 7 --repo me/Ghost --squash --match-head-commit abc"]);
   await assert.rejects(publish("older"), /moved after its tests/);
   assert.equal(merges().length, 1);
@@ -90,9 +114,8 @@ test("a failed gate is never merged", async () => {
 });
 
 test("a refused merge leaves the PR open without stopping the night", async () => {
-  const { publish } = publishing({ AUTO_MERGE: "true" }, { mergeError: "branch is protected" });
-  const result = await publish();
-  assert.equal(result.verdict, "pass");
+  const { config, gh } = publishing({ AUTO_MERGE: "true" }, { mergeError: "branch is protected" });
+  const result = await mergePullRequest(config, { number: 7, sha: "abc" }, { gh });
   assert.equal(result.merged, false);
   assert.match(result.reason, /branch is protected/);
 });
@@ -100,7 +123,7 @@ test("a refused merge leaves the PR open without stopping the night", async () =
 test("a commit merged before a restart is not published again", async () => {
   const merged = { number: 6, url: "m", state: "MERGED", headRefOid: "abc", isCrossRepository: false };
   const { publish, calls } = publishing({ AUTO_MERGE: "true" }, { prs: [merged] });
-  assert.deepEqual(await publish(), { verdict: "pass", pr: "m", merged: true });
+  assert.deepEqual(await publish(), { verdict: "pass", gate: "passed", pr: "m", merged: true });
   assert.ok(!calls.some((call) => call.startsWith("push") || call.startsWith("pr create")));
 });
 
@@ -118,7 +141,7 @@ test("a temporary SonarQube error is retried, a refused token is not", async () 
   const retries = [];
   const onRetry = (details) => retries.push(details.reason);
   const gate = await waitForGate(config, { number: 7, sha: "abc", onRetry }, { fetchImpl });
-  assert.deepEqual(gate, { verdict: "pass" });
+  assert.deepEqual(gate, { verdict: "pass", gate: "passed" });
   assert.equal(retries.length, 2);
 
   statuses.push(401);
@@ -149,7 +172,7 @@ test("a PR created just before a lost connection is not created twice", async ()
   const gitRun = async (_path, args) => ({ stdout: args[0] === "remote" ? "git@github.com:me/Ghost.git" : "abc" });
   const deps = { gh, gitRun, gate: async () => ({ verdict: "pass" }) };
 
-  assert.deepEqual(await publishAndGate(config, { file: "a.js", sha: "abc" }, deps), { verdict: "pass", pr: "u" });
+  assert.deepEqual(await publishAndGate(config, { file: "a.js", sha: "abc" }, deps), { verdict: "pass", pr: "u", number: 7, sha: "abc" });
   assert.equal(creates, 1);
 });
 
