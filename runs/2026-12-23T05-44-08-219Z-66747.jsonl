@@ -1252,3 +1252,38 @@
 {"time":"2026-12-23T07:41:12.698Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"superstep":3}
 {"time":"2026-12-23T07:41:12.699Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"superstep":4}
 {"time":"2026-12-23T07:41:12.699Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T07:41:16.220Z","step":"scribe.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"pushed":true}
+{"time":"2026-12-23T07:41:16.227Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T07:41:16.227Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"superstep":4}
+{"time":"2026-12-23T07:41:16.228Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T07:41:16.228Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T07:41:16.228Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T07:41:16.229Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T07:41:16.229Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T07:41:16.230Z","step":"workflow.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":1}
+{"time":"2026-12-23T07:41:16.231Z","step":"file.updated","file":"ghost/test/unit/server/services/stats/mrr.test.js","status":"in-progress","attempts":1,"reason":"Quality gate failed: new_coverage","pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/35","gate":"failed","gateFailures":1,"updatedAt":"2026-12-23T07:41:16.230Z"}
+{"time":"2026-12-23T07:41:16.232Z","step":"workflow.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2}
+{"time":"2026-12-23T07:41:16.232Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"superstep":0}
+{"time":"2026-12-23T07:41:16.232Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"node":"input","superstep":0}
+{"time":"2026-12-23T07:41:16.233Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"node":"input","superstep":0}
+{"time":"2026-12-23T07:41:16.233Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"superstep":0}
+{"time":"2026-12-23T07:41:16.234Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"superstep":1}
+{"time":"2026-12-23T07:41:16.234Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"node":"fixer","superstep":1}
+{"time":"2026-12-23T07:41:16.235Z","step":"fix.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2}
+{"time":"2026-12-23T07:41:34.726Z","step":"fix.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T07:41:34.729Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"node":"fixer","superstep":1}
+{"time":"2026-12-23T07:41:34.729Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"superstep":1}
+{"time":"2026-12-23T07:41:34.729Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"superstep":2}
+{"time":"2026-12-23T07:41:34.729Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T07:41:34.730Z","step":"review.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2}
+{"time":"2026-12-23T07:41:34.741Z","step":"review.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T07:41:34.746Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T07:41:34.747Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"superstep":2}
+{"time":"2026-12-23T07:41:34.747Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"superstep":3}
+{"time":"2026-12-23T07:41:34.747Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"node":"merger","superstep":3}
+{"time":"2026-12-23T07:41:34.749Z","step":"merge.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2}
+{"time":"2026-12-23T07:41:34.749Z","step":"merge.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T07:41:34.755Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"node":"merger","superstep":3}
+{"time":"2026-12-23T07:41:34.755Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"superstep":3}
+{"time":"2026-12-23T07:41:34.756Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"superstep":4}
+{"time":"2026-12-23T07:41:34.756Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":2,"node":"scribe","superstep":4}
