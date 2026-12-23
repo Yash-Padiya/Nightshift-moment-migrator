@@ -5071,3 +5071,41 @@
 {"time":"2026-12-23T09:44:59.597Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":3}
 {"time":"2026-12-23T09:44:59.597Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":4}
 {"time":"2026-12-23T09:44:59.598Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T09:45:03.151Z","step":"scribe.finished","file":"ghost/core/server/models/invite.js","attempt":1,"pushed":true}
+{"time":"2026-12-23T09:45:03.158Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T09:45:03.158Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":4}
+{"time":"2026-12-23T09:45:03.159Z","step":"workflow.superstep.started","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T09:45:03.159Z","step":"workflow.step.started","file":"ghost/core/server/models/invite.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T09:45:03.159Z","step":"workflow.step.finished","file":"ghost/core/server/models/invite.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T09:45:03.160Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T09:45:03.160Z","step":"workflow.checkpointed","file":"ghost/core/server/models/invite.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T09:45:03.161Z","step":"workflow.finished","file":"ghost/core/server/models/invite.js","attempt":1}
+{"time":"2026-12-23T09:45:03.162Z","step":"file.updated","file":"ghost/core/server/models/invite.js","status":"done","attempts":1,"updatedAt":"2026-12-23T09:45:03.161Z","errors":1,"pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/6","merged":true,"gate":"passed"}
+{"time":"2026-12-23T09:45:03.162Z","step":"night.finished","blocked":false,"report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/report-2026-12-23T05-44-08-219Z-66747.md"}
+{"time":"2026-12-23T09:45:03.162Z","step":"night.started","dryRun":false}
+{"time":"2026-12-23T09:45:03.276Z","step":"scout.finished","files":["ghost/core/server/adapters/scheduling/utils.ts","ghost/core/server/models/post.js","ghost/core/server/services/automations/automation-entry-stats.ts","ghost/core/server/services/comments/comments-service-emails.js","ghost/core/server/services/comments/comments-service.js"]}
+{"time":"2026-12-23T09:45:03.278Z","step":"workflow.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1}
+{"time":"2026-12-23T09:45:03.278Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":0}
+{"time":"2026-12-23T09:45:03.278Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T09:45:03.278Z","step":"workflow.step.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T09:45:03.278Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":0}
+{"time":"2026-12-23T09:45:03.278Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":1}
+{"time":"2026-12-23T09:45:03.279Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T09:45:03.279Z","step":"fix.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1}
+{"time":"2026-12-23T09:45:06.524Z","step":"fix.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"changed":true,"note":"commit from before the restart"}
+{"time":"2026-12-23T09:45:06.527Z","step":"workflow.step.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T09:45:06.527Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":1}
+{"time":"2026-12-23T09:45:06.527Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":2}
+{"time":"2026-12-23T09:45:06.527Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T09:45:06.529Z","step":"review.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1}
+{"time":"2026-12-23T09:45:12.185Z","step":"review.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"verdict":"error","reason":"Memory write blocked by the store's write gate: secret.jwt. Remove the secret, or construct the store with writeGate: false to store content as given."}
+{"time":"2026-12-23T09:45:12.188Z","step":"workflow.step.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T09:45:12.189Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":2}
+{"time":"2026-12-23T09:45:12.189Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":3}
+{"time":"2026-12-23T09:45:12.189Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T09:45:12.191Z","step":"merge.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1}
+{"time":"2026-12-23T09:45:12.192Z","step":"merge.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"verdict":"error","reason":"Memory write blocked by the store's write gate: secret.jwt. Remove the secret, or construct the store with writeGate: false to store content as given."}
+{"time":"2026-12-23T09:45:12.196Z","step":"workflow.step.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T09:45:12.197Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":3}
+{"time":"2026-12-23T09:45:12.197Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":4}
+{"time":"2026-12-23T09:45:12.197Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"scribe","superstep":4}
