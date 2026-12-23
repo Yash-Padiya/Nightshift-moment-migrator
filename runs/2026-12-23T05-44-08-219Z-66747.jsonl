@@ -2417,3 +2417,38 @@
 {"time":"2026-12-23T08:22:31.276Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"superstep":3}
 {"time":"2026-12-23T08:22:31.276Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"superstep":4}
 {"time":"2026-12-23T08:22:31.276Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:22:34.734Z","step":"scribe.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"pushed":true}
+{"time":"2026-12-23T08:22:34.741Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:22:34.742Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"superstep":4}
+{"time":"2026-12-23T08:22:34.742Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"superstep":5}
+{"time":"2026-12-23T08:22:34.742Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"node":"final","superstep":5}
+{"time":"2026-12-23T08:22:34.743Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"node":"final","superstep":5}
+{"time":"2026-12-23T08:22:34.743Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"superstep":5}
+{"time":"2026-12-23T08:22:34.744Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3,"superstep":5}
+{"time":"2026-12-23T08:22:34.744Z","step":"workflow.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":3}
+{"time":"2026-12-23T08:22:34.745Z","step":"file.updated","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","status":"in-progress","attempts":3,"reason":"Tirion made no change","updatedAt":"2026-12-23T08:22:34.744Z"}
+{"time":"2026-12-23T08:22:34.748Z","step":"workflow.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4}
+{"time":"2026-12-23T08:22:34.748Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"superstep":0}
+{"time":"2026-12-23T08:22:34.748Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"node":"input","superstep":0}
+{"time":"2026-12-23T08:22:34.748Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"node":"input","superstep":0}
+{"time":"2026-12-23T08:22:34.748Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"superstep":0}
+{"time":"2026-12-23T08:22:34.748Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"superstep":1}
+{"time":"2026-12-23T08:22:34.748Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:22:34.750Z","step":"fix.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4}
+{"time":"2026-12-23T08:23:08.001Z","step":"fix.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T08:23:08.141Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:23:08.142Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"superstep":1}
+{"time":"2026-12-23T08:23:08.142Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"superstep":2}
+{"time":"2026-12-23T08:23:08.142Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:23:08.143Z","step":"review.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4}
+{"time":"2026-12-23T08:23:08.153Z","step":"review.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:23:08.155Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:23:08.156Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"superstep":2}
+{"time":"2026-12-23T08:23:08.156Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"superstep":3}
+{"time":"2026-12-23T08:23:08.156Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:23:08.157Z","step":"merge.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4}
+{"time":"2026-12-23T08:23:08.157Z","step":"merge.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:23:08.159Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:23:08.159Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"superstep":3}
+{"time":"2026-12-23T08:23:08.159Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"superstep":4}
+{"time":"2026-12-23T08:23:08.159Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/new-subscribers-cadence.tsx","attempt":4,"node":"scribe","superstep":4}
