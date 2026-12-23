@@ -710,3 +710,38 @@
 {"time":"2026-12-23T06:40:26.535Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"superstep":3}
 {"time":"2026-12-23T06:40:26.535Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"superstep":4}
 {"time":"2026-12-23T06:40:26.535Z","step":"workflow.step.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T06:40:29.938Z","step":"scribe.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"pushed":true}
+{"time":"2026-12-23T06:40:29.944Z","step":"workflow.step.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T06:40:29.945Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"superstep":4}
+{"time":"2026-12-23T06:40:29.946Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"superstep":5}
+{"time":"2026-12-23T06:40:29.946Z","step":"workflow.step.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T06:40:29.946Z","step":"workflow.step.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T06:40:29.946Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"superstep":5}
+{"time":"2026-12-23T06:40:29.947Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2,"superstep":5}
+{"time":"2026-12-23T06:40:29.947Z","step":"workflow.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":2}
+{"time":"2026-12-23T06:40:29.948Z","step":"file.updated","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","status":"in-progress","attempts":2,"reason":"Tirion made no change","updatedAt":"2026-12-23T06:40:29.948Z"}
+{"time":"2026-12-23T06:40:29.950Z","step":"workflow.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3}
+{"time":"2026-12-23T06:40:29.950Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"superstep":0}
+{"time":"2026-12-23T06:40:29.950Z","step":"workflow.step.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T06:40:29.950Z","step":"workflow.step.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T06:40:29.951Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"superstep":0}
+{"time":"2026-12-23T06:40:29.951Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"superstep":1}
+{"time":"2026-12-23T06:40:29.951Z","step":"workflow.step.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T06:40:29.953Z","step":"fix.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3}
+{"time":"2026-12-23T06:41:08.359Z","step":"fix.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T06:41:08.366Z","step":"workflow.step.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T06:41:08.366Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"superstep":1}
+{"time":"2026-12-23T06:41:08.367Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"superstep":2}
+{"time":"2026-12-23T06:41:08.367Z","step":"workflow.step.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T06:41:08.369Z","step":"review.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3}
+{"time":"2026-12-23T06:41:08.385Z","step":"review.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T06:41:08.391Z","step":"workflow.step.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T06:41:08.391Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"superstep":2}
+{"time":"2026-12-23T06:41:08.392Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"superstep":3}
+{"time":"2026-12-23T06:41:08.392Z","step":"workflow.step.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T06:41:08.394Z","step":"merge.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3}
+{"time":"2026-12-23T06:41:08.395Z","step":"merge.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T06:41:08.399Z","step":"workflow.step.finished","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T06:41:08.400Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"superstep":3}
+{"time":"2026-12-23T06:41:08.401Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"superstep":4}
+{"time":"2026-12-23T06:41:08.401Z","step":"workflow.step.started","file":"ghost/test/unit/server/models/base/data-manipulation.test.js","attempt":3,"node":"scribe","superstep":4}
