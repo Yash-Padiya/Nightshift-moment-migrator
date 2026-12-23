@@ -1,5 +1,6 @@
 // One shift: batch after batch until the time is up or no file is left, then the morning report.
 // The shift is kept on disk, so a restarted process carries on with the same one.
+// Its length counts working time only: a restart moves the deadline on by the time the process was down.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -12,11 +13,14 @@ const HEARTBEAT_MS = 60_000;
 
 export const shiftPath = (config) => join(config.stateDir, config.dryRun ? "shift.dry-run.json" : "shift.json");
 
-function openShift(config, log, now) {
+export function openShift(config, log, now) {
   const saved = readJson(shiftPath(config));
   if (saved && !saved.finished) {
-    saved.interruptions.push({ stoppedAt: saved.lastSeenAt, resumedAt: now.toISOString() });
-    log("shift.resumed", { shift: saved.id, stoppedAt: saved.lastSeenAt });
+    const stoppedAt = saved.lastSeenAt ?? saved.startedAt;
+    const downMs = Math.max(0, now.getTime() - Date.parse(stoppedAt));
+    saved.interruptions.push({ stoppedAt, resumedAt: now.toISOString() });
+    saved.deadline = new Date(Date.parse(saved.deadline) + downMs).toISOString();
+    log("shift.resumed", { shift: saved.id, stoppedAt, deadline: saved.deadline });
     return saved;
   }
   // A new dry run starts from nothing, so it lists the files again.

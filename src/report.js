@@ -81,6 +81,12 @@ function fileLines(entries) {
   return ["**Files this shift**", ...lines, ""];
 }
 
+// Time since the shift started, less the time the process was stopped.
+export function workedMs(shift, now) {
+  const down = shift.interruptions.reduce((sum, gap) => sum + (Date.parse(gap.resumedAt) - Date.parse(gap.stoppedAt)), 0);
+  return Math.max(0, now.getTime() - Date.parse(shift.startedAt) - down);
+}
+
 // What happened during this shift only: files updated since it started.
 async function shiftFacts(config, shift, now) {
   const progress = readJson(join(config.stateDir, config.dryRun ? "progress.dry-run.json" : "progress.json"));
@@ -92,7 +98,7 @@ async function shiftFacts(config, shift, now) {
     migrated: entries.filter(([, entry]) => entry.status === "done").length,
     deferred: entries.filter(([, entry]) => entry.status === "deferred").length,
     open: (await scout(config)).filter((file) => progress?.files[file]?.status !== "done").length,
-    hours: ((now.getTime() - Date.parse(shift.startedAt)) / 3_600_000).toFixed(1),
+    hours: (workedMs(shift, now) / 3_600_000).toFixed(1),
     usage: usageSince(config, shift.startedAt),
   };
 }
@@ -132,6 +138,13 @@ export async function morningReport(config, shift, now) {
   }
   if (shift.lastBlocked) lines.push(`🚧 Waited on: ${shift.lastBlocked.split("\n")[0].slice(0, 120)}`);
   if (shift.idleSince) lines.push(`💤 Nothing left to migrate from ${clock(shift.idleSince)}; kept watching until the shift ended`);
+  const fixerRuns = usage.filter((run) => run.role === "fixer").length;
+  const reviewRuns = usage.filter((run) => run.role === "review").length;
+  const gated = entries.filter(([, entry]) => entry.gate).length;
+  lines.push("", "**Agents**");
+  lines.push(`🔧 Fixer: ${count(fixerRuns, "run")}`);
+  lines.push(`🔍 Reviewer: ${count(reviewRuns, "run")}, ${count(gated, "PR")} gated, ${passed} passed, ${failures} failed`);
+  lines.push(`🔀 Merger: ${count(merged.length, "PR")} merged`);
   lines.push(`🤖 ${count(usage.length, "Tirion run")} · ${compact(tokens)} tokens · $${usd.toFixed(2)} · ${hours} h`);
   lines.push(`📉 ${count(open, "file")} still on moment`);
   if (waiting.length === 0) {

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -9,9 +9,40 @@ import { mergePullRequest, publishAndGate, remoteMatches, waitForGate } from "..
 import { isTemporary } from "../src/retry.js";
 import { latestDue, tick } from "../src/schedule.js";
 import { missingTools } from "../src/process.js";
+import { workedMs } from "../src/report.js";
+import { openShift, shiftPath } from "../src/shift.js";
 import { parseResult, recordUsage, usageLines, usageSince } from "../src/usage.js";
 
 const tempDir = () => mkdtempSync(join(tmpdir(), "nightshift-unit-"));
+
+test("a restarted shift gets back the time it was stopped", () => {
+  const config = { stateDir: tempDir(), dryRun: false, shiftMs: 600_000 };
+  const saved = {
+    id: "s",
+    startedAt: "2026-12-22T12:47:00.000Z",
+    deadline: "2026-12-22T12:57:00.000Z",
+    lastSeenAt: "2026-12-22T12:49:00.000Z",
+    interruptions: [],
+    finished: false,
+  };
+  writeFileSync(shiftPath(config), JSON.stringify(saved));
+  const events = [];
+  const now = new Date("2026-12-22T16:18:00.000Z");
+  const shift = openShift(config, (step, data) => events.push({ step, ...data }), now);
+  // 2 minutes were worked before the stop, so 8 minutes are left after the restart.
+  assert.equal(shift.deadline, "2026-12-22T16:26:00.000Z");
+  assert.equal(events[0].step, "shift.resumed");
+  assert.equal(workedMs(shift, new Date("2026-12-22T16:26:00.000Z")), 600_000);
+});
+
+test("a finished shift is not resumed, a new one gets the full length", () => {
+  const config = { stateDir: tempDir(), dryRun: false, shiftMs: 600_000 };
+  writeFileSync(shiftPath(config), JSON.stringify({ id: "old", deadline: "2026-12-22T12:57:00.000Z", interruptions: [], finished: true }));
+  const now = new Date("2026-12-22T16:18:00.000Z");
+  const shift = openShift(config, () => {}, now);
+  assert.equal(shift.deadline, "2026-12-22T16:28:00.000Z");
+  assert.deepEqual(shift.interruptions, []);
+});
 
 test("tokens of each Tirion run are added up for the report", () => {
   const config = { stateDir: tempDir() };
