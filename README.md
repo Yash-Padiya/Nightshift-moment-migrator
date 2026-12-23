@@ -81,11 +81,11 @@ plain `Date` and Ghost's own `#support/time` helpers.
 
 ### How Tirion, Omega and SonarQube work together
 
-- **[Omega](https://github.com/future-agi/omega)** runs the agents and saves a checkpoint after every step.
-  We use `omega-core` for the workflow, `omega-sdk` for the agents and tools, and `omega-memory` for lessons
+- **[Omega](https://github.com/future-agi/omega)** is what our agents are made with. All five are Omega agents,
+  and Omega runs them and saves a checkpoint after every step. We use `omega-core` for the workflow, `omega-sdk` for the agents and tools, and `omega-memory` for lessons
   from failed attempts.
 - **Tirion** makes every change to Ghost's code. The Omega agents follow fixed rules and never edit code
-  themselves, so Tirion is the only part that uses a language model.
+  themselves.
 - **[SonarQube Cloud](https://sonarcloud.io)** decides what can merge. Nothing is merged until its quality
   gate passes.
 
@@ -265,6 +265,7 @@ Every step is written to `runs/<time>-<pid>.jsonl` with a timestamp.
 
 ## AI tools used
 
+- **Omega** (Future AGI): the framework the five agents are made with and run on.
 - **Tirion**: the main coding tool. It built the agents using Claude Sonnet 5.5, and makes every change to
   Ghost's code. The 6-hour run used Claude Haiku 5.5.
 - **Claude Code** (Claude Opus 5.5): reviewed this repository and the fork before the run, and fixed the
