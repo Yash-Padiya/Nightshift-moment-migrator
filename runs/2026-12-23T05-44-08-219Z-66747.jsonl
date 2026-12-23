@@ -63,3 +63,38 @@
 {"time":"2026-12-23T05:50:37.068Z","step":"workflow.checkpointed","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"superstep":3}
 {"time":"2026-12-23T05:50:37.068Z","step":"workflow.superstep.started","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"superstep":4}
 {"time":"2026-12-23T05:50:37.068Z","step":"workflow.step.started","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T05:50:40.738Z","step":"scribe.finished","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"pushed":true}
+{"time":"2026-12-23T05:50:40.746Z","step":"workflow.step.finished","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T05:50:40.746Z","step":"workflow.checkpointed","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"superstep":4}
+{"time":"2026-12-23T05:50:40.746Z","step":"workflow.superstep.started","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"superstep":5}
+{"time":"2026-12-23T05:50:40.746Z","step":"workflow.step.started","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T05:50:40.747Z","step":"workflow.step.finished","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T05:50:40.747Z","step":"workflow.checkpointed","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"superstep":5}
+{"time":"2026-12-23T05:50:40.747Z","step":"workflow.checkpointed","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1,"superstep":5}
+{"time":"2026-12-23T05:50:40.748Z","step":"workflow.finished","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","attempt":1}
+{"time":"2026-12-23T05:50:40.748Z","step":"file.updated","file":"ghost/core/server/web/shared/middleware/api/spam-prevention.ts","status":"done","attempts":1,"pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/23","merged":true,"gate":"passed","updatedAt":"2026-12-23T05:50:40.748Z"}
+{"time":"2026-12-23T05:50:40.751Z","step":"workflow.started","file":"ghost/core/frontend/helpers/date.js","attempt":1}
+{"time":"2026-12-23T05:50:40.751Z","step":"workflow.superstep.started","file":"ghost/core/frontend/helpers/date.js","attempt":1,"superstep":0}
+{"time":"2026-12-23T05:50:40.751Z","step":"workflow.step.started","file":"ghost/core/frontend/helpers/date.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T05:50:40.751Z","step":"workflow.step.finished","file":"ghost/core/frontend/helpers/date.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T05:50:40.752Z","step":"workflow.checkpointed","file":"ghost/core/frontend/helpers/date.js","attempt":1,"superstep":0}
+{"time":"2026-12-23T05:50:40.752Z","step":"workflow.superstep.started","file":"ghost/core/frontend/helpers/date.js","attempt":1,"superstep":1}
+{"time":"2026-12-23T05:50:40.752Z","step":"workflow.step.started","file":"ghost/core/frontend/helpers/date.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T05:50:40.756Z","step":"fix.started","file":"ghost/core/frontend/helpers/date.js","attempt":1}
+{"time":"2026-12-23T05:52:19.525Z","step":"fix.finished","file":"ghost/core/frontend/helpers/date.js","attempt":1,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T05:52:19.529Z","step":"workflow.step.finished","file":"ghost/core/frontend/helpers/date.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T05:52:19.529Z","step":"workflow.checkpointed","file":"ghost/core/frontend/helpers/date.js","attempt":1,"superstep":1}
+{"time":"2026-12-23T05:52:19.530Z","step":"workflow.superstep.started","file":"ghost/core/frontend/helpers/date.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T05:52:19.530Z","step":"workflow.step.started","file":"ghost/core/frontend/helpers/date.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T05:52:19.531Z","step":"review.started","file":"ghost/core/frontend/helpers/date.js","attempt":1}
+{"time":"2026-12-23T05:52:19.553Z","step":"review.finished","file":"ghost/core/frontend/helpers/date.js","attempt":1,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T05:52:19.556Z","step":"workflow.step.finished","file":"ghost/core/frontend/helpers/date.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T05:52:19.557Z","step":"workflow.checkpointed","file":"ghost/core/frontend/helpers/date.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T05:52:19.557Z","step":"workflow.superstep.started","file":"ghost/core/frontend/helpers/date.js","attempt":1,"superstep":3}
+{"time":"2026-12-23T05:52:19.557Z","step":"workflow.step.started","file":"ghost/core/frontend/helpers/date.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T05:52:19.558Z","step":"merge.started","file":"ghost/core/frontend/helpers/date.js","attempt":1}
+{"time":"2026-12-23T05:52:19.558Z","step":"merge.finished","file":"ghost/core/frontend/helpers/date.js","attempt":1,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T05:52:19.561Z","step":"workflow.step.finished","file":"ghost/core/frontend/helpers/date.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T05:52:19.561Z","step":"workflow.checkpointed","file":"ghost/core/frontend/helpers/date.js","attempt":1,"superstep":3}
+{"time":"2026-12-23T05:52:19.561Z","step":"workflow.superstep.started","file":"ghost/core/frontend/helpers/date.js","attempt":1,"superstep":4}
+{"time":"2026-12-23T05:52:19.561Z","step":"workflow.step.started","file":"ghost/core/frontend/helpers/date.js","attempt":1,"node":"scribe","superstep":4}
