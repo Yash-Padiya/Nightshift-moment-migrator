@@ -41,6 +41,8 @@ export function loadConfig(env, root) {
     // Ghost's own lints, run on the one file. Empty skips one.
     boundariesCommand: command("GHOST_BOUNDARIES_COMMAND", "pnpm lint:boundaries"),
     oxlintCommand: command("GHOST_OXLINT_COMMAND", "pnpm lint:oxlint"),
+    // Ghost's formatter, run on the changed files before the checks. Empty skips it.
+    formatCommand: command("GHOST_FORMAT_COMMAND", "pnpm exec oxfmt"),
     tirionBin: text("TIRION_BIN", "tirion"),
     codeReview: flag("CODE_REVIEW", "true"),
     ghToken: text("GH_TOKEN"),

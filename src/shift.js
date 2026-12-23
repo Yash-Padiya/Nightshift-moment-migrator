@@ -37,7 +37,16 @@ async function work(config, shift, options) {
   const deadline = Date.parse(shift.deadline);
   while (Date.now() < deadline) {
     const result = await runNight(config, { ...options, deadline });
-    if (result.files.length === 0) return "no files left to migrate";
+    if (result.files.length === 0) {
+      // The shift keeps its hours: it looks again after a wait, in case a file comes back on the
+      // base branch, until its time is up.
+      const waitMs = Math.max(0, Math.min(config.blockedWaitMs, deadline - Date.now()));
+      shift.idleSince ??= new Date().toISOString();
+      options.log("shift.idle", { waitMs, reason: "no file left to migrate" });
+      await sleep(waitMs);
+      continue;
+    }
+    shift.idleSince = undefined;
     if (result.blocked) {
       // Wait out an outage or a broken setup; the shift does not give up before its time.
       const waitMs = Math.max(0, Math.min(config.blockedWaitMs, deadline - Date.now()));

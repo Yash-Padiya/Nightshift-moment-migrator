@@ -72,6 +72,7 @@ export function createFixture(overrides = {}, others = []) {
     GHOST_TYPECHECK_COMMAND: "",
     GHOST_BOUNDARIES_COMMAND: "",
     GHOST_OXLINT_COMMAND: "",
+    GHOST_FORMAT_COMMAND: "",
     MIGRATION_SCOPE: "ghost/core/server",
     AUTO_MERGE: "false",
     PUSH_LOGS: "false",

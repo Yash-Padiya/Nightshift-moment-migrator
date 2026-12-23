@@ -109,6 +109,8 @@ function fixPrompt(file, lessons) {
     `File: ${file}`,
     "Edit only that file. Keep its behaviour identical, including time zones, DST, format tokens and",
     "what callers receive. Remove every moment import from it. Do not commit or push.",
+    "Ghost sets the default time zone of moment and luxon to UTC (ghost/core/server/overrides.js), so",
+    "moment() and moment().format() mean UTC here. Never use the system or local time zone instead.",
     `If ${KNOWN_VIOLATIONS} lists a moment or moment-timezone import from this file, remove that`,
     "entry too, and change nothing else in it.",
     "Keep its types correct. In a test file, keep every test and assertion as strict as before.",
@@ -243,6 +245,22 @@ async function buildAssets(config, dir) {
   if (build.code !== 0) throw new Error(`Asset build failed: ${build.stderr.slice(-2000)}`);
 }
 
+// Ghost's CI rejects unformatted code, and Tirion has no shell to run the formatter. A separate
+// commit, not an amend, so a branch that was already pushed still takes a plain push.
+async function formatChange(config, path, file) {
+  if (config.formatCommand.length === 0) return;
+  const files = [file, KNOWN_VIOLATIONS].filter((name) => existsSync(join(path, name)));
+  const changed = (await git(path, ["diff", "--name-only", `${await baseRef(config)}...HEAD`, "--", ...files])).stdout.split("\n").filter(Boolean);
+  if (changed.length === 0) return;
+  const formatted = await runInGhost(config, [...config.formatCommand, ...changed], path);
+  // A formatter that cannot run leaves the change as it is; Ghost's CI will say so on the PR.
+  if (formatted.code !== 0) return;
+  const status = await git(path, ["status", "--porcelain", "--", ...changed]);
+  if (status.stdout.trim() === "") return;
+  await git(path, ["add", "--", ...changed]);
+  await git(path, ["commit", "--quiet", "-m", `Formatted ${file}`]);
+}
+
 // Local checks for one attempt. `fail` goes back to the Fixer; `skip` needs a person.
 export async function testFile(config, { file, attempt }) {
   const path = await prepareWorktree(config, file);
@@ -261,6 +279,7 @@ export async function testFile(config, { file, attempt }) {
       throw new Error(`Dependency install failed: ${install.stderr.slice(-2000)}`);
     }
   }
+  await formatChange(config, path, file);
   const packageName = packageFor(config, file);
   const packageDir = join(path, packageName);
   await buildAssets(config, packageDir);

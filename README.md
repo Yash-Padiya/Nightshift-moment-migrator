@@ -10,8 +10,8 @@ is saved to disk so a killed process resumes from its last saved step.
 
 ## The shift and the morning report
 
-`npm run shift` runs one shift of `SHIFT_HOURS` (default 6). It works batch after batch until no file is
-left or the time is up, then the Reporter sends the morning report to Discord (`DISCORD_WEBHOOK_URL`)
+`npm run shift` runs one shift of `SHIFT_HOURS` (default 6). It works batch after batch until the time
+is up; if no file is left, it keeps checking every `BLOCKED_WAIT_SECONDS` rather than ending early, then the Reporter sends the morning report to Discord (`DISCORD_WEBHOOK_URL`)
 and writes `runs/shift-<time>.md`. The shift is saved in `.state/shift.json`, so a restarted process
 carries on with the same shift. A blocked night (for example, an outage) waits `BLOCKED_WAIT_SECONDS`
 and tries again until the shift's time is up.
@@ -73,7 +73,8 @@ end of shift:  input ──► Reporter (send_report) ──► Scribe (publish_
 - **Fixer** (agent) runs Tirion headless on one file in a git worktree under `.state/`, so your
   checkout is never touched. It rejects a change to any other file and commits the result on
   `nightshift/luxon/<file>`.
-- **Reviewer** (agent) confirms the `moment` import is gone, then runs the file's unit tests, the
+- **Reviewer** (agent) confirms the `moment` import is gone, formats the change with Ghost's `oxfmt`
+  (Tirion has no shell, so the formatter's changes get a commit of their own), then runs the file's unit tests, the
   type check and Ghost's own lints (`pnpm lint:boundaries <file>`, `pnpm lint:oxlint <file>`). A second, read-only Tirion
   reviews the diff. If all pass, it pushes the branch, opens a PR on the fork and waits for the
   SonarQube quality gate on that exact commit. A failure, including the rule, line and message of each
@@ -128,7 +129,9 @@ Required by the hackathon rules — every AI tool used on this project:
 - **pnpm 12.29.0**, the version Ghost pins: `npm install -g pnpm@12.29.0`
 - **Tirion**, signed in to a model provider and able to run `tirion --prompt`
 - **GitHub CLI (`gh`)**, and `git push` access to your Ghost fork
-- **SonarQube Cloud** analysing pull requests on the fork
+- **SonarQube Cloud** analysing pull requests on the fork from CI: the fork's
+  `.github/workflows/sonarcloud-pr.yml` scans every PR (automatic analysis is off for that project), and
+  the Reviewer waits for that scan's quality gate on the exact commit it tested
 
 ## Setup
 
@@ -158,6 +161,7 @@ The agents branch from the fork's `origin/main` (fetched before each file), so y
 | `GHOST_TYPECHECK_COMMAND` | `pnpm nx run {package}:test:types` | Type check at the repo root; `{package}` is the package name. Empty skips it. |
 | `GHOST_BOUNDARIES_COMMAND` | `pnpm lint:boundaries` | Ghost's boundary lint, run at the repo root with the file appended. A lint that fails without the change too is ignored. Empty skips it. |
 | `GHOST_OXLINT_COMMAND` | `pnpm lint:oxlint` | Ghost's oxlint, run the same way. |
+| `GHOST_FORMAT_COMMAND` | `pnpm exec oxfmt` | Ghost's formatter, run on the changed files before the checks; its changes get a commit of their own. Empty skips it. |
 | `CODE_REVIEW` | `true` | A second, read-only Tirion reviews each diff before its PR. |
 | `MIGRATION_SCOPE` | `ghost/core/server ghost/core/frontend ghost/test/unit clients/admin/src` | Subtrees to migrate, in order. |
 | `GHOST_TOOL_DIR` | `~/.local/opt/node24/bin` | Folder with the `node` and `pnpm` Ghost needs; put first on `PATH` when it exists. A live run does not start while a tool is missing. |

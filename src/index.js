@@ -32,7 +32,7 @@ if (existsSync(config.toolDir)) process.env.PATH = `${config.toolDir}${delimiter
 // A live run stops here, before the Fixer spends tokens on a change that could not be tested.
 function toolsReady() {
   if (config.dryRun) return true;
-  const commands = [config.installCommand, config.buildCommand, config.testCommand, config.typecheckCommand, config.boundariesCommand, config.oxlintCommand];
+  const commands = [config.installCommand, config.buildCommand, config.testCommand, config.typecheckCommand, config.boundariesCommand, config.oxlintCommand, config.formatCommand];
   const missing = missingTools(["git", "gh", config.tirionBin, ...commands.map(([name]) => name)]);
   if (missing.length === 0) return true;
   console.error(`Not started. Not found: ${missing.join(", ")}. Install them, or set GHOST_TOOL_DIR to the folder that holds node and pnpm.`);

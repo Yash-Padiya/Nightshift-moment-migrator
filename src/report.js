@@ -131,6 +131,7 @@ export async function morningReport(config, shift, now) {
     lines.push(`🔌 Stopped at ${clock(stoppedAt)}, back at ${clock(resumedAt)} from the saved step`);
   }
   if (shift.lastBlocked) lines.push(`🚧 Waited on: ${shift.lastBlocked.split("\n")[0].slice(0, 120)}`);
+  if (shift.idleSince) lines.push(`💤 Nothing left to migrate from ${clock(shift.idleSince)}; kept watching until the shift ended`);
   lines.push(`🤖 ${count(usage.length, "Tirion run")} · ${compact(tokens)} tokens · $${usd.toFixed(2)} · ${hours} h`);
   lines.push(`📉 ${count(open, "file")} still on moment`);
   if (waiting.length === 0) {
@@ -161,6 +162,7 @@ export async function shiftDetails(config, shift, now) {
     lines.push(`• ${clock(stoppedAt)}: the process stopped. ${clock(resumedAt)}: picked up again from the saved step`);
   }
   if (shift.lastBlocked) lines.push(`• Waited on a blocker: ${shift.lastBlocked.split("\n")[0].slice(0, 200)}`);
+  if (shift.idleSince) lines.push(`• Nothing left to migrate from ${clock(shift.idleSince)}; the shift kept checking until its time was up`);
   lines.push(`• Worked ${hours} h; stopped because ${shift.ended}`, "", sonarLine(entries), ...agentLines(entries, config, usage), "", ...fileLines(entries), ...usageLines(usage), "", ...needsYou(entries));
   return lines.join("\n");
 }

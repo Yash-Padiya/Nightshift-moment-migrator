@@ -233,3 +233,31 @@ test("a boundary lint that fails without the change too is ignored", async () =>
 
   assert.equal(result.progress.files[TARGET].status, "done");
 });
+
+test("the formatter's changes go in a commit of their own, and the file is still checked", async () => {
+  const fixture = createFixture();
+  const format = join(fixture.root, "bin/format.js");
+  writeFileSync(format, 'const fs = require("node:fs");\nfor (const file of process.argv.slice(2)) fs.appendFileSync(file, "// formatted\\n");\n');
+  const env = { ...fixture.env, GHOST_FORMAT_COMMAND: `${process.execPath} ${format}` };
+  const config = loadConfig(env, fixture.root);
+  let published;
+  const result = await runNight(config, { publish: async (_, job) => ((published = job.sha), pass()) });
+
+  assert.equal(result.progress.files[TARGET].status, "done");
+  const git = (...args) => execFileSync(findExecutable("git"), args, { cwd: join(config.stateDir, "ghost-worktree") }).toString();
+  assert.match(git("log", "-1", "--format=%s"), /^Formatted /);
+  assert.equal(git("rev-parse", "HEAD").trim(), published, "the formatted commit is the one published");
+  assert.match(git("show", `HEAD:${TARGET}`), /formatted/);
+});
+
+test("a shift with nothing left to migrate keeps its hours instead of ending early", async () => {
+  const { config } = createFixture({ MIGRATION_SCOPE: "ghost/nothing-here", SHIFT_HOURS: "0.0006", BLOCKED_WAIT_SECONDS: "1" });
+  const { runShift } = await import("../src/shift.js");
+  const started = Date.now();
+  const result = await runShift(config);
+
+  assert.ok(Date.now() - started >= 2000, "the shift lasted its full time");
+  assert.equal(result.shift.ended, "the shift's time was up");
+  assert.ok(logSteps(result.log).some((entry) => entry.step === "shift.idle"));
+  assert.match(result.message, /Nothing left to migrate from/);
+});
