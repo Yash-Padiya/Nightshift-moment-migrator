@@ -5,7 +5,7 @@
 AI agents that move [Ghost](https://github.com/TryGhost/Ghost)'s code off the old `moment` date library
 while you sleep, one file and one pull request at a time.
 
-**[Watch the demo video (1:45)](https://drive.google.com/file/d/1uZpyANnnhcE-gPfpV-U6mbUJ6Y_nnk53/view?usp=sharing)**
+**[Watch the demo video (1:45)](https://youtu.be/E_H3wG1hTJA)**
 
 Built for the [Night Shift hackathon](https://www.wemakedevs.org/hackathons/nightshift) by WeMakeDevs,
 Sonar and Future AGI, December 17 to 23, 2026.
@@ -16,7 +16,7 @@ Sonar and Future AGI, December 17 to 23, 2026.
 
 | What | Where |
 | ---- | ----- |
-| Demo video | [Google Drive](https://drive.google.com/file/d/1uZpyANnnhcE-gPfpV-U6mbUJ6Y_nnk53/view?usp=sharing) |
+| Demo video | [YouTube](https://youtu.be/E_H3wG1hTJA) |
 | SonarQube Cloud, this repository | [Nightshift-moment-migrator](https://sonarcloud.io/project/overview?id=Yash-Padiya_Nightshift-moment-migrator) |
 | SonarQube Cloud, the code being migrated | [TryGhost-Ghost fork](https://sonarcloud.io/project/overview?id=Yash-Padiya_TryGhost-Ghost) |
 | Log of the 6-hour unattended run | [runs/2026-12-23T05-44-08-219Z-66747.jsonl](runs/2026-12-23T05-44-08-219Z-66747.jsonl) |
