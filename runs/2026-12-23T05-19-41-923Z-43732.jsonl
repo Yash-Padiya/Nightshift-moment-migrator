@@ -97,3 +97,38 @@
 {"time":"2026-12-23T05:22:25.663Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"superstep":3}
 {"time":"2026-12-23T05:22:25.663Z","step":"workflow.superstep.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"superstep":4}
 {"time":"2026-12-23T05:22:25.663Z","step":"workflow.step.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"node":"scribe","superstep":4}
+{"time":"2026-12-23T05:22:28.963Z","step":"scribe.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"pushed":true}
+{"time":"2026-12-23T05:22:28.972Z","step":"workflow.step.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"node":"scribe","superstep":4}
+{"time":"2026-12-23T05:22:28.972Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"superstep":4}
+{"time":"2026-12-23T05:22:28.973Z","step":"workflow.superstep.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"superstep":5}
+{"time":"2026-12-23T05:22:28.973Z","step":"workflow.step.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"node":"final","superstep":5}
+{"time":"2026-12-23T05:22:28.973Z","step":"workflow.step.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"node":"final","superstep":5}
+{"time":"2026-12-23T05:22:28.974Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"superstep":5}
+{"time":"2026-12-23T05:22:28.974Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3,"superstep":5}
+{"time":"2026-12-23T05:22:28.975Z","step":"workflow.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":3}
+{"time":"2026-12-23T05:22:28.975Z","step":"file.updated","file":"ghost/core/server/services/stats/referrers-stats-service.js","status":"in-progress","attempts":3,"reason":"Tirion made no change","updatedAt":"2026-12-23T05:22:28.975Z"}
+{"time":"2026-12-23T05:22:28.977Z","step":"workflow.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4}
+{"time":"2026-12-23T05:22:28.977Z","step":"workflow.superstep.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"superstep":0}
+{"time":"2026-12-23T05:22:28.977Z","step":"workflow.step.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"node":"input","superstep":0}
+{"time":"2026-12-23T05:22:28.977Z","step":"workflow.step.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"node":"input","superstep":0}
+{"time":"2026-12-23T05:22:28.977Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"superstep":0}
+{"time":"2026-12-23T05:22:28.978Z","step":"workflow.superstep.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"superstep":1}
+{"time":"2026-12-23T05:22:28.978Z","step":"workflow.step.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"node":"fixer","superstep":1}
+{"time":"2026-12-23T05:22:28.979Z","step":"fix.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4}
+{"time":"2026-12-23T05:23:00.531Z","step":"fix.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T05:23:00.535Z","step":"workflow.step.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"node":"fixer","superstep":1}
+{"time":"2026-12-23T05:23:00.535Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"superstep":1}
+{"time":"2026-12-23T05:23:00.535Z","step":"workflow.superstep.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"superstep":2}
+{"time":"2026-12-23T05:23:00.535Z","step":"workflow.step.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T05:23:00.536Z","step":"review.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4}
+{"time":"2026-12-23T05:23:00.543Z","step":"review.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T05:23:00.545Z","step":"workflow.step.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T05:23:00.546Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"superstep":2}
+{"time":"2026-12-23T05:23:00.546Z","step":"workflow.superstep.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"superstep":3}
+{"time":"2026-12-23T05:23:00.546Z","step":"workflow.step.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"node":"merger","superstep":3}
+{"time":"2026-12-23T05:23:00.547Z","step":"merge.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4}
+{"time":"2026-12-23T05:23:00.547Z","step":"merge.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T05:23:00.550Z","step":"workflow.step.finished","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"node":"merger","superstep":3}
+{"time":"2026-12-23T05:23:00.550Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"superstep":3}
+{"time":"2026-12-23T05:23:00.550Z","step":"workflow.superstep.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"superstep":4}
+{"time":"2026-12-23T05:23:00.550Z","step":"workflow.step.started","file":"ghost/core/server/services/stats/referrers-stats-service.js","attempt":4,"node":"scribe","superstep":4}
