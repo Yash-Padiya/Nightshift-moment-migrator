@@ -5650,3 +5650,38 @@
 {"time":"2026-12-23T11:00:00.012Z","step":"workflow.checkpointed","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"superstep":3}
 {"time":"2026-12-23T11:00:00.012Z","step":"workflow.superstep.started","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"superstep":4}
 {"time":"2026-12-23T11:00:00.012Z","step":"workflow.step.started","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T11:00:04.822Z","step":"scribe.finished","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"pushed":true}
+{"time":"2026-12-23T11:00:04.829Z","step":"workflow.step.finished","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T11:00:04.830Z","step":"workflow.checkpointed","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"superstep":4}
+{"time":"2026-12-23T11:00:04.830Z","step":"workflow.superstep.started","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"superstep":5}
+{"time":"2026-12-23T11:00:04.830Z","step":"workflow.step.started","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T11:00:04.831Z","step":"workflow.step.finished","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T11:00:04.831Z","step":"workflow.checkpointed","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"superstep":5}
+{"time":"2026-12-23T11:00:04.832Z","step":"workflow.checkpointed","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4,"superstep":5}
+{"time":"2026-12-23T11:00:04.832Z","step":"workflow.finished","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","attempt":4}
+{"time":"2026-12-23T11:00:04.833Z","step":"file.updated","file":"ghost/core/server/services/members/members-api/services/member-bread-service.js","status":"needs-human","attempts":4,"reason":"Tirion made no change","updatedAt":"2026-12-23T11:00:04.832Z","errors":0}
+{"time":"2026-12-23T11:00:04.835Z","step":"workflow.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1}
+{"time":"2026-12-23T11:00:04.835Z","step":"workflow.superstep.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"superstep":0}
+{"time":"2026-12-23T11:00:04.836Z","step":"workflow.step.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T11:00:04.836Z","step":"workflow.step.finished","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T11:00:04.836Z","step":"workflow.checkpointed","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"superstep":0}
+{"time":"2026-12-23T11:00:04.836Z","step":"workflow.superstep.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"superstep":1}
+{"time":"2026-12-23T11:00:04.836Z","step":"workflow.step.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T11:00:04.838Z","step":"fix.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1}
+{"time":"2026-12-23T11:02:10.713Z","step":"fix.finished","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"changed":true}
+{"time":"2026-12-23T11:02:10.716Z","step":"workflow.step.finished","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T11:02:10.716Z","step":"workflow.checkpointed","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"superstep":1}
+{"time":"2026-12-23T11:02:10.716Z","step":"workflow.superstep.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T11:02:10.716Z","step":"workflow.step.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T11:02:10.717Z","step":"review.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1}
+{"time":"2026-12-23T11:02:10.835Z","step":"review.finished","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-23T11:02:10.844Z","step":"workflow.step.finished","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T11:02:10.844Z","step":"workflow.checkpointed","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T11:02:10.845Z","step":"workflow.superstep.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"superstep":3}
+{"time":"2026-12-23T11:02:10.845Z","step":"workflow.step.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T11:02:10.848Z","step":"merge.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1}
+{"time":"2026-12-23T11:02:10.848Z","step":"merge.finished","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-23T11:02:10.852Z","step":"workflow.step.finished","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T11:02:10.852Z","step":"workflow.checkpointed","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"superstep":3}
+{"time":"2026-12-23T11:02:10.853Z","step":"workflow.superstep.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"superstep":4}
+{"time":"2026-12-23T11:02:10.853Z","step":"workflow.step.started","file":"ghost/core/server/services/members/stats/members-stats.js","attempt":1,"node":"scribe","superstep":4}
