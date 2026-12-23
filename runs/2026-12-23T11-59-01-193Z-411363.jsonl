@@ -1,0 +1,17 @@
+{"time":"2026-12-23T11:59:01.193Z","step":"night.started","dryRun":false}
+{"time":"2026-12-23T11:59:01.280Z","step":"scout.finished","files":["ghost/core/server/services/notifications/notifications.js"]}
+{"time":"2026-12-23T11:59:01.292Z","step":"workflow.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1}
+{"time":"2026-12-23T11:59:01.292Z","step":"workflow.superstep.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":0}
+{"time":"2026-12-23T11:59:01.293Z","step":"workflow.step.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T11:59:01.295Z","step":"workflow.step.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T11:59:01.296Z","step":"workflow.checkpointed","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":0}
+{"time":"2026-12-23T11:59:01.297Z","step":"workflow.superstep.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":1}
+{"time":"2026-12-23T11:59:01.297Z","step":"workflow.step.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T11:59:01.326Z","step":"fix.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1}
+{"time":"2026-12-23T11:59:05.023Z","step":"fix.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"changed":true,"note":"commit from before the restart"}
+{"time":"2026-12-23T11:59:05.163Z","step":"workflow.step.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T11:59:05.163Z","step":"workflow.checkpointed","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":1}
+{"time":"2026-12-23T11:59:05.163Z","step":"workflow.superstep.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T11:59:05.164Z","step":"workflow.step.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T11:59:05.165Z","step":"review.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1}
+{"time":"2026-12-23T11:59:41.022Z","step":"review.code","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"verdict":"pass"}

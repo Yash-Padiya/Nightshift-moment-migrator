@@ -2,3 +2,25 @@
 > nightshift-moment-migrator@0.1.0 shift
 > node src/index.js shift --live
 
+☀️ **Good morning!** While you slept, the agents moved 32 files off moment. 🕰️➡️✨
+
+✅ Merged: [#40](<https://github.com/Yash-Padiya/TryGhost-Ghost/pull/40>) members.js, [#41](<https://github.com/Yash-Padiya/TryGhost-Ghost/pull/41>) date.js, [#44](<https://github.com/Yash-Padiya/TryGhost-Ghost/pull/44>) passwordreset.ts, [#42](<https://github.com/Yash-Padiya/TryGhost-Ghost/pull/42>) fixture-manager.ts, [#43](<https://github.com/Yash-Padiya/TryGhost-Ghost/pull/43>) ghost-server.ts, +27 more
+🛡️ SonarQube: 32 passed, 5 failed
+⏸️ 9 files set aside, retried next shift
+🚧 Waited on: 3 files in a row failed with errors
+
+**Agents**
+🔧 Fixer: 152 runs
+🔍 Reviewer: 47 runs, 35 PRs gated, 32 passed, 5 failed
+🔀 Merger: 32 PRs merged
+🤖 199 Tirion runs · 37.2M tokens · $1.91 · 6.0 h
+📉 59 files still on moment
+
+🙋 Needs you (38):
+• utils.ts: Memory write blocked by the store's write gate: secret.jwt. Remove the secret, o
+• automation-entry-stats.ts: No quality gate result for PR 7 within the timeout
+• member-bread-service.js: Tirion made no change
+• members-stats.js: No unit test covers this file
+• date.js: Tirion made no change
+• +33 more in runs/
+Sent to Discord.

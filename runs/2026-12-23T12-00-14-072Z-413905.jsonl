@@ -1,0 +1,19 @@
+{"time":"2026-12-23T12:00:14.072Z","step":"night.started","dryRun":false}
+{"time":"2026-12-23T12:00:14.158Z","step":"scout.finished","files":["ghost/core/server/services/notifications/notifications.js"]}
+{"time":"2026-12-23T12:00:14.169Z","step":"run.resumed","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"next":["reviewer"]}
+{"time":"2026-12-23T12:00:14.174Z","step":"workflow.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1}
+{"time":"2026-12-23T12:00:14.174Z","step":"workflow.superstep.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T12:00:14.175Z","step":"workflow.step.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T12:00:14.206Z","step":"review.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1}
+{"time":"2026-12-23T12:00:46.409Z","step":"review.code","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"verdict":"pass"}
+{"time":"2026-12-23T12:15:52.979Z","step":"review.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"verdict":"error","reason":"No quality gate result for PR 52 within the timeout"}
+{"time":"2026-12-23T12:15:53.142Z","step":"workflow.step.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T12:15:53.143Z","step":"workflow.checkpointed","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T12:15:53.145Z","step":"workflow.superstep.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":3}
+{"time":"2026-12-23T12:15:53.145Z","step":"workflow.step.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T12:15:53.146Z","step":"merge.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1}
+{"time":"2026-12-23T12:15:53.147Z","step":"merge.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"verdict":"error","reason":"No quality gate result for PR 52 within the timeout"}
+{"time":"2026-12-23T12:15:53.150Z","step":"workflow.step.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T12:15:53.151Z","step":"workflow.checkpointed","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":3}
+{"time":"2026-12-23T12:15:53.151Z","step":"workflow.superstep.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":4}
+{"time":"2026-12-23T12:15:53.151Z","step":"workflow.step.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"scribe","superstep":4}
