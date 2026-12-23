@@ -3228,3 +3228,38 @@
 {"time":"2026-12-23T08:38:44.661Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"superstep":3}
 {"time":"2026-12-23T08:38:44.662Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"superstep":4}
 {"time":"2026-12-23T08:38:44.662Z","step":"workflow.step.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:38:48.487Z","step":"scribe.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"pushed":true}
+{"time":"2026-12-23T08:38:48.494Z","step":"workflow.step.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:38:48.494Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"superstep":4}
+{"time":"2026-12-23T08:38:48.494Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"superstep":5}
+{"time":"2026-12-23T08:38:48.494Z","step":"workflow.step.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"node":"final","superstep":5}
+{"time":"2026-12-23T08:38:48.494Z","step":"workflow.step.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"node":"final","superstep":5}
+{"time":"2026-12-23T08:38:48.495Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"superstep":5}
+{"time":"2026-12-23T08:38:48.495Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3,"superstep":5}
+{"time":"2026-12-23T08:38:48.495Z","step":"workflow.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":3}
+{"time":"2026-12-23T08:38:48.495Z","step":"file.updated","file":"clients/admin/src/editor/publish/publish-copy.ts","status":"in-progress","attempts":3,"reason":"Tirion made no change","updatedAt":"2026-12-23T08:38:48.495Z"}
+{"time":"2026-12-23T08:38:48.497Z","step":"workflow.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4}
+{"time":"2026-12-23T08:38:48.498Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":0}
+{"time":"2026-12-23T08:38:48.498Z","step":"workflow.step.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"input","superstep":0}
+{"time":"2026-12-23T08:38:48.498Z","step":"workflow.step.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"input","superstep":0}
+{"time":"2026-12-23T08:38:48.498Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":0}
+{"time":"2026-12-23T08:38:48.498Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":1}
+{"time":"2026-12-23T08:38:48.498Z","step":"workflow.step.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:38:48.500Z","step":"fix.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4}
+{"time":"2026-12-23T08:39:07.025Z","step":"fix.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T08:39:07.028Z","step":"workflow.step.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:39:07.028Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":1}
+{"time":"2026-12-23T08:39:07.028Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":2}
+{"time":"2026-12-23T08:39:07.028Z","step":"workflow.step.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:39:07.029Z","step":"review.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4}
+{"time":"2026-12-23T08:39:07.075Z","step":"review.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:39:07.077Z","step":"workflow.step.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:39:07.077Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":2}
+{"time":"2026-12-23T08:39:07.077Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":3}
+{"time":"2026-12-23T08:39:07.077Z","step":"workflow.step.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:39:07.078Z","step":"merge.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4}
+{"time":"2026-12-23T08:39:07.078Z","step":"merge.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:39:07.080Z","step":"workflow.step.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:39:07.080Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":3}
+{"time":"2026-12-23T08:39:07.081Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":4}
+{"time":"2026-12-23T08:39:07.081Z","step":"workflow.step.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"scribe","superstep":4}
