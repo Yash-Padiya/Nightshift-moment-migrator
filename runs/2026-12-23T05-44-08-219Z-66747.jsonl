@@ -1924,3 +1924,38 @@
 {"time":"2026-12-23T08:13:19.510Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"superstep":3}
 {"time":"2026-12-23T08:13:19.510Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"superstep":4}
 {"time":"2026-12-23T08:13:19.510Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:13:22.887Z","step":"scribe.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"pushed":true}
+{"time":"2026-12-23T08:13:22.893Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:13:22.894Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"superstep":4}
+{"time":"2026-12-23T08:13:22.895Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"superstep":5}
+{"time":"2026-12-23T08:13:22.895Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T08:13:22.895Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T08:13:22.895Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"superstep":5}
+{"time":"2026-12-23T08:13:22.896Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4,"superstep":5}
+{"time":"2026-12-23T08:13:22.896Z","step":"workflow.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":4}
+{"time":"2026-12-23T08:13:22.897Z","step":"file.updated","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","status":"needs-human","attempts":4,"reason":"Tirion made no change","updatedAt":"2026-12-23T08:13:22.896Z"}
+{"time":"2026-12-23T08:13:22.900Z","step":"workflow.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1}
+{"time":"2026-12-23T08:13:22.900Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"superstep":0}
+{"time":"2026-12-23T08:13:22.900Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T08:13:22.900Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T08:13:22.900Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"superstep":0}
+{"time":"2026-12-23T08:13:22.900Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"superstep":1}
+{"time":"2026-12-23T08:13:22.900Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:13:22.902Z","step":"fix.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1}
+{"time":"2026-12-23T08:13:50.778Z","step":"fix.finished","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T08:13:50.780Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:13:50.781Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"superstep":1}
+{"time":"2026-12-23T08:13:50.781Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"superstep":2}
+{"time":"2026-12-23T08:13:50.781Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:13:50.782Z","step":"review.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1}
+{"time":"2026-12-23T08:13:50.788Z","step":"review.finished","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:13:50.790Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:13:50.791Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"superstep":2}
+{"time":"2026-12-23T08:13:50.791Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"superstep":3}
+{"time":"2026-12-23T08:13:50.791Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:13:50.792Z","step":"merge.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1}
+{"time":"2026-12-23T08:13:50.792Z","step":"merge.finished","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:13:50.794Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:13:50.794Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"superstep":3}
+{"time":"2026-12-23T08:13:50.794Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"superstep":4}
+{"time":"2026-12-23T08:13:50.794Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-posts-stats-with-range.test.tsx","attempt":1,"node":"scribe","superstep":4}
