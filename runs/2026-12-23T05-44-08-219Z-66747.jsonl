@@ -3263,3 +3263,38 @@
 {"time":"2026-12-23T08:39:07.080Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":3}
 {"time":"2026-12-23T08:39:07.081Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":4}
 {"time":"2026-12-23T08:39:07.081Z","step":"workflow.step.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:39:10.576Z","step":"scribe.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"pushed":true}
+{"time":"2026-12-23T08:39:10.583Z","step":"workflow.step.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:39:10.584Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":4}
+{"time":"2026-12-23T08:39:10.584Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":5}
+{"time":"2026-12-23T08:39:10.584Z","step":"workflow.step.started","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T08:39:10.584Z","step":"workflow.step.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T08:39:10.585Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":5}
+{"time":"2026-12-23T08:39:10.585Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4,"superstep":5}
+{"time":"2026-12-23T08:39:10.585Z","step":"workflow.finished","file":"clients/admin/src/editor/publish/publish-copy.ts","attempt":4}
+{"time":"2026-12-23T08:39:10.586Z","step":"file.updated","file":"clients/admin/src/editor/publish/publish-copy.ts","status":"needs-human","attempts":4,"reason":"Tirion made no change","updatedAt":"2026-12-23T08:39:10.586Z"}
+{"time":"2026-12-23T08:39:10.589Z","step":"workflow.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1}
+{"time":"2026-12-23T08:39:10.589Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"superstep":0}
+{"time":"2026-12-23T08:39:10.589Z","step":"workflow.step.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T08:39:10.589Z","step":"workflow.step.finished","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T08:39:10.589Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"superstep":0}
+{"time":"2026-12-23T08:39:10.590Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"superstep":1}
+{"time":"2026-12-23T08:39:10.590Z","step":"workflow.step.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:39:10.591Z","step":"fix.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1}
+{"time":"2026-12-23T08:39:54.119Z","step":"fix.finished","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"changed":true}
+{"time":"2026-12-23T08:39:54.121Z","step":"workflow.step.finished","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:39:54.121Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"superstep":1}
+{"time":"2026-12-23T08:39:54.122Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"superstep":2}
+{"time":"2026-12-23T08:39:54.122Z","step":"workflow.step.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:39:54.123Z","step":"review.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1}
+{"time":"2026-12-23T08:39:54.254Z","step":"review.finished","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-23T08:39:54.259Z","step":"workflow.step.finished","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:39:54.260Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"superstep":2}
+{"time":"2026-12-23T08:39:54.260Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"superstep":3}
+{"time":"2026-12-23T08:39:54.260Z","step":"workflow.step.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:39:54.261Z","step":"merge.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1}
+{"time":"2026-12-23T08:39:54.262Z","step":"merge.finished","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-23T08:39:54.264Z","step":"workflow.step.finished","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:39:54.264Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"superstep":3}
+{"time":"2026-12-23T08:39:54.265Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"superstep":4}
+{"time":"2026-12-23T08:39:54.265Z","step":"workflow.step.started","file":"clients/admin/src/editor/restore/restore-screen.tsx","attempt":1,"node":"scribe","superstep":4}
