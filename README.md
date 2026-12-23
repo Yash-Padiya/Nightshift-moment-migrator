@@ -115,7 +115,7 @@ We killed the program with `kill -9` while the Reviewer was working, then starte
 | 12:00:14 | `run.resumed`, `next: ["reviewer"]` | The restart goes straight to the review |
 
 There is no second `fix.started`, so the finished work was not done again. The file itself was later set
-aside, because SonarQube's result for its pull request did not arrive in time.
+aside, because SonarQube's result for its pull request did not arrive in time.this is create a worst consequences
 
 To try it yourself:
 
