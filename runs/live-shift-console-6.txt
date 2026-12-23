@@ -2,3 +2,19 @@
 > nightshift-moment-migrator@0.1.0 shift
 > node src/index.js shift --live
 
+☀️ **Good morning!** While you slept, the agents moved 1 file off moment. 🕰️➡️✨
+
+✅ Merged: [#20](<https://github.com/Yash-Padiya/TryGhost-Ghost/pull/20>) subscription-stats-service.js
+🛡️ SonarQube: 1 passed, 0 failed
+⏸️ 1 file set aside, retried next shift
+
+**Agents**
+🔧 Fixer: 7 runs
+🔍 Reviewer: 4 runs, 1 PR gated, 1 passed, 0 failed
+🔀 Merger: 1 PR merged
+🤖 11 Tirion runs · 2.3M tokens · $0.11 · 0.2 h
+📉 91 files still on moment
+
+🙋 Needs you (1):
+• referrers-stats-service.js: Tirion made no change
+Sent to Discord.
