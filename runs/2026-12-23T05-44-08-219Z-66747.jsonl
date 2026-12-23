@@ -3368,3 +3368,38 @@
 {"time":"2026-12-23T08:41:43.826Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"superstep":3}
 {"time":"2026-12-23T08:41:43.826Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"superstep":4}
 {"time":"2026-12-23T08:41:43.826Z","step":"workflow.step.started","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:41:47.268Z","step":"scribe.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"pushed":true}
+{"time":"2026-12-23T08:41:47.274Z","step":"workflow.step.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:41:47.275Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"superstep":4}
+{"time":"2026-12-23T08:41:47.275Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:41:47.275Z","step":"workflow.step.started","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T08:41:47.275Z","step":"workflow.step.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T08:41:47.276Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:41:47.276Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/save-toast.ts","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:41:47.277Z","step":"workflow.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":2}
+{"time":"2026-12-23T08:41:47.278Z","step":"file.updated","file":"clients/admin/src/editor/save-toast.ts","status":"in-progress","attempts":2,"reason":"Tirion made no change","updatedAt":"2026-12-23T08:41:47.277Z"}
+{"time":"2026-12-23T08:41:47.280Z","step":"workflow.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3}
+{"time":"2026-12-23T08:41:47.280Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"superstep":0}
+{"time":"2026-12-23T08:41:47.280Z","step":"workflow.step.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T08:41:47.280Z","step":"workflow.step.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T08:41:47.280Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"superstep":0}
+{"time":"2026-12-23T08:41:47.280Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"superstep":1}
+{"time":"2026-12-23T08:41:47.280Z","step":"workflow.step.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:41:47.282Z","step":"fix.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3}
+{"time":"2026-12-23T08:42:10.685Z","step":"fix.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T08:42:10.688Z","step":"workflow.step.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:42:10.688Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"superstep":1}
+{"time":"2026-12-23T08:42:10.688Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"superstep":2}
+{"time":"2026-12-23T08:42:10.688Z","step":"workflow.step.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:42:10.689Z","step":"review.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3}
+{"time":"2026-12-23T08:42:10.700Z","step":"review.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:42:10.703Z","step":"workflow.step.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:42:10.704Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"superstep":2}
+{"time":"2026-12-23T08:42:10.704Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"superstep":3}
+{"time":"2026-12-23T08:42:10.704Z","step":"workflow.step.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:42:10.706Z","step":"merge.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3}
+{"time":"2026-12-23T08:42:10.706Z","step":"merge.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:42:10.708Z","step":"workflow.step.finished","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:42:10.708Z","step":"workflow.checkpointed","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"superstep":3}
+{"time":"2026-12-23T08:42:10.708Z","step":"workflow.superstep.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"superstep":4}
+{"time":"2026-12-23T08:42:10.709Z","step":"workflow.step.started","file":"clients/admin/src/editor/save-toast.ts","attempt":3,"node":"scribe","superstep":4}
