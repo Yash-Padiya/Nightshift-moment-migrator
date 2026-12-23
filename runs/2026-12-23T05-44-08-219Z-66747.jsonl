@@ -3581,3 +3581,38 @@
 {"time":"2026-12-23T08:46:04.713Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"superstep":3}
 {"time":"2026-12-23T08:46:04.714Z","step":"workflow.superstep.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"superstep":4}
 {"time":"2026-12-23T08:46:04.714Z","step":"workflow.step.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:46:08.168Z","step":"scribe.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"pushed":true}
+{"time":"2026-12-23T08:46:08.175Z","step":"workflow.step.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:46:08.176Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"superstep":4}
+{"time":"2026-12-23T08:46:08.176Z","step":"workflow.superstep.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:46:08.176Z","step":"workflow.step.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T08:46:08.176Z","step":"workflow.step.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T08:46:08.177Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:46:08.177Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:46:08.178Z","step":"workflow.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":2}
+{"time":"2026-12-23T08:46:08.179Z","step":"file.updated","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","status":"in-progress","attempts":2,"reason":"Tirion made no change","updatedAt":"2026-12-23T08:46:08.178Z"}
+{"time":"2026-12-23T08:46:08.182Z","step":"workflow.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3}
+{"time":"2026-12-23T08:46:08.182Z","step":"workflow.superstep.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"superstep":0}
+{"time":"2026-12-23T08:46:08.182Z","step":"workflow.step.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T08:46:08.182Z","step":"workflow.step.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T08:46:08.183Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"superstep":0}
+{"time":"2026-12-23T08:46:08.183Z","step":"workflow.superstep.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"superstep":1}
+{"time":"2026-12-23T08:46:08.183Z","step":"workflow.step.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:46:08.185Z","step":"fix.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3}
+{"time":"2026-12-23T08:46:42.622Z","step":"fix.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T08:46:42.624Z","step":"workflow.step.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:46:42.625Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"superstep":1}
+{"time":"2026-12-23T08:46:42.625Z","step":"workflow.superstep.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"superstep":2}
+{"time":"2026-12-23T08:46:42.625Z","step":"workflow.step.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:46:42.626Z","step":"review.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3}
+{"time":"2026-12-23T08:46:42.635Z","step":"review.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:46:42.637Z","step":"workflow.step.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:46:42.638Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"superstep":2}
+{"time":"2026-12-23T08:46:42.638Z","step":"workflow.superstep.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"superstep":3}
+{"time":"2026-12-23T08:46:42.638Z","step":"workflow.step.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:46:42.639Z","step":"merge.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3}
+{"time":"2026-12-23T08:46:42.639Z","step":"merge.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:46:42.641Z","step":"workflow.step.finished","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:46:42.641Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"superstep":3}
+{"time":"2026-12-23T08:46:42.641Z","step":"workflow.superstep.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"superstep":4}
+{"time":"2026-12-23T08:46:42.641Z","step":"workflow.step.started","file":"clients/admin/src/members/components/bulk-action-modals/import-members/upload.ts","attempt":3,"node":"scribe","superstep":4}
