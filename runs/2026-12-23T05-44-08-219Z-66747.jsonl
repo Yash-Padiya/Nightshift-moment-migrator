@@ -1784,3 +1784,38 @@
 {"time":"2026-12-23T08:10:14.095Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"superstep":3}
 {"time":"2026-12-23T08:10:14.096Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"superstep":4}
 {"time":"2026-12-23T08:10:14.096Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:10:17.504Z","step":"scribe.finished","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"pushed":true}
+{"time":"2026-12-23T08:10:17.510Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:10:17.510Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"superstep":4}
+{"time":"2026-12-23T08:10:17.511Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"superstep":5}
+{"time":"2026-12-23T08:10:17.511Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T08:10:17.511Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T08:10:17.511Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"superstep":5}
+{"time":"2026-12-23T08:10:17.512Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4,"superstep":5}
+{"time":"2026-12-23T08:10:17.513Z","step":"workflow.finished","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","attempt":4}
+{"time":"2026-12-23T08:10:17.514Z","step":"file.updated","file":"clients/admin/src/analytics/hooks/use-growth-stats.ts","status":"needs-human","attempts":4,"reason":"Tirion made no change","updatedAt":"2026-12-23T08:10:17.513Z"}
+{"time":"2026-12-23T08:10:17.516Z","step":"workflow.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1}
+{"time":"2026-12-23T08:10:17.516Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"superstep":0}
+{"time":"2026-12-23T08:10:17.516Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T08:10:17.516Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T08:10:17.516Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"superstep":0}
+{"time":"2026-12-23T08:10:17.516Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"superstep":1}
+{"time":"2026-12-23T08:10:17.516Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:10:17.518Z","step":"fix.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1}
+{"time":"2026-12-23T08:11:03.334Z","step":"fix.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T08:11:03.339Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:11:03.340Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"superstep":1}
+{"time":"2026-12-23T08:11:03.340Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"superstep":2}
+{"time":"2026-12-23T08:11:03.340Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:11:03.342Z","step":"review.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1}
+{"time":"2026-12-23T08:11:03.348Z","step":"review.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:11:03.351Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:11:03.351Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"superstep":2}
+{"time":"2026-12-23T08:11:03.351Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"superstep":3}
+{"time":"2026-12-23T08:11:03.351Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:11:03.352Z","step":"merge.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1}
+{"time":"2026-12-23T08:11:03.352Z","step":"merge.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:11:03.354Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:11:03.354Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"superstep":3}
+{"time":"2026-12-23T08:11:03.354Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"superstep":4}
+{"time":"2026-12-23T08:11:03.354Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-newsletter-stats-with-range.test.tsx","attempt":1,"node":"scribe","superstep":4}
