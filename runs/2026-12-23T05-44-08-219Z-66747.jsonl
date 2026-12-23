@@ -3686,3 +3686,38 @@
 {"time":"2026-12-23T08:48:33.492Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"superstep":3}
 {"time":"2026-12-23T08:48:33.492Z","step":"workflow.superstep.started","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"superstep":4}
 {"time":"2026-12-23T08:48:33.492Z","step":"workflow.step.started","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:48:36.817Z","step":"scribe.finished","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"pushed":true}
+{"time":"2026-12-23T08:48:36.820Z","step":"workflow.step.finished","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:48:36.820Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"superstep":4}
+{"time":"2026-12-23T08:48:36.820Z","step":"workflow.superstep.started","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"superstep":5}
+{"time":"2026-12-23T08:48:36.820Z","step":"workflow.step.started","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T08:48:36.820Z","step":"workflow.step.finished","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T08:48:36.820Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"superstep":5}
+{"time":"2026-12-23T08:48:36.821Z","step":"workflow.checkpointed","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1,"superstep":5}
+{"time":"2026-12-23T08:48:36.821Z","step":"workflow.finished","file":"clients/admin/src/members/components/members-list-item.tsx","attempt":1}
+{"time":"2026-12-23T08:48:36.821Z","step":"file.updated","file":"clients/admin/src/members/components/members-list-item.tsx","status":"needs-human","attempts":1,"reason":"No unit test covers this file","updatedAt":"2026-12-23T08:48:36.821Z"}
+{"time":"2026-12-23T08:48:36.823Z","step":"workflow.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1}
+{"time":"2026-12-23T08:48:36.823Z","step":"workflow.superstep.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"superstep":0}
+{"time":"2026-12-23T08:48:36.823Z","step":"workflow.step.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T08:48:36.823Z","step":"workflow.step.finished","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T08:48:36.823Z","step":"workflow.checkpointed","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"superstep":0}
+{"time":"2026-12-23T08:48:36.823Z","step":"workflow.superstep.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"superstep":1}
+{"time":"2026-12-23T08:48:36.823Z","step":"workflow.step.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:48:36.824Z","step":"fix.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1}
+{"time":"2026-12-23T08:49:50.525Z","step":"fix.finished","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"changed":true}
+{"time":"2026-12-23T08:49:50.529Z","step":"workflow.step.finished","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:49:50.529Z","step":"workflow.checkpointed","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"superstep":1}
+{"time":"2026-12-23T08:49:50.529Z","step":"workflow.superstep.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"superstep":2}
+{"time":"2026-12-23T08:49:50.529Z","step":"workflow.step.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:49:50.532Z","step":"review.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1}
+{"time":"2026-12-23T08:49:50.626Z","step":"review.finished","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-23T08:49:50.628Z","step":"workflow.step.finished","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:49:50.629Z","step":"workflow.checkpointed","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"superstep":2}
+{"time":"2026-12-23T08:49:50.629Z","step":"workflow.superstep.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"superstep":3}
+{"time":"2026-12-23T08:49:50.629Z","step":"workflow.step.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:49:50.630Z","step":"merge.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1}
+{"time":"2026-12-23T08:49:50.630Z","step":"merge.finished","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-23T08:49:50.632Z","step":"workflow.step.finished","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:49:50.632Z","step":"workflow.checkpointed","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"superstep":3}
+{"time":"2026-12-23T08:49:50.633Z","step":"workflow.superstep.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"superstep":4}
+{"time":"2026-12-23T08:49:50.633Z","step":"workflow.step.started","file":"clients/admin/src/members/detail/member-activity-feed.tsx","attempt":1,"node":"scribe","superstep":4}
