@@ -99,3 +99,16 @@
 {"time":"2026-12-23T05:17:13.235Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"superstep":3}
 {"time":"2026-12-23T05:17:13.236Z","step":"workflow.superstep.started","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"superstep":4}
 {"time":"2026-12-23T05:17:13.236Z","step":"workflow.step.started","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T05:17:16.545Z","step":"scribe.finished","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"pushed":true}
+{"time":"2026-12-23T05:17:16.553Z","step":"workflow.step.finished","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T05:17:16.554Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"superstep":4}
+{"time":"2026-12-23T05:17:16.555Z","step":"workflow.superstep.started","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T05:17:16.555Z","step":"workflow.step.started","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T05:17:16.556Z","step":"workflow.step.finished","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T05:17:16.557Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T05:17:16.558Z","step":"workflow.checkpointed","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T05:17:16.559Z","step":"workflow.finished","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1}
+{"time":"2026-12-23T05:17:16.559Z","step":"file.deferred","file":"ghost/core/server/services/stats/posts-stats-service.js","attempt":1,"status":"deferred","reason":"No quality gate result for PR 19 before the shift's time ran out"}
+{"time":"2026-12-23T05:17:16.560Z","step":"night.finished","blocked":false,"report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/report-2026-12-23T05-07-13-106Z-26947.md"}
+{"time":"2026-12-23T05:17:16.757Z","step":"shift.report","report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/shift-2026-12-23T05-07-13-106Z.md"}
+{"time":"2026-12-23T05:17:17.253Z","step":"reporter.finished","sent":true}
