@@ -559,3 +559,44 @@
 {"time":"2026-12-23T06:18:42.790Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":3}
 {"time":"2026-12-23T06:18:42.791Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":4}
 {"time":"2026-12-23T06:18:42.791Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T06:18:42.867Z","step":"scribe.failed","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"reason":"git pull failed: ssh: Could not resolve hostname github.com: Temporary failure in name resolution\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-23T06:18:42.871Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T06:18:42.872Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":4}
+{"time":"2026-12-23T06:18:42.873Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":5}
+{"time":"2026-12-23T06:18:42.874Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T06:18:42.874Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T06:18:42.874Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":5}
+{"time":"2026-12-23T06:18:42.875Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":5}
+{"time":"2026-12-23T06:18:42.875Z","step":"workflow.finished","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1}
+{"time":"2026-12-23T06:18:42.876Z","step":"file.deferred","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"status":"deferred","reason":"git fetch failed: ssh: Could not resolve hostname github.com: Temporary failure in name resolution\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-23T06:18:42.876Z","step":"run.blocked","reason":"3 files in a row failed with errors"}
+{"time":"2026-12-23T06:18:42.877Z","step":"night.finished","blocked":true,"report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/report-2026-12-23T05-44-08-219Z-66747.md"}
+{"time":"2026-12-23T06:18:42.877Z","step":"shift.waiting","waitMs":300000,"reason":"3 files in a row failed with errors"}
+{"time":"2026-12-23T06:23:42.912Z","step":"night.started","dryRun":false}
+{"time":"2026-12-23T06:23:43.084Z","step":"scout.finished","files":["ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","ghost/test/unit/server/data/importer/index.test.js","ghost/test/unit/server/models/base/data-manipulation.test.js","ghost/test/unit/server/models/base/listeners.test.ts","ghost/test/unit/server/services/automations/database-automations-repository.test.ts"]}
+{"time":"2026-12-23T06:23:43.087Z","step":"workflow.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1}
+{"time":"2026-12-23T06:23:43.087Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":0}
+{"time":"2026-12-23T06:23:43.087Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T06:23:43.087Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T06:23:43.088Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":0}
+{"time":"2026-12-23T06:23:43.088Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":1}
+{"time":"2026-12-23T06:23:43.088Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T06:23:43.090Z","step":"fix.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1}
+{"time":"2026-12-23T06:26:03.126Z","step":"fix.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"changed":true}
+{"time":"2026-12-23T06:26:03.131Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T06:26:03.132Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":1}
+{"time":"2026-12-23T06:26:03.133Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":2}
+{"time":"2026-12-23T06:26:03.133Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T06:26:03.135Z","step":"review.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1}
+{"time":"2026-12-23T06:27:22.624Z","step":"review.code","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"verdict":"pass"}
+{"time":"2026-12-23T06:30:51.687Z","step":"review.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"verdict":"pass","gate":"passed","pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/25","number":25,"sha":"d7175111d76f1fc4baf8db7316844096f5ae631b"}
+{"time":"2026-12-23T06:30:51.695Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T06:30:51.696Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":2}
+{"time":"2026-12-23T06:30:51.696Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":3}
+{"time":"2026-12-23T06:30:51.697Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T06:30:51.699Z","step":"merge.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1}
+{"time":"2026-12-23T06:31:06.041Z","step":"merge.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"verdict":"pass","gate":"passed","pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/25","number":25,"sha":"d7175111d76f1fc4baf8db7316844096f5ae631b","merged":true}
+{"time":"2026-12-23T06:31:06.047Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T06:31:06.048Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":3}
+{"time":"2026-12-23T06:31:06.049Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":4}
+{"time":"2026-12-23T06:31:06.049Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"scribe","superstep":4}
