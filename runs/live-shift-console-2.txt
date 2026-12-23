@@ -2,3 +2,48 @@
 > nightshift-moment-migrator@0.1.0 shift
 > node src/index.js shift --live
 
+☀️ **Morning report**
+Good morning. Here is what happened while you were asleep:
+
+• 3 files migrated from moment to Luxon, 3 merged
+• 1 file set aside after an error
+• 93 files in scope still to migrate
+• 22:15: the process stopped. 22:19: picked up again from the saved step
+• Worked 0.3 h; stopped because the shift's time was up
+
+🟢 SonarQube quality gate: passed on 3 pull requests, failed 0 times
+**Agents this shift**
+• Fixer (Tirion, headless): 5 runs, 4 counted attempts on 5 files
+• Reviewer (unit tests and SonarQube gate): 3 PRs read, 3 passed, 0 failed
+• Merger (squash-merge of the tested commit): 3 PRs merged
+• Reporter: this message. Scribe: commits runs/ after it is sent, when PUSH_LOGS=true
+
+**Files this shift**
+   • ghost/core/server/services/members-events/last-seen-at-cache.js: done, 1 attempt, gate passed, merged, https://github.com/Yash-Padiya/TryGhost-Ghost/pull/12
+   • ghost/core/server/services/members-events/last-seen-at-updater.js: done, 1 attempt, gate passed, merged, https://github.com/Yash-Padiya/TryGhost-Ghost/pull/14
+   • ghost/core/server/services/members/import-export/export/exporter.ts: needs-human, 1 attempt, No unit test covers this file
+   • ghost/core/server/services/members/import-export/import/importer.ts: done, 1 attempt, gate passed, merged, https://github.com/Yash-Padiya/TryGhost-Ghost/pull/15
+   • ghost/core/server/services/members/jobs/clean-expired-comped-task.ts: deferred, 0 attempts, No quality gate result for PR 16 before the shift's time ran out
+
+**Tokens and cost**
+• Total: 9 runs of Tirion, 1,885,380 tokens (1,815,433 in, 69,947 out)
+• Of the input: 1,597,373 read from cache, 217,930 written to cache
+• Of the output: 47,698 reasoning tokens
+• Estimated cost: $0.0945 at list prices, $0.0945 of it covered by your subscription
+• Fixer: 5 runs, 1,087,425 in, 43,692 out, $0.0554
+• Reviewer's code review: 4 runs, 728,008 in, 26,255 out, $0.0391
+• Merger, Reporter, Scribe: no language model, 0 tokens
+**Each Tirion run**
+   • Fixer, last-seen-at-cache.js, attempt 1: claude-haiku-5-5, 24 s, 7 model steps, 9 tool calls, 161,695 in, 3,217 out, $0.0060
+   • Reviewer's code review, last-seen-at-cache.js, attempt 1: claude-haiku-5-5, 26 s, 5 model steps, 7 tool calls, 128,754 in, 4,074 out, $0.0071
+   • Fixer, last-seen-at-updater.js, attempt 1: claude-haiku-5-5, 85 s, 8 model steps, 17 tool calls, 247,643 in, 19,144 out, $0.0183
+   • Reviewer's code review, last-seen-at-updater.js, attempt 1: claude-haiku-5-5, 51 s, 7 model steps, 12 tool calls, 219,288 in, 9,684 out, $0.0124
+   • Fixer, exporter.ts, attempt 1: claude-haiku-5-5, 51 s, 9 model steps, 14 tool calls, 286,486 in, 9,769 out, $0.0134
+   • Fixer, importer.ts, attempt 1: claude-haiku-5-5, 38 s, 10 model steps, 20 tool calls, 265,316 in, 7,090 out, $0.0108
+   • Reviewer's code review, importer.ts, attempt 1: claude-haiku-5-5, 37 s, 6 model steps, 8 tool calls, 146,209 in, 6,458 out, $0.0077
+   • Fixer, clean-expired-comped-task.ts, attempt 1: claude-haiku-5-5, 24 s, 5 model steps, 5 tool calls, 126,285 in, 4,472 out, $0.0069
+   • Reviewer's code review, clean-expired-comped-task.ts, attempt 1: claude-haiku-5-5, 44 s, 8 model steps, 11 tool calls, 233,757 in, 6,039 out, $0.0119
+
+🟡 Needs you: 1 item
+   • ghost/core/server/services/members/import-export/export/exporter.ts: No unit test covers this file
+Sent to Discord.

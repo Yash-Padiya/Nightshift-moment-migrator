@@ -1,0 +1,4 @@
+
+> nightshift-moment-migrator@0.1.0 shift
+> node src/index.js shift --live
+
