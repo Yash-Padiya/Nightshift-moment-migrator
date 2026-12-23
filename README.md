@@ -26,7 +26,7 @@ Sonar and Future AGI, December 17 to 23, 2026.
 
 ## What happened on our 6-hour shift
 
-On December 23 the agents ran from 11:14 AM to 5:14 PM IST with no interruptions.
+On December 23 the agents ran from 05:44 to 11:44 UTC with no interruptions.
 
 | Result | Count |
 | ------ | ----- |
@@ -39,7 +39,7 @@ On December 23 the agents ran from 11:14 AM to 5:14 PM IST with no interruptions
 | Tirion runs | 199 |
 | Estimated model cost at list prices | $1.91 |
 
-It was not a perfect night. At 11:48 AM the network dropped and three files failed in a row. The agents
+It was not a perfect night. At 06:18 UTC the network dropped and three files failed in a row. The agents
 waited five minutes, tried again and carried on. Many of the items left for a person are files with no
 unit test, or files where Tirion made no change. The agents leave those alone instead of guessing.
 
