@@ -4179,3 +4179,38 @@
 {"time":"2026-12-23T08:58:34.928Z","step":"workflow.checkpointed","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"superstep":3}
 {"time":"2026-12-23T08:58:34.929Z","step":"workflow.superstep.started","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"superstep":4}
 {"time":"2026-12-23T08:58:34.929Z","step":"workflow.step.started","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:58:40.506Z","step":"scribe.finished","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"pushed":true}
+{"time":"2026-12-23T08:58:40.514Z","step":"workflow.step.finished","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:58:40.515Z","step":"workflow.checkpointed","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"superstep":4}
+{"time":"2026-12-23T08:58:40.515Z","step":"workflow.superstep.started","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"superstep":5}
+{"time":"2026-12-23T08:58:40.516Z","step":"workflow.step.started","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T08:58:40.516Z","step":"workflow.step.finished","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T08:58:40.516Z","step":"workflow.checkpointed","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"superstep":5}
+{"time":"2026-12-23T08:58:40.517Z","step":"workflow.checkpointed","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1,"superstep":5}
+{"time":"2026-12-23T08:58:40.518Z","step":"workflow.finished","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","attempt":1}
+{"time":"2026-12-23T08:58:40.518Z","step":"file.updated","file":"clients/admin/src/members/detail/member-subscriptions-section.tsx","status":"needs-human","attempts":1,"reason":"No unit test covers this file","updatedAt":"2026-12-23T08:58:40.518Z"}
+{"time":"2026-12-23T08:58:40.520Z","step":"workflow.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1}
+{"time":"2026-12-23T08:58:40.520Z","step":"workflow.superstep.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"superstep":0}
+{"time":"2026-12-23T08:58:40.520Z","step":"workflow.step.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T08:58:40.520Z","step":"workflow.step.finished","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T08:58:40.520Z","step":"workflow.checkpointed","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"superstep":0}
+{"time":"2026-12-23T08:58:40.520Z","step":"workflow.superstep.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"superstep":1}
+{"time":"2026-12-23T08:58:40.520Z","step":"workflow.step.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:58:40.521Z","step":"fix.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1}
+{"time":"2026-12-23T09:00:01.644Z","step":"fix.finished","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T09:00:01.647Z","step":"workflow.step.finished","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T09:00:01.647Z","step":"workflow.checkpointed","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"superstep":1}
+{"time":"2026-12-23T09:00:01.647Z","step":"workflow.superstep.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"superstep":2}
+{"time":"2026-12-23T09:00:01.647Z","step":"workflow.step.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T09:00:01.648Z","step":"review.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1}
+{"time":"2026-12-23T09:00:01.657Z","step":"review.finished","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T09:00:01.658Z","step":"workflow.step.finished","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T09:00:01.659Z","step":"workflow.checkpointed","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"superstep":2}
+{"time":"2026-12-23T09:00:01.659Z","step":"workflow.superstep.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"superstep":3}
+{"time":"2026-12-23T09:00:01.659Z","step":"workflow.step.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T09:00:01.660Z","step":"merge.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1}
+{"time":"2026-12-23T09:00:01.660Z","step":"merge.finished","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T09:00:01.662Z","step":"workflow.step.finished","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T09:00:01.662Z","step":"workflow.checkpointed","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"superstep":3}
+{"time":"2026-12-23T09:00:01.662Z","step":"workflow.superstep.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"superstep":4}
+{"time":"2026-12-23T09:00:01.662Z","step":"workflow.step.started","file":"clients/admin/src/members/member-query-params.ts","attempt":1,"node":"scribe","superstep":4}
