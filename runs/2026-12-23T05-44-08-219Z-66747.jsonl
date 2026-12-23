@@ -4427,3 +4427,38 @@
 {"time":"2026-12-23T09:07:47.586Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"superstep":3}
 {"time":"2026-12-23T09:07:47.587Z","step":"workflow.superstep.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"superstep":4}
 {"time":"2026-12-23T09:07:47.587Z","step":"workflow.step.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T09:07:51.104Z","step":"scribe.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"pushed":true}
+{"time":"2026-12-23T09:07:51.110Z","step":"workflow.step.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T09:07:51.111Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"superstep":4}
+{"time":"2026-12-23T09:07:51.111Z","step":"workflow.superstep.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"superstep":5}
+{"time":"2026-12-23T09:07:51.111Z","step":"workflow.step.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T09:07:51.112Z","step":"workflow.step.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T09:07:51.112Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"superstep":5}
+{"time":"2026-12-23T09:07:51.113Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2,"superstep":5}
+{"time":"2026-12-23T09:07:51.113Z","step":"workflow.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":2}
+{"time":"2026-12-23T09:07:51.115Z","step":"file.updated","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","status":"in-progress","attempts":2,"reason":"Tirion made no change","updatedAt":"2026-12-23T09:07:51.113Z"}
+{"time":"2026-12-23T09:07:51.117Z","step":"workflow.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3}
+{"time":"2026-12-23T09:07:51.118Z","step":"workflow.superstep.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"superstep":0}
+{"time":"2026-12-23T09:07:51.118Z","step":"workflow.step.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T09:07:51.118Z","step":"workflow.step.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T09:07:51.118Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"superstep":0}
+{"time":"2026-12-23T09:07:51.118Z","step":"workflow.superstep.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"superstep":1}
+{"time":"2026-12-23T09:07:51.118Z","step":"workflow.step.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T09:07:51.120Z","step":"fix.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3}
+{"time":"2026-12-23T09:08:43.441Z","step":"fix.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T09:08:43.445Z","step":"workflow.step.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T09:08:43.446Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"superstep":1}
+{"time":"2026-12-23T09:08:43.446Z","step":"workflow.superstep.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"superstep":2}
+{"time":"2026-12-23T09:08:43.446Z","step":"workflow.step.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T09:08:43.447Z","step":"review.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3}
+{"time":"2026-12-23T09:08:43.459Z","step":"review.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T09:08:43.462Z","step":"workflow.step.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T09:08:43.462Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"superstep":2}
+{"time":"2026-12-23T09:08:43.463Z","step":"workflow.superstep.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"superstep":3}
+{"time":"2026-12-23T09:08:43.463Z","step":"workflow.step.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T09:08:43.464Z","step":"merge.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3}
+{"time":"2026-12-23T09:08:43.464Z","step":"merge.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T09:08:43.465Z","step":"workflow.step.finished","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T09:08:43.466Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"superstep":3}
+{"time":"2026-12-23T09:08:43.466Z","step":"workflow.superstep.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"superstep":4}
+{"time":"2026-12-23T09:08:43.466Z","step":"workflow.step.started","file":"clients/admin/src/shared/analytics/chart-helpers.test.ts","attempt":3,"node":"scribe","superstep":4}
