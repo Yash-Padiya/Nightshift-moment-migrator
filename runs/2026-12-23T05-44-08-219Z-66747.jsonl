@@ -2102,3 +2102,38 @@
 {"time":"2026-12-23T08:17:07.806Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"superstep":3}
 {"time":"2026-12-23T08:17:07.806Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"superstep":4}
 {"time":"2026-12-23T08:17:07.806Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:17:11.138Z","step":"scribe.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"pushed":true}
+{"time":"2026-12-23T08:17:11.146Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:17:11.147Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"superstep":4}
+{"time":"2026-12-23T08:17:11.147Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:17:11.147Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T08:17:11.148Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T08:17:11.148Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:17:11.148Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:17:11.149Z","step":"workflow.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":2}
+{"time":"2026-12-23T08:17:11.149Z","step":"file.updated","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","status":"in-progress","attempts":2,"reason":"Tirion made no change","updatedAt":"2026-12-23T08:17:11.149Z"}
+{"time":"2026-12-23T08:17:11.152Z","step":"workflow.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3}
+{"time":"2026-12-23T08:17:11.152Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"superstep":0}
+{"time":"2026-12-23T08:17:11.152Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T08:17:11.152Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T08:17:11.152Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"superstep":0}
+{"time":"2026-12-23T08:17:11.152Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"superstep":1}
+{"time":"2026-12-23T08:17:11.153Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:17:11.154Z","step":"fix.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3}
+{"time":"2026-12-23T08:17:45.422Z","step":"fix.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T08:17:45.425Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:17:45.425Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"superstep":1}
+{"time":"2026-12-23T08:17:45.425Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"superstep":2}
+{"time":"2026-12-23T08:17:45.425Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:17:45.426Z","step":"review.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3}
+{"time":"2026-12-23T08:17:45.434Z","step":"review.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:17:45.437Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:17:45.437Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"superstep":2}
+{"time":"2026-12-23T08:17:45.437Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"superstep":3}
+{"time":"2026-12-23T08:17:45.438Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:17:45.438Z","step":"merge.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3}
+{"time":"2026-12-23T08:17:45.438Z","step":"merge.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:17:45.440Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:17:45.440Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"superstep":3}
+{"time":"2026-12-23T08:17:45.441Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"superstep":4}
+{"time":"2026-12-23T08:17:45.441Z","step":"workflow.step.started","file":"clients/admin/src/analytics/hooks/use-top-sources-growth.test.tsx","attempt":3,"node":"scribe","superstep":4}
