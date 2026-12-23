@@ -346,3 +346,38 @@
 {"time":"2026-12-23T06:13:52.429Z","step":"workflow.checkpointed","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"superstep":3}
 {"time":"2026-12-23T06:13:52.430Z","step":"workflow.superstep.started","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"superstep":4}
 {"time":"2026-12-23T06:13:52.430Z","step":"workflow.step.started","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T06:13:55.909Z","step":"scribe.finished","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"pushed":true}
+{"time":"2026-12-23T06:13:55.920Z","step":"workflow.step.finished","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T06:13:55.921Z","step":"workflow.checkpointed","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"superstep":4}
+{"time":"2026-12-23T06:13:55.922Z","step":"workflow.superstep.started","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"superstep":5}
+{"time":"2026-12-23T06:13:55.923Z","step":"workflow.step.started","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T06:13:55.923Z","step":"workflow.step.finished","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T06:13:55.924Z","step":"workflow.checkpointed","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"superstep":5}
+{"time":"2026-12-23T06:13:55.925Z","step":"workflow.checkpointed","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4,"superstep":5}
+{"time":"2026-12-23T06:13:55.927Z","step":"workflow.finished","file":"ghost/core/frontend/helpers/prev_post.js","attempt":4}
+{"time":"2026-12-23T06:13:55.928Z","step":"file.updated","file":"ghost/core/frontend/helpers/prev_post.js","status":"needs-human","attempts":4,"reason":"Quality gate failed: new_coverage","pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/24","gate":"failed","gateFailures":3,"updatedAt":"2026-12-23T06:13:55.927Z"}
+{"time":"2026-12-23T06:13:55.931Z","step":"workflow.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1}
+{"time":"2026-12-23T06:13:55.931Z","step":"workflow.superstep.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"superstep":0}
+{"time":"2026-12-23T06:13:55.932Z","step":"workflow.step.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T06:13:55.932Z","step":"workflow.step.finished","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T06:13:55.932Z","step":"workflow.checkpointed","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"superstep":0}
+{"time":"2026-12-23T06:13:55.932Z","step":"workflow.superstep.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"superstep":1}
+{"time":"2026-12-23T06:13:55.932Z","step":"workflow.step.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T06:13:55.934Z","step":"fix.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1}
+{"time":"2026-12-23T06:14:42.376Z","step":"fix.finished","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"changed":true}
+{"time":"2026-12-23T06:14:42.658Z","step":"workflow.step.finished","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T06:14:42.658Z","step":"workflow.checkpointed","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"superstep":1}
+{"time":"2026-12-23T06:14:42.658Z","step":"workflow.superstep.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T06:14:42.659Z","step":"workflow.step.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T06:14:42.660Z","step":"review.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1}
+{"time":"2026-12-23T06:14:42.808Z","step":"review.finished","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-23T06:14:42.814Z","step":"workflow.step.finished","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T06:14:42.815Z","step":"workflow.checkpointed","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T06:14:42.815Z","step":"workflow.superstep.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"superstep":3}
+{"time":"2026-12-23T06:14:42.815Z","step":"workflow.step.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T06:14:42.818Z","step":"merge.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1}
+{"time":"2026-12-23T06:14:42.819Z","step":"merge.finished","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"verdict":"skip","reason":"No unit test covers this file"}
+{"time":"2026-12-23T06:14:42.825Z","step":"workflow.step.finished","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T06:14:42.826Z","step":"workflow.checkpointed","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"superstep":3}
+{"time":"2026-12-23T06:14:42.826Z","step":"workflow.superstep.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"superstep":4}
+{"time":"2026-12-23T06:14:42.826Z","step":"workflow.step.started","file":"ghost/core/frontend/services/sitemap/base-site-map-generator.js","attempt":1,"node":"scribe","superstep":4}
