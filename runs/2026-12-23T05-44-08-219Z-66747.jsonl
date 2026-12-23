@@ -524,3 +524,38 @@
 {"time":"2026-12-23T06:18:42.651Z","step":"workflow.checkpointed","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"superstep":3}
 {"time":"2026-12-23T06:18:42.651Z","step":"workflow.superstep.started","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"superstep":4}
 {"time":"2026-12-23T06:18:42.651Z","step":"workflow.step.started","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T06:18:42.733Z","step":"scribe.failed","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"reason":"git pull failed: ssh: Could not resolve hostname github.com: Temporary failure in name resolution\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-23T06:18:42.739Z","step":"workflow.step.finished","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T06:18:42.739Z","step":"workflow.checkpointed","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"superstep":4}
+{"time":"2026-12-23T06:18:42.740Z","step":"workflow.superstep.started","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T06:18:42.740Z","step":"workflow.step.started","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T06:18:42.740Z","step":"workflow.step.finished","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T06:18:42.741Z","step":"workflow.checkpointed","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T06:18:42.741Z","step":"workflow.checkpointed","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T06:18:42.742Z","step":"workflow.finished","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1}
+{"time":"2026-12-23T06:18:42.743Z","step":"file.deferred","file":"ghost/test/unit/frontend/helpers/ghost-head.test.js","attempt":1,"status":"deferred","reason":"git fetch failed: ssh: Could not resolve hostname github.com: Temporary failure in name resolution\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-23T06:18:42.745Z","step":"workflow.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1}
+{"time":"2026-12-23T06:18:42.745Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":0}
+{"time":"2026-12-23T06:18:42.745Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T06:18:42.745Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T06:18:42.745Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":0}
+{"time":"2026-12-23T06:18:42.745Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":1}
+{"time":"2026-12-23T06:18:42.745Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T06:18:42.747Z","step":"fix.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1}
+{"time":"2026-12-23T06:18:42.767Z","step":"fix.finished","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"verdict":"error","reason":"git fetch failed: ssh: Could not resolve hostname github.com: Temporary failure in name resolution\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-23T06:18:42.774Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T06:18:42.775Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":1}
+{"time":"2026-12-23T06:18:42.776Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":2}
+{"time":"2026-12-23T06:18:42.776Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T06:18:42.778Z","step":"review.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1}
+{"time":"2026-12-23T06:18:42.778Z","step":"review.finished","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"verdict":"error","reason":"git fetch failed: ssh: Could not resolve hostname github.com: Temporary failure in name resolution\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-23T06:18:42.783Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T06:18:42.783Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":2}
+{"time":"2026-12-23T06:18:42.784Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":3}
+{"time":"2026-12-23T06:18:42.784Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T06:18:42.785Z","step":"merge.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1}
+{"time":"2026-12-23T06:18:42.786Z","step":"merge.finished","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"verdict":"error","reason":"git fetch failed: ssh: Could not resolve hostname github.com: Temporary failure in name resolution\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."}
+{"time":"2026-12-23T06:18:42.790Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T06:18:42.790Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":3}
+{"time":"2026-12-23T06:18:42.791Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"superstep":4}
+{"time":"2026-12-23T06:18:42.791Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/scheduling/scheduling-default.test.ts","attempt":1,"node":"scribe","superstep":4}
