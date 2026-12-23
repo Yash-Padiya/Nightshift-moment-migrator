@@ -1322,3 +1322,38 @@
 {"time":"2026-12-23T07:42:05.079Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"superstep":3}
 {"time":"2026-12-23T07:42:05.080Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"superstep":4}
 {"time":"2026-12-23T07:42:05.080Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"node":"scribe","superstep":4}
+{"time":"2026-12-23T07:42:08.356Z","step":"scribe.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"pushed":true}
+{"time":"2026-12-23T07:42:08.359Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"node":"scribe","superstep":4}
+{"time":"2026-12-23T07:42:08.359Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"superstep":4}
+{"time":"2026-12-23T07:42:08.359Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"superstep":5}
+{"time":"2026-12-23T07:42:08.359Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"node":"final","superstep":5}
+{"time":"2026-12-23T07:42:08.359Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"node":"final","superstep":5}
+{"time":"2026-12-23T07:42:08.359Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"superstep":5}
+{"time":"2026-12-23T07:42:08.360Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3,"superstep":5}
+{"time":"2026-12-23T07:42:08.360Z","step":"workflow.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":3}
+{"time":"2026-12-23T07:42:08.360Z","step":"file.updated","file":"ghost/test/unit/server/services/stats/mrr.test.js","status":"in-progress","attempts":3,"reason":"Tirion made no change","pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/35","gate":"failed","gateFailures":1,"updatedAt":"2026-12-23T07:42:08.360Z"}
+{"time":"2026-12-23T07:42:08.361Z","step":"workflow.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4}
+{"time":"2026-12-23T07:42:08.361Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"superstep":0}
+{"time":"2026-12-23T07:42:08.361Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"node":"input","superstep":0}
+{"time":"2026-12-23T07:42:08.361Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"node":"input","superstep":0}
+{"time":"2026-12-23T07:42:08.362Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"superstep":0}
+{"time":"2026-12-23T07:42:08.362Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"superstep":1}
+{"time":"2026-12-23T07:42:08.362Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"node":"fixer","superstep":1}
+{"time":"2026-12-23T07:42:08.362Z","step":"fix.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4}
+{"time":"2026-12-23T07:42:21.791Z","step":"fix.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T07:42:21.795Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"node":"fixer","superstep":1}
+{"time":"2026-12-23T07:42:21.795Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"superstep":1}
+{"time":"2026-12-23T07:42:21.795Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"superstep":2}
+{"time":"2026-12-23T07:42:21.795Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T07:42:21.797Z","step":"review.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4}
+{"time":"2026-12-23T07:42:21.850Z","step":"review.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T07:42:21.852Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T07:42:21.852Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"superstep":2}
+{"time":"2026-12-23T07:42:21.853Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"superstep":3}
+{"time":"2026-12-23T07:42:21.853Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"node":"merger","superstep":3}
+{"time":"2026-12-23T07:42:21.853Z","step":"merge.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4}
+{"time":"2026-12-23T07:42:21.854Z","step":"merge.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T07:42:21.856Z","step":"workflow.step.finished","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"node":"merger","superstep":3}
+{"time":"2026-12-23T07:42:21.856Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"superstep":3}
+{"time":"2026-12-23T07:42:21.856Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"superstep":4}
+{"time":"2026-12-23T07:42:21.856Z","step":"workflow.step.started","file":"ghost/test/unit/server/services/stats/mrr.test.js","attempt":4,"node":"scribe","superstep":4}
