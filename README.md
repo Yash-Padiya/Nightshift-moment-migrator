@@ -1,155 +1,207 @@
 # Night Shift Moment Migrator
 
-A team of Omega agents runs overnight and migrates Ghost's code (`MIGRATION_SCOPE`, starting with
-`ghost/core/server`, in my fork [`Yash-Padiya/TryGhost-Ghost`](https://github.com/Yash-Padiya/TryGhost-Ghost))
-off `moment`/`moment-timezone`, one file at a time: to [Luxon](https://moment.github.io/luxon/), or, in
-Ghost's services, where Ghost's boundary lint forbids Luxon, to plain `Date` and Ghost's own `#support/time`.
-Tirion makes each code change, the file's unit tests and the SonarQube Cloud quality gate check it,
-and a passing PR is merged unless `AUTO_MERGE=false`. Every step is logged with a timestamp in `runs/`, and progress
-is saved to disk so a killed process resumes from its last saved step.
+[![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=Yash-Padiya_Nightshift-moment-migrator&metric=alert_status)](https://sonarcloud.io/project/overview?id=Yash-Padiya_Nightshift-moment-migrator)
 
-## The shift and the morning report
+AI agents that move [Ghost](https://github.com/TryGhost/Ghost)'s code off the old `moment` date library
+while you sleep, one file and one pull request at a time.
 
-`npm run shift` runs one shift of `SHIFT_HOURS` (default 6). It works batch after batch until the time
-is up; if no file is left, it keeps checking every `BLOCKED_WAIT_SECONDS` rather than ending early, then the Reporter sends the morning report to Discord (`DISCORD_WEBHOOK_URL`)
-and writes `runs/shift-<time>.md`. The shift is saved in `.state/shift.json`, so a restarted process
-carries on with the same shift. A blocked night (for example, an outage) waits `BLOCKED_WAIT_SECONDS`
-and tries again until the shift's time is up.
+**[Watch the demo video (1:45)](https://drive.google.com/file/d/1uZpyANnnhcE-gPfpV-U6mbUJ6Y_nnk53/view?usp=sharing)**
 
-- **Reporter** (agent) posts a short morning message: what merged (with PR links), the SonarQube
-  result, tokens and cost, how many files are left, and what needs you. Discord messages are split at
-  line breaks, never ping anyone, and do not expand links into preview cards.
-- The full report goes to `runs/shift-<time>.md`: each agent's part, every file, and every Tirion run
-  (tokens in and out, cache and reasoning tokens, estimated cost, model, time and tool calls). The same
-  numbers are kept in `usage.jsonl` in the state folder.
-- **Scribe** (agent) commits `runs/` to this repository and pushes it, when `PUSH_LOGS=true` and the
-  shift is live. A dry run never pushes.
+Built for the [Night Shift hackathon](https://www.wemakedevs.org/hackathons/nightshift) by WeMakeDevs,
+Sonar and Future AGI, December 17 to 23, 2026.
 
-Nothing runs until you start it. `npm run shift` is live: it changes the fork, opens PRs and merges.
+**Team:** Pratham Shah, Yash Padiya and Jenil Malaviya
 
-## Discord
+## Hackathon submission
 
-The morning report goes to one Discord channel through an incoming webhook. The code is in
-`src/discord.js`, and `DISCORD_WEBHOOK_URL` is the only setting it reads.
+| What | Where |
+| ---- | ----- |
+| Demo video | [Google Drive](https://drive.google.com/file/d/1uZpyANnnhcE-gPfpV-U6mbUJ6Y_nnk53/view?usp=sharing) |
+| SonarQube Cloud, this repository | [Nightshift-moment-migrator](https://sonarcloud.io/project/overview?id=Yash-Padiya_Nightshift-moment-migrator) |
+| SonarQube Cloud, the code being migrated | [TryGhost-Ghost fork](https://sonarcloud.io/project/overview?id=Yash-Padiya_TryGhost-Ghost) |
+| Log of the 6-hour unattended run | [runs/2026-12-23T05-44-08-219Z-66747.jsonl](runs/2026-12-23T05-44-08-219Z-66747.jsonl) |
+| Morning report of that run | [runs/shift-2026-12-23T05-44-08-219Z.md](runs/shift-2026-12-23T05-44-08-219Z.md) |
+| Pull-the-plug logs | [before the kill](runs/2026-12-23T11-59-01-193Z-411363.jsonl), [after the restart](runs/2026-12-23T12-00-14-072Z-413905.jsonl) |
+| Pull requests the agents opened | [Ghost fork](https://github.com/Yash-Padiya/TryGhost-Ghost/pulls?q=is%3Apr) |
 
-Setup:
+## What happened on our 6-hour shift
 
-1. In Discord, open the channel's settings, go to **Integrations → Webhooks**, choose **New Webhook**
-   and copy its URL.
-2. Put it in `.env` as `DISCORD_WEBHOOK_URL=...`. The URL is a secret: anyone who has it can post to
-   the channel, so never commit it. `.env` is git-ignored.
-3. Check it with `npm run discord`. This sends the last shift report again, or a test line when there
-   is no report yet.
+On December 23 the agents ran from 11:14 AM to 5:14 PM IST with no interruptions.
 
-How it sends:
+| Result | Count |
+| ------ | ----- |
+| Files migrated, each in its own merged pull request | 32 |
+| Pull requests that reached the SonarQube gate | 35 |
+| Times the gate failed a change | 5 |
+| Files set aside after an error, to retry next shift | 9 |
+| Items left for a person | 38 |
+| Files still using `moment` | 59 |
+| Tirion runs | 199 |
+| Estimated model cost at list prices | $1.91 |
 
-- Only a `https://` URL on `discord.com` or `discordapp.com` (or a subdomain of them) under
-  `/api/webhooks/` is used. Any other URL, or an empty one, is refused and nothing is sent.
-- The report is cut at line breaks into parts of at most 2000 characters, Discord's limit for one message.
-- Every part sets `allowed_mentions` to no one, so no line pings anyone.
-- Each request times out after 30 seconds. A failed request is retried `RETRY_LIMIT` times, with the wait
-  from `RETRY_DELAY_SECONDS` doubling each time.
-- The webhook URL is redacted from the logs and reports.
+It was not a perfect night. At 11:48 AM the network dropped and three files failed in a row. The agents
+waited five minutes, tried again and carried on. Many of the items left for a person are files with no
+unit test, or files where Tirion made no change. The agents leave those alone instead of guessing.
 
-## Why
+## Why this job
 
-`moment` is in maintenance mode: its maintainers have declared it a legacy project and recommend
-modern alternatives for new work. Ghost already agrees — Ghost's own
-`ghost/core/server/overrides.js` states that the switch to Luxon is in progress. The migration is
-mechanical, repetitive, and easy to get subtly wrong (timezones, DST, formatting tokens), which
-makes it exactly the kind of work worth handing to a supervised agent team overnight instead of
-doing it by hand file by file.
+`moment` is in maintenance mode, and its maintainers suggest newer libraries for new work. Ghost has
+already started moving to [Luxon](https://moment.github.io/luxon/).
 
-## How it works
+The work is repetitive and easy to get slightly wrong: time zones, daylight saving and format strings all
+behave a little differently. That makes it a good job for agents, as long as something strict checks every
+change.
 
-```
-scout ──► for each file, up to MAX_ATTEMPTS times:
-            input ──► Fixer (fix_file) ──► Reviewer (review_file) ──► Merger (merge_pr) ──► Scribe (publish_log) ──► final
-end of shift:  input ──► Reporter (send_report) ──► Scribe (publish_log) ──► final
+## What the agents do
+
+```mermaid
+flowchart LR
+    S[Scout<br/>finds files using moment] --> F[Fixer<br/>Tirion edits one file]
+    F --> R[Reviewer<br/>tests, lint, Tirion review,<br/>SonarQube gate]
+    R -->|passed| M[Merger<br/>merges the PR]
+    R -->|failed, with the reasons| F
+    M --> L[Scribe<br/>pushes the logs]
+    L -.->|end of shift| P[Reporter<br/>morning report on Discord]
 ```
 
-- **Scout** (plain code) lists the files under `MIGRATION_SCOPE` that import `moment` or
-  `moment-timezone` on `GHOST_BASE_BRANCH`.
-- **Fixer** (agent) runs Tirion headless on one file in a git worktree under `.state/`, so your
-  checkout is never touched. It rejects a change to any other file and commits the result on
-  `nightshift/luxon/<file>`.
-- **Reviewer** (agent) confirms the `moment` import is gone, formats the change with Ghost's `oxfmt`
-  (Tirion has no shell, so the formatter's changes get a commit of their own), then runs the file's unit tests, the
-  type check and Ghost's own lints (`pnpm lint:boundaries <file>`, `pnpm lint:oxlint <file>`). A second, read-only Tirion
-  reviews the diff. If all pass, it pushes the branch, opens a PR on the fork and waits for the
-  SonarQube quality gate on that exact commit. A failure, including the rule, line and message of each
-  SonarQube issue on the PR, is saved with `omega-memory` and given to the Fixer on the next attempt.
-- **Merger** (agent) squash-merges the PR, pinned to the tested commit, unless `AUTO_MERGE=false`.
-- **Scribe** (agent) commits and pushes `runs/` after each file, when `PUSH_LOGS=true`.
+| Agent | Job |
+| ----- | --- |
+| **Fixer** | Gives one file to Tirion in a separate git worktree. Besides that file, only Ghost's list of known lint violations may change. Anything else is rejected. |
+| **Reviewer** | Runs the file's unit tests, the type check and Ghost's own lints. A second, read-only Tirion reviews the diff. If all of that passes, it opens the pull request and waits for SonarQube's result on that exact commit. |
+| **Merger** | Merges the pull request only if the Reviewer passed that commit. |
+| **Scribe** | Commits and pushes the logs in `runs/`. |
+| **Reporter** | Sends the morning report when the shift ends. |
 
-Failing tests are run again on the unchanged file. If they fail there too, the file is set aside and no
-attempt is used.
+The Scout is plain code, not an agent. When a check fails, the reasons, including each SonarQube issue, are
+saved and given to the Fixer for its next attempt. After `MAX_ATTEMPTS` failures the file is left for a
+person.
 
-A file ends as `done`, or `needs-human` after `MAX_ATTEMPTS` failures or when no unit test covers it.
-Errors never use up an attempt:
+Most files move to Luxon. Ghost's lint rules forbid Luxon in its services folder, so those files move to
+plain `Date` and Ghost's own `#support/time` helpers.
 
-- **Temporary** (Tirion exit 75, or exit 1 after it gave up reconnecting; a timeout, rate limit, 5xx or lost connection from `git`, `gh` or
-  SonarQube) is retried `RETRY_LIMIT` times, doubling the wait from `RETRY_DELAY_SECONDS`.
-- **One file** (anything else, such as a rejected push or no quality gate result) sets the file aside
-  as `deferred` and moves to the next. Later nights try it after the untouched files, and after
-  `MAX_ATTEMPTS` such errors it becomes `needs-human`.
-- **Everything** (sign-in refused, a missing tool, a failed dependency install, a full disk, an outage
-  that outlasts the retries, or three files erroring in a row) stops the night with exit code 2.
+### How Tirion, Omega and SonarQube work together
 
-The four migration agents run in one Omega workflow. The morning report is a second, short workflow (Reporter, then Scribe). Their Omega "model" is a fixed rule (call my one tool,
-report its result), built with `functionModel` from `@future-agi/omega-core/testing`. The only
-language model in the loop is the one Tirion uses.
+- **[Omega](https://github.com/future-agi/omega)** runs the agents and saves a checkpoint after every step.
+  We use `omega-core` for the workflow, `omega-sdk` for the agents and tools, and `omega-memory` for lessons
+  from failed attempts.
+- **Tirion** makes every change to Ghost's code. The Omega agents follow fixed rules and never edit code
+  themselves, so Tirion is the only part that uses a language model.
+- **[SonarQube Cloud](https://sonarcloud.io)** decides what can merge. Nothing is merged until its quality
+  gate passes.
 
-The design follows Omega's cookbooks
-[39 · crash-safe workflow](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow)
-and
-[41 · nightly scheduled agent](https://github.com/future-agi/omega/tree/main/examples/cookbook/41-nightly-scheduled-agent).
+## The morning report
 
-## Tools
+At the end of a shift, a short message arrives on Discord. This is part of the one from our 6-hour run:
 
-| Tool | Role |
-| ---- | ---- |
-| Tirion | Main AI coding tool — makes every code change, headless, one file per invocation. |
-| [SonarQube Cloud](https://sonarcloud.io) | Static analysis and the quality gate that each migration PR must pass. |
-| Discord webhook | Channel for the morning report. Not an AI tool. |
-| Omega (`@future-agi` packages only) | `omega-core` workflow, `omega-sdk` agents and tools, `omega-memory` lessons. |
+> ☀️ **Good morning!** While you slept, the agents moved 32 files off moment.
+>
+> 🛡️ SonarQube: 32 passed, 5 failed<br/>
+> ⏸️ 9 files set aside, retried next shift<br/>
+> 🤖 199 Tirion runs · 37.2M tokens · $1.91 · 6.0 h<br/>
+> 📉 59 files still on moment
 
-## Other AI tools used
+It also links the merged pull requests and lists what needs a person. The full version, with every file and
+every Tirion run, is saved as `runs/shift-<time>.md`.
 
-Required by the hackathon rules — every AI tool used on this project:
+## The pull-the-plug test
 
-- Tirion — all repository code changes.
-- Claude (`claude-sonnet-5-5`) — the model Tirion used to build the agents.
-- Claude Code (Claude Opus 5.5) — pre-flight review of this repository and the fork; fixed the
-  boundary-lint handling, the dry-run state, the morning report and these docs.
+We killed the program with `kill -9` while the Reviewer was working, then started it again:
 
-## Prerequisites
+| Time (UTC) | Log entry | Meaning |
+| ---------- | --------- | ------- |
+| 11:59:01 | `fix.started` | The Fixer starts on a file |
+| 11:59:05 | `review.started` | The fix is saved and the review begins |
+| | `kill -9` | Everything stops |
+| 12:00:14 | `run.resumed`, `next: ["reviewer"]` | The restart goes straight to the review |
 
-- **Node 24.24+** (see `.nvmrc`). The agents run on 22.18+, but Ghost's tests need more.
-- **pnpm 12.29.0**, the version Ghost pins: `npm install -g pnpm@12.29.0`
-- **Tirion**, signed in to a model provider and able to run `tirion --prompt`
-- **GitHub CLI (`gh`)**, and `git push` access to your Ghost fork
-- **SonarQube Cloud** analysing pull requests on the fork from CI: the fork's
-  `.github/workflows/sonarcloud-pr.yml` scans every PR (automatic analysis is off for that project), and
-  the Reviewer waits for that scan's quality gate on the exact commit it tested
+There is no second `fix.started`, so the finished work was not done again. The file itself was later set
+aside, because SonarQube's result for its pull request did not arrive in time.
 
-## Setup
+To try it yourself:
 
-Clone this repository and your Ghost fork **side by side**:
+1. Run `DRY_RUN=false MAX_FILES_PER_RUN=1 npm start`. This is live: it opens a pull request on your fork,
+   and merges it if every check passes.
+2. When the newest `.jsonl` log in `runs/` shows `review.started`, run `pkill -9 -f "src/index.js"` in another terminal.
+3. Run the command from step 1 again and look for `run.resumed` in the new log.
+
+A step that was running when the program was killed runs again. That is safe, because a saved fix is not
+rewritten and an open pull request is reused.
+
+## How to run it
+
+### You need
+
+- **Node 24.24 or newer** (the agents alone run on 22.18, but Ghost's tests need more)
+- **pnpm 12.29.0**, the version Ghost uses: `npm install -g pnpm@12.29.0`
+- **Tirion**, signed in to a model provider
+- **GitHub CLI (`gh`)**, and permission to push to your own fork of Ghost
+- **SonarQube Cloud**, checking pull requests on that fork. Ours uses the workflow
+  `.github/workflows/sonarcloud-pr.yml` in the fork.
+
+### Set up
+
+Keep this repository and the Ghost fork side by side:
 
 ```bash
 git clone https://github.com/Yash-Padiya/Nightshift-moment-migrator.git
 git clone https://github.com/Yash-Padiya/TryGhost-Ghost.git
 cd Nightshift-moment-migrator
 npm ci
-cp .env.example .env   # first time only: this overwrites an existing .env
+cp .env.example .env   # first time only, this replaces an existing .env
 npm test
 ```
 
-Fill in `GH_TOKEN` and `SONAR_TOKEN` in `.env`. It is git-ignored and must never be committed.
-The agents branch from the fork's `origin/main` (fetched before each file), so your local checkout is never touched.
+Then fill in `.env`:
 
-## Configuration
+- `GH_TOKEN` and `SONAR_TOKEN`
+- `DISCORD_WEBHOOK_URL`, if you want the report on Discord. Create one in the channel's settings under
+  **Integrations → Webhooks**.
+- `GHOST_FORK_REPO` and `SONAR_GHOST_PROJECT_KEY`, if you use your own fork. Clone that fork in the step
+  above.
+
+Never commit `.env`. Git already ignores it.
+
+### Run
+
+Start with a dry run. It only makes a plan and changes nothing on the fork:
+
+```bash
+npm run shift:dry
+```
+
+When you are happy with the plan, start the real shift:
+
+```bash
+npm run shift
+```
+
+**`npm run shift` is live.** It opens pull requests on the fork and merges the ones that pass. Set
+`AUTO_MERGE=false` to merge them yourself.
+
+| Command | What it does |
+| ------- | ------------ |
+| `npm run shift` | The live shift, 6 hours by default, then the morning report |
+| `npm run shift:dry` | The same shift as a dry run |
+| `npm start` | One batch of files. Follows `DRY_RUN` in `.env`. |
+| `npm run tick` | Runs tonight's batch if it is due (02:00 UTC) and has not run. Made for cron. |
+| `npm run report` | Prints the status of every file so far |
+| `npm run discord` | Sends the last report again, or a test message |
+| `npm test` | Runs the tests |
+
+<details>
+<summary>Running it every night with cron</summary>
+
+Cron has a short `PATH`, so set one that contains `node`, `pnpm`, `tirion` and `gh`:
+
+```cron
+PATH=/usr/local/bin:/usr/bin
+*/15 * * * * cd /path/to/Nightshift-moment-migrator && npm run --silent tick
+```
+
+</details>
+
+<details>
+<summary>All settings</summary>
 
 | Variable | Default | What it does |
 | -------- | ------- | ------------ |
@@ -188,64 +240,37 @@ The agents branch from the fork's `origin/main` (fetched before each file), so y
 | `DISCORD_WEBHOOK_URL` | *(empty — secret)* | Discord channel webhook for the morning report. Never commit it. |
 | `STATE_DIR` | `.state` | Progress, checkpoints, lessons and the worktree. |
 
-## Running it
+</details>
 
-```bash
-npm start        # run now
-npm run tick     # run only if tonight's run (due 02:00 UTC) has not happened
-npm run report   # print the status of every file seen so far
-npm run shift:dry # one dry-run shift: plans only, sends a report labelled as a dry run
-npm run shift    # the live six-hour shift, then the morning report (changes the fork)
-npm run discord  # send the last shift report again, or a test line
-```
+## When something goes wrong
 
-Start with `DRY_RUN=true`, check the files it lists, then set `DRY_RUN=false`. For the first real
-run, `MAX_FILES_PER_RUN=1` keeps it small.
+- **A short problem**, such as a timeout or a lost connection, is retried with a longer wait each time.
+- **A problem with one file** sets that file aside, and the agents move on to the next.
+- **A bigger problem**, such as a failed sign-in or three files failing in a row, pauses the shift. It tries
+  again after `BLOCKED_WAIT_SECONDS`.
+- **A crash or restart** continues the same shift from the last saved step.
 
-To run nightly, call `tick` from cron. Cron has a short `PATH`, so set one that contains `node`,
-`pnpm`, `tirion` and `gh`:
+These errors do not count as failed attempts. To retry a file marked `needs-human`, delete its entry from
+`progress.json` in the `STATE_DIR` folder.
 
-```cron
-PATH=/usr/local/bin:/usr/bin
-*/15 * * * * cd /path/to/Nightshift-moment-migrator && npm run --silent tick
-```
+Every step is written to `runs/<time>-<pid>.jsonl` with a timestamp.
 
-## Logs and morning report
+## Safety
 
-Each run writes `runs/<time>-<pid>.jsonl`, one JSON line per step with a `time` field, and
-`runs/report-<time>-<pid>.md`, listing each file's status, attempts, PR link and failure reason.
-A shift adds `runs/shift-<time>.md`. After a live shift the Scribe commits `runs/` and pushes it when
-`PUSH_LOGS=true`. `.state/` stays local. A dry run keeps its own progress, shift, checkpoint and outcome files, so it
-never changes what a live run does. To retry a `needs-human` file, delete its entry from
-`.state/progress.json`.
+- Pull requests go only to the fork. The code refuses to use `TryGhost/Ghost`.
+- Each pull request migrates one file, so it is easy to review or undo.
+- Only the exact commit that passed the tests and the quality gate can be merged.
+- Tirion has no shell access here, and it stops instead of approving anything that needs a person.
+- The GitHub and SonarQube tokens are hidden from Tirion and the test runs, and removed from logs and reports.
 
-## Pull-the-plug test
+## AI tools used
 
-1. Start `npm start` with `DRY_RUN=false`.
-2. When the log shows `review.started`, run `kill -9` on the `node src/index.js run` process.
-3. Run `npm start` again.
+- **Tirion**: the main coding tool. It built the agents using Claude Sonnet 5.5, and makes every change to
+  Ghost's code. The 6-hour run used Claude Haiku 5.5.
+- **Claude Code** (Claude Opus 5.5): reviewed this repository and the fork before the run, and fixed the
+  boundary-lint handling, the dry-run state, the morning report and the docs.
+- **Claude** (Claude Opus 5.6): edited the demo video from our screen recordings and rewrote this README.
 
-The new log shows `run.resumed` with `next: ["reviewer"]`, and the Fixer does not run again. A step
-that was in progress at the kill runs again, which is safe: a committed attempt is not rewritten and
-an open PR is reused. If a Tirion or test process outlived the kill, it is stopped first
-(`orphan.killed`). `npm test` covers this case with a fake Tirion.
+## License
 
-## Safety rules
-
-- PRs go **only** to `GHOST_FORK_REPO`, and the push is refused unless the clone's `origin` is that
-  repository.
-- No PR is opened on failing unit tests. `AUTO_MERGE` is on by default, and merges only the exact commit that passed both the unit tests and the quality gate, only into
-  `GHOST_BASE_BRANCH` of `GHOST_FORK_REPO`. If GitHub refuses the merge, the PR stays open and the
-  report says why. The tests run on the PR branch, not on its merge with newer commits.
-- Headless Tirion runs with `--access workspace`, no shell tool, and fails rather than approving
-  anything that would need a person.
-- `GH_TOKEN` and `SONAR_TOKEN` are removed from the environment of Tirion and the test runs, and
-  redacted from logs and reports.
-- One file per PR, so every change stays reviewable and revertible on its own.
-
-## Links
-
-- SonarQube Cloud projects: [agents](https://sonarcloud.io/project/overview?id=Yash-Padiya_Nightshift-moment-migrator),
-  [Ghost fork](https://sonarcloud.io/project/overview?id=Yash-Padiya_TryGhost-Ghost)
-- Demo video: TODO
-- Team: TODO
+[MIT](LICENSE)
