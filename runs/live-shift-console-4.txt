@@ -2,3 +2,13 @@
 > nightshift-moment-migrator@0.1.0 shift
 > node src/index.js shift --live
 
+☀️ **Good morning!** A quiet night: no file was migrated.
+
+⏸️ 9 files set aside, retried next shift
+🔌 Stopped at 10:18, back at 10:21 from the saved step
+🚧 Waited on: 3 files in a row failed with errors
+🤖 9 Tirion runs · 0 tokens · $0.00 · 0.2 h
+📉 93 files still on moment
+
+🙌 Needs you: nothing. Enjoy the coffee.
+Sent to Discord.
