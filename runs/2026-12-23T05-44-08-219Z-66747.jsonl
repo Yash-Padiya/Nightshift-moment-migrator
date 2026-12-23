@@ -2662,3 +2662,38 @@
 {"time":"2026-12-23T08:27:53.278Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"superstep":3}
 {"time":"2026-12-23T08:27:53.279Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"superstep":4}
 {"time":"2026-12-23T08:27:53.279Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:27:56.906Z","step":"scribe.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"pushed":true}
+{"time":"2026-12-23T08:27:56.909Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"node":"scribe","superstep":4}
+{"time":"2026-12-23T08:27:56.909Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"superstep":4}
+{"time":"2026-12-23T08:27:56.910Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:27:56.910Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T08:27:56.910Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"node":"final","superstep":5}
+{"time":"2026-12-23T08:27:56.910Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:27:56.910Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2,"superstep":5}
+{"time":"2026-12-23T08:27:56.911Z","step":"workflow.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":2}
+{"time":"2026-12-23T08:27:56.911Z","step":"file.updated","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","status":"in-progress","attempts":2,"reason":"Tirion made no change","updatedAt":"2026-12-23T08:27:56.911Z"}
+{"time":"2026-12-23T08:27:56.913Z","step":"workflow.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3}
+{"time":"2026-12-23T08:27:56.913Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"superstep":0}
+{"time":"2026-12-23T08:27:56.913Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T08:27:56.913Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"node":"input","superstep":0}
+{"time":"2026-12-23T08:27:56.913Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"superstep":0}
+{"time":"2026-12-23T08:27:56.914Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"superstep":1}
+{"time":"2026-12-23T08:27:56.914Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:27:56.915Z","step":"fix.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3}
+{"time":"2026-12-23T08:28:24.196Z","step":"fix.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"changed":false,"reason":"Tirion made no change"}
+{"time":"2026-12-23T08:28:24.198Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"node":"fixer","superstep":1}
+{"time":"2026-12-23T08:28:24.199Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"superstep":1}
+{"time":"2026-12-23T08:28:24.199Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"superstep":2}
+{"time":"2026-12-23T08:28:24.199Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:28:24.200Z","step":"review.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3}
+{"time":"2026-12-23T08:28:24.212Z","step":"review.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:28:24.215Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T08:28:24.216Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"superstep":2}
+{"time":"2026-12-23T08:28:24.216Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"superstep":3}
+{"time":"2026-12-23T08:28:24.216Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:28:24.218Z","step":"merge.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3}
+{"time":"2026-12-23T08:28:24.218Z","step":"merge.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"verdict":"fail","reason":"Tirion made no change"}
+{"time":"2026-12-23T08:28:24.221Z","step":"workflow.step.finished","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"node":"merger","superstep":3}
+{"time":"2026-12-23T08:28:24.221Z","step":"workflow.checkpointed","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"superstep":3}
+{"time":"2026-12-23T08:28:24.222Z","step":"workflow.superstep.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"superstep":4}
+{"time":"2026-12-23T08:28:24.222Z","step":"workflow.step.started","file":"clients/admin/src/analytics/views/stats/growth/components/paid-subscription-change-chart.tsx","attempt":3,"node":"scribe","superstep":4}
