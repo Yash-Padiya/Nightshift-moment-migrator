@@ -17,3 +17,14 @@
 {"time":"2026-12-23T12:15:53.151Z","step":"workflow.checkpointed","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":3}
 {"time":"2026-12-23T12:15:53.151Z","step":"workflow.superstep.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":4}
 {"time":"2026-12-23T12:15:53.151Z","step":"workflow.step.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T12:15:57.044Z","step":"scribe.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"pushed":true}
+{"time":"2026-12-23T12:15:57.053Z","step":"workflow.step.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T12:15:57.053Z","step":"workflow.checkpointed","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":4}
+{"time":"2026-12-23T12:15:57.053Z","step":"workflow.superstep.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T12:15:57.054Z","step":"workflow.step.started","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T12:15:57.055Z","step":"workflow.step.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T12:15:57.056Z","step":"workflow.checkpointed","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T12:15:57.057Z","step":"workflow.checkpointed","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"superstep":5}
+{"time":"2026-12-23T12:15:57.058Z","step":"workflow.finished","file":"ghost/core/server/services/notifications/notifications.js","attempt":1}
+{"time":"2026-12-23T12:15:57.061Z","step":"file.deferred","file":"ghost/core/server/services/notifications/notifications.js","attempt":1,"status":"deferred","reason":"No quality gate result for PR 52 within the timeout"}
+{"time":"2026-12-23T12:15:57.062Z","step":"night.finished","blocked":false,"report":"/home/pslap_1/Desktop/Hackathons/Night-Shift_WeMakeDevs_17Dec2026/Nightshift-moment-migrator/runs/report-2026-12-23T12-00-14-072Z-413905.md"}
