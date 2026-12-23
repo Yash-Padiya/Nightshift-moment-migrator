@@ -4637,3 +4637,38 @@
 {"time":"2026-12-23T09:13:49.419Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"superstep":3}
 {"time":"2026-12-23T09:13:49.420Z","step":"workflow.superstep.started","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"superstep":4}
 {"time":"2026-12-23T09:13:49.420Z","step":"workflow.step.started","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T09:13:53.001Z","step":"scribe.finished","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"pushed":true}
+{"time":"2026-12-23T09:13:53.007Z","step":"workflow.step.finished","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"node":"scribe","superstep":4}
+{"time":"2026-12-23T09:13:53.007Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"superstep":4}
+{"time":"2026-12-23T09:13:53.008Z","step":"workflow.superstep.started","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"superstep":5}
+{"time":"2026-12-23T09:13:53.008Z","step":"workflow.step.started","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T09:13:53.008Z","step":"workflow.step.finished","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"node":"final","superstep":5}
+{"time":"2026-12-23T09:13:53.008Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"superstep":5}
+{"time":"2026-12-23T09:13:53.009Z","step":"workflow.checkpointed","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4,"superstep":5}
+{"time":"2026-12-23T09:13:53.009Z","step":"workflow.finished","file":"clients/admin/src/shared/analytics/chart-helpers.ts","attempt":4}
+{"time":"2026-12-23T09:13:53.010Z","step":"file.updated","file":"clients/admin/src/shared/analytics/chart-helpers.ts","status":"needs-human","attempts":4,"reason":"Tirion made no change","updatedAt":"2026-12-23T09:13:53.009Z"}
+{"time":"2026-12-23T09:13:53.013Z","step":"workflow.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1}
+{"time":"2026-12-23T09:13:53.013Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":0}
+{"time":"2026-12-23T09:13:53.014Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T09:13:53.014Z","step":"workflow.step.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T09:13:53.014Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":0}
+{"time":"2026-12-23T09:13:53.014Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":1}
+{"time":"2026-12-23T09:13:53.014Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T09:13:53.016Z","step":"fix.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1}
+{"time":"2026-12-23T09:14:26.000Z","step":"fix.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"changed":true}
+{"time":"2026-12-23T09:14:26.004Z","step":"workflow.step.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T09:14:26.004Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":1}
+{"time":"2026-12-23T09:14:26.005Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":2}
+{"time":"2026-12-23T09:14:26.005Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T09:14:26.006Z","step":"review.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1}
+{"time":"2026-12-23T09:14:33.529Z","step":"review.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"verdict":"error","reason":"Memory write blocked by the store's write gate: secret.assigned-value, secret.jwt. Remove the secret, or construct the store with writeGate: false to store content as given."}
+{"time":"2026-12-23T09:14:33.532Z","step":"workflow.step.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T09:14:33.532Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":2}
+{"time":"2026-12-23T09:14:33.532Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":3}
+{"time":"2026-12-23T09:14:33.532Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T09:14:33.533Z","step":"merge.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1}
+{"time":"2026-12-23T09:14:33.533Z","step":"merge.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"verdict":"error","reason":"Memory write blocked by the store's write gate: secret.assigned-value, secret.jwt. Remove the secret, or construct the store with writeGate: false to store content as given."}
+{"time":"2026-12-23T09:14:33.535Z","step":"workflow.step.finished","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T09:14:33.535Z","step":"workflow.checkpointed","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":3}
+{"time":"2026-12-23T09:14:33.535Z","step":"workflow.superstep.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"superstep":4}
+{"time":"2026-12-23T09:14:33.535Z","step":"workflow.step.started","file":"ghost/core/server/adapters/scheduling/utils.ts","attempt":1,"node":"scribe","superstep":4}
