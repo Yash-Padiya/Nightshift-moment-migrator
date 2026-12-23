@@ -600,3 +600,42 @@
 {"time":"2026-12-23T06:31:06.048Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":3}
 {"time":"2026-12-23T06:31:06.049Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":4}
 {"time":"2026-12-23T06:31:06.049Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T06:31:10.069Z","step":"scribe.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"pushed":true}
+{"time":"2026-12-23T06:31:10.075Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"scribe","superstep":4}
+{"time":"2026-12-23T06:31:10.076Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":4}
+{"time":"2026-12-23T06:31:10.076Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":5}
+{"time":"2026-12-23T06:31:10.077Z","step":"workflow.step.started","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T06:31:10.077Z","step":"workflow.step.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"node":"final","superstep":5}
+{"time":"2026-12-23T06:31:10.077Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":5}
+{"time":"2026-12-23T06:31:10.078Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1,"superstep":5}
+{"time":"2026-12-23T06:31:10.079Z","step":"workflow.finished","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","attempt":1}
+{"time":"2026-12-23T06:31:10.079Z","step":"file.updated","file":"ghost/test/unit/server/adapters/storage/local-images-storage.test.ts","status":"done","attempts":1,"pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/25","merged":true,"gate":"passed","updatedAt":"2026-12-23T06:31:10.079Z"}
+{"time":"2026-12-23T06:31:10.081Z","step":"workflow.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1}
+{"time":"2026-12-23T06:31:10.081Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"superstep":0}
+{"time":"2026-12-23T06:31:10.081Z","step":"workflow.step.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T06:31:10.081Z","step":"workflow.step.finished","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"node":"input","superstep":0}
+{"time":"2026-12-23T06:31:10.081Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"superstep":0}
+{"time":"2026-12-23T06:31:10.081Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"superstep":1}
+{"time":"2026-12-23T06:31:10.081Z","step":"workflow.step.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T06:31:10.083Z","step":"fix.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1}
+{"time":"2026-12-23T06:31:54.179Z","step":"fix.finished","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"changed":true}
+{"time":"2026-12-23T06:31:54.184Z","step":"workflow.step.finished","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"node":"fixer","superstep":1}
+{"time":"2026-12-23T06:31:54.185Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"superstep":1}
+{"time":"2026-12-23T06:31:54.185Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T06:31:54.185Z","step":"workflow.step.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T06:31:54.187Z","step":"review.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1}
+{"time":"2026-12-23T06:32:41.577Z","step":"review.code","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"verdict":"pass"}
+{"time":"2026-12-23T06:34:22.449Z","step":"retry","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"retry":1,"waitMs":30000,"reason":"fetch failed"}
+{"time":"2026-12-23T06:36:28.372Z","step":"retry","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"retry":1,"waitMs":30000,"reason":"fetch failed"}
+{"time":"2026-12-23T06:37:31.580Z","step":"retry","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"retry":1,"waitMs":30000,"reason":"fetch failed"}
+{"time":"2026-12-23T06:38:02.823Z","step":"review.finished","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"verdict":"pass","gate":"passed","pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/26","number":26,"sha":"d821f99620ecf3626bb685cb6422a7adc7d20f0d"}
+{"time":"2026-12-23T06:38:02.831Z","step":"workflow.step.finished","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"node":"reviewer","superstep":2}
+{"time":"2026-12-23T06:38:02.831Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"superstep":2}
+{"time":"2026-12-23T06:38:02.832Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"superstep":3}
+{"time":"2026-12-23T06:38:02.832Z","step":"workflow.step.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T06:38:02.834Z","step":"merge.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1}
+{"time":"2026-12-23T06:38:11.998Z","step":"merge.finished","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"verdict":"pass","gate":"passed","pr":"https://github.com/Yash-Padiya/TryGhost-Ghost/pull/26","number":26,"sha":"d821f99620ecf3626bb685cb6422a7adc7d20f0d","merged":true}
+{"time":"2026-12-23T06:38:12.003Z","step":"workflow.step.finished","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"node":"merger","superstep":3}
+{"time":"2026-12-23T06:38:12.004Z","step":"workflow.checkpointed","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"superstep":3}
+{"time":"2026-12-23T06:38:12.004Z","step":"workflow.superstep.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"superstep":4}
+{"time":"2026-12-23T06:38:12.004Z","step":"workflow.step.started","file":"ghost/test/unit/server/data/importer/index.test.js","attempt":1,"node":"scribe","superstep":4}
